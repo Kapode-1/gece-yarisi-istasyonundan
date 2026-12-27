@@ -32,11 +32,19 @@ default applied_choices = []
 default inspected_hotspots = []
 default visited_scenes = []
 
-## Arayüz Durumu (İnceleme, Bilet/Notlar Sekmesi & Hatıra/CG Lightbox)
+## Arayüz Durumu (İnceleme, Bilet/Notlar Sekmesi, Prop Lightbox & Bulmaca)
 default active_inspect_hotspot = None
 default active_inspect_first_time = False
+default inspect_hints_visible = False
 default clues_tab = 1
 default active_cg_id = None
+default active_prop_image = None
+default active_prop_title = ""
+default puzzle_d0 = 0
+default puzzle_d1 = 0
+default puzzle_d2 = 0
+default puzzle_d3 = 0
+default puzzle_feedback = ""
 
 ## Kalıcı Açılan Sonlar & Hatıralar Galerisi (Tüm Sezon 1 oynayışları boyunca hatırlanır)
 default persistent.unlocked_endings = []
@@ -323,7 +331,7 @@ init -5 python:
             "characters": "Deniz, Eylül, Arda",
             "prop_image": "images/props/prop_c3_two_tickets.png",
             "description": (
-                "Peron 3 gişesinin kendiliğinden bastığı yan yana iki karton bilet. Varış yerlerinde '[ GİTMEDİĞİN YER ]', "
+                "Peron 3 gişesinin kendiliğinden bastığı yan yana iki karton bilet. Varış yerlerinde '«GİTMEDİĞİN YER»', "
                 "arka yüzlerinde ise 'Emanet sahibine ulaştığında kapı iki kişiye açılır' satırı basılı."
             ),
             "contradiction": (
@@ -692,7 +700,7 @@ init -5 python:
                 "prop_image": "images/props/prop_c3_two_tickets.png",
                 "lines": [
                     "Ahşap masanın kenarında yan yana iki taze karton bilet duruyor: 0017-A ve 0017-B.",
-                    "İkisinde de kalkış 00:17, peron PERON 03. Varış yeri kutusunda '[ GİTMEDİĞİN YER ]' yazılı.",
+                    "İkisinde de kalkış 00:17, peron PERON 03. Varış yeri kutusunda '«GİTMEDİĞİN YER»' yazılı.",
                     "Biletleri çevirdiğimde arka yüzlerindeki cümle sarı lambanın altında beliriyor: 'Emanet sahibine ulaştığında kapı iki kişiye açılır.'",
                     "Bölüm 01'de tek kişiye kesilen o kapı, Nevin'in zarfı bulunduktan sonra ilk kez iki kişiye açılmış.",
                 ],
@@ -1330,3 +1338,26 @@ init -5 python:
                 loaded += 1
             details.append((cue_id, path, present))
         return loaded, len(AUDIO_FILES), details
+
+    def ms_puzzle_reset():
+        store.puzzle_d0 = 0
+        store.puzzle_d1 = 0
+        store.puzzle_d2 = 0
+        store.puzzle_d3 = 0
+        store.puzzle_feedback = ""
+
+    def ms_puzzle_step(idx, delta):
+        attr = "puzzle_d" + str(idx)
+        cur = getattr(store, attr, 0)
+        setattr(store, attr, (cur + delta) % 10)
+        store.puzzle_feedback = ""
+        ms_play_sfx("clock_tick")
+
+    def ms_puzzle_check(target_code):
+        entered = "%d%d%d%d" % (store.puzzle_d0, store.puzzle_d1, store.puzzle_d2, store.puzzle_d3)
+        if entered == target_code:
+            store.puzzle_feedback = "✓ KİLİT AÇILDI!"
+            ms_play_sfx("door_open")
+            return True
+        store.puzzle_feedback = "Kilit dönmedi — ipucunu kontrol edip rakamları yeniden hizala."
+        return False

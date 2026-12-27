@@ -12,6 +12,7 @@ label s01_rainy_city:
 
     scene bg rainy_city with mist_fade
     show fx midnight_rain
+    show fx wind_gusts
     show fx golden_motes
 
     narrator "Yağmur, istasyona inen taş kaldırımda ince bir çizgi gibi akıyor. Sokak fenerleri yarı kapalı dükkân kepenklerinde sıcak, altın lekeler bırakıyor."
@@ -67,11 +68,21 @@ label s01_rainy_city:
 
 
 ## ============================================================================
-## SAHNE 02 — İSTASYONUN KAPISI (İLK GERÇEK İNCELEME)
+## SAHNE 02 — İSTASYONUN KAPISI (CANLI 00:16→00:17 ARA SAHNESİ + GİZEMLİ İNCELEME)
 ## ============================================================================
 label s02_station_gate:
     $ ms_set_scene_meta("s02_station_gate", "00:17 / GİRİŞ HOLÜ", "İstasyonun Kapısı")
     $ ms_play_ambient("station_ambience")
+    $ ms_play_sfx("clock_tick")
+
+    ## CANLI SAAT ARA SAHNESİ: Kapıdan girerken saat 00:16'dan 00:17'ye kayıp kilitlenir
+    call screen clock_transition_cutscene(
+        "00:16 → 00:17 · İSTASYON KAPISI",
+        "Eşikten adım attığın saniye dışarıdaki yağmur susuyor — kapı üstündeki saat 00:17 çizgisine vurup takılı kalıyor.",
+        start_deg=96.0,
+        end_deg=102.0,
+        dial_img="images/props/prop_clock_dial.png"
+    )
 
     scene bg station_gate with mist_fade
     show fx moonlight_beams
@@ -94,12 +105,12 @@ label s02_station_gate:
 
     mono "Sesi tanıdık. Yüzündeki çizgiler derinleşmiş ama o geceden hatırladığım görevli bu — Kemal."
 
-    ## GERÇEK İNCELEME ETKİLEŞİMİ (Saat, Eski Bilet, Sefer Çizelgesi)
+    ## GERÇEK İNCELEME ETKİLEŞİMİ (Gizemli Arama Modu)
     hide deniz with dissolve
     hide kemal with dissolve
     call screen inspect_scene_screen(
         "s02_station_gate",
-        "Konuşmayı derinleştirmeden önce giriş holünü inceleyebilirsin: kapı üstündeki saat, cebindeki eski bilet veya duvardaki sefer çizelgesi."
+        "Konuşmayı derinleştirmeden önce giriş holünü dikkatlice tara — üç gizli iz gölgelerin arasında seni bekliyor."
     )
 
     show deniz at ms_left("deniz") with dissolve
@@ -129,7 +140,9 @@ label s02_station_gate:
 
         "“Beni hatırladınız mı, Kemal Bey?”":
             $ ms_apply_choice("c02_ask_recognition", rel_deltas={"kemal": 4}, add_flags=["flag_kemal_recognized"])
+            show kemal at ms_react_shiver("right")
             narrator "Kemal'in eli defterin üstünde bir anlığına donuyor. Çok kısa, ama gözden kaçmayacak kadar net."
+            show kemal at ms_right("kemal")
             kemal "İstasyonun kapısından her yıl binlerce yüz geçer... Ama bazı geceler unutulmuyor. Hoş geldin, Deniz."
 
         "“Sadece biraz bekleyip çıkacağım.”":
@@ -147,7 +160,7 @@ label s02_station_gate:
 
 
 ## ============================================================================
-## SAHNE 03 — EYLÜL (İLK BÜYÜK DUYGUSAL KARŞILAŞMA)
+## SAHNE 03 — EYLÜL (İLK BÜYÜK DUYGUSAL KARŞILAŞMA + GEÇMİŞ FLASHBACK)
 ## ============================================================================
 label s03_eylul_reunion:
     $ ms_set_scene_meta("s03_eylul_reunion", "00:17 / ANA SALON", "Eylül")
@@ -161,13 +174,27 @@ label s03_eylul_reunion:
     show eylul at ms_right("eylul") with dissolve
 
     narrator "Eylül, yüksek gotik pencerenin önünde ellerini trençkotunun cebine sokmuş duruyor. Ayak sesimi duyunca başını yavaşça çeviriyor."
-
-    narrator "Şaşırmış gibi bir tepki vermiyor. Sadece birkaç saniye yüzüme bakıyor; sanki gerçekten burada olup olmadığımı tartıyor."
+    show eylul at ms_react_shock("right")
+    narrator "Çok kısa bir an nefesi kesilir gibi oluyor — sonra hemen eski sakin duruşuna çekiliyor; sanki gerçekten burada olup olmadığımı tartıyor."
+    show eylul at ms_right("eylul")
 
     eylul "Deniz."
     deniz "Eylül."
 
     narrator "Pencereden düşen gümüş ay ışığında yüzü yedi yıl öncesinden biraz daha durgun görünüyor. Saçının şakağına düşen tutamını alışkanlıkla kulağının arkasına itiyor."
+
+    ## KISA GEÇMİŞ FLASHBACK'İ — YEDİ YIL ÖNCE (00:17)
+    scene bg platform_1 with flashback_in
+    show fx flashback_frame
+    show fx midnight_rain
+    narrator "{font=fonts/LabelMono.ttf}{size=20}{color=#F4D08A}ANILAR · YEDİ YIL ÖNCE · 00:16{/color}{/size}{/font}\nIslak peronda tek başımaydım. Elimde iki yerine tek bir bilet, gözüm güney geçidinin karanlık kemerinde. Tren düdüğü çaldığında kimse gelmemişti — ya da ben öyle sanmıştım."
+
+    scene bg waiting_hall with flashback_in
+    show fx moonlight_beams
+    show fx golden_motes
+    show fx crimson_petals
+    show deniz at ms_left("deniz") with dissolve
+    show eylul at ms_right("eylul") with dissolve
 
     narrator "İki ismin arasına yedi yılın sessizliği düşüyor. Ne sarılacak kadar yakınız ne de yabancı gibi selamlaşıp geçecek kadar uzak."
 

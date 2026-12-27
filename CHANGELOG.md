@@ -1,5 +1,27 @@
 # Değişiklik Günlüğü (CHANGELOG)
 
+## `v1.1.0-season1` — 2026-12-27 (Canlı Test Düzeltmeleri, 12/12 Gerçek Ses Paketi & Sinematik Yükseltme)
+
+### Kritik Hata Düzeltmeleri
+- **İki Boş Peron 3 Bileti (`hs_c3_two_tickets`) Çökmesi Giderildi:** Ren'Py 8.6.2'de `[ GİTMEDİĞİN YER ]` metninin Python ifadesi sanılarak `SyntaxError` fırlatmasına yol açan köşeli parantez sorunu `«GİTMEDİĞİN YER»` olarak değiştirildi ve tüm dinamik katalog/ekran metinlerine `substitute False` koruması eklendi.
+- **Otomatik Köşeli Parantez Koruması:** `tools/verify_renpy_project.py` içine katalog ve diyalog satırlarında kaçırılmamış `[...]` tarayıcısı eklendi (`0` risk).
+
+### Gerçek Ses & Müzik Paketi (12 / 12 Ogg Vorbis)
+- **Tüm 12 ses dosyası (`game/audio/*.ogg`)** Wikimedia Commons (CC0 / CC-BY / CC-BY-SA / Public Domain) kaynaklarından indirilip doğrudan projeye entegre edildi (`game/audio/CREDITS.txt` tam lisans atıflarıyla güncellendi):
+  - **Müzik:** `ambient_theme.ogg` (Erik Satie – Gymnopédie No. 3), `dawn_piano.ogg` (Beethoven – Ay Işığı Sonatı).
+  - **Ortam:** `rain_loop.ogg`, `station_ambience.ogg`, `morning_harbor.ogg`, `sea_waves.ogg`.
+  - **Efektler:** `distant_train.ogg`, `clock_tick.ogg`, `footsteps.ogg`, `door_open.ogg`, `station_announcement.ogg`, `brass_chime.ogg`.
+
+### Oynanış, Bulmaca, Flashback & Arayüz İyileştirmeleri
+- **Diyalog Kutusu Hizalama:** `screen say` içindeki konuşma metni dikey olarak dengeli biçimde ortalandı (`yalign 0.5`), isim etiketi üst kenara temizce sabitlendi.
+- **Gizemli Arama Modu (`inspect_scene_screen`):** İncelenecek nesnelerin isimleri artık baştan açıkça gösterilmiyor; sahne üzerinde hafif parıltı noktaları olarak gizleniyor. İstenirse alttaki **"İpucu Göster"** düğmesiyle açılabiliyor.
+- **3 Etkileşimli Pirinç Kilit Bulmacası (`puzzle_dial_lock`):** B1 Arşiv mandalı (`0017`), B2 Rıfat Usta'nın alt raf kilidi (`0017`) ve B3 Mimar Halit Bey'in ozalit sandığı (`1966`) için 4 haneli pirinç kadran bulmacaları eklendi.
+- **Tam Ekran Belge / Fotoğraf / Mektup Görüntüleyici (`prop_lightbox`):** İnceleme panelinde ve *Bilet & Notlar* defterinde herhangi bir belge, bilet, fotoğraf ya da mektup görseline tıklayarak tam ekran yakınlaştırma açılabiliyor.
+- **Görsel Flashback Sahneleri:** Eylül (7 yıl önce) ve Nevin (17 yıl önce) geçmişi anlatırken `fx flashback_frame` sinematik anı kesitleri devreye giriyor.
+- **Canlı Saat Geçiş Ara Sahneleri (`clock_transition_cutscene`):** `00:16 → 00:17` istasyon girişi ve `00:18 → 00:19` şafak dönüşümü canlı animasyonlu saat ara sahnesiyle açılıyor.
+- **Karakter Tepki Animasyonları (`ms_react_*`):** Şaşırma (`ms_react_shock`), iç çekme (`ms_react_sigh`), onaylama (`ms_react_nod`), ürperme (`ms_react_shiver`) ve öne eğilme (`ms_react_lean`) ATL tepkileri eklendi.
+- **Arka Plan Keskinleştirme & Hareketli Ortam Efektleri:** 18/18 HD `1920×1080` WebP arka plan YCbCr parlaklık kanalı üzerinden çok aşamalı keskinleştirildi (`tools/upgrade_v11_visuals.py`); süpüren güneş/ay ışığı (`ms_fx_sunbeams_sweep`) ve rüzgâr çizgileri (`fx wind_gusts`) eklendi.
+
 ## `v1.0.0-season1` — 2026-12-27 (Sezon 1 Tam Sürüm + Atmosfer & Cila)
 
 ### Tamamlanan Bölümler

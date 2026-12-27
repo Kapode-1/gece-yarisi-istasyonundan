@@ -7,8 +7,8 @@
     "include_pil": false,
     "include_sqlite": false,
     "layout": null,
-    "name": "Gece Yarısı İstasyonundan — Bölüm 01",
-    "numeric_version": 100,
+    "name": "Gece Yarısı İstasyonundan — Sezon 1",
+    "numeric_version": 110,
     "orientation": "sensorLandscape",
     "package": "tr.com.yamora.geceyarisiistasyonundan",
     "permissions": [
@@ -18,5 +18,5 @@
     "store": "none",
     "update_always": true,
     "update_icons": true,
-    "version": "0.1.0"
+    "version": "1.1.0"
 }

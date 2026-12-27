@@ -147,11 +147,11 @@ screen say(who, what):
                     text_idle_color "#D7D2E6"
                     text_hover_color MS_GOLD
 
-    ## Alt Gotik Filigranlı Diyalog Paneli (Ren'Py kuralı: window içinde tek bir fixed çocuk)
+    ## Alt Gotik Filigranlı Diyalog Paneli (Yazılar kutu içinde dikey ortalanmış)
     window:
         id "window"
         xalign 0.5
-        yalign 0.975
+        yalign 0.972
         xsize (1840 if renpy.variant("small") else 1660)
         ysize gui.textbox_height
         background Frame("images/ui/panel_dialogue.png", 52, 52)
@@ -161,35 +161,31 @@ screen say(who, what):
             xfill True
             yfill True
 
+            if who is not None:
+                frame:
+                    background Frame("images/ui/btn_hud_selected.png", 18, 18)
+                    padding (26, 7)
+                    xpos 48
+                    ypos -24
+                    text who id "who":
+                        font gui.name_text_font
+                        size gui.name_text_size
+
             frame:
                 background None
                 xfill True
                 yfill True
-                padding (50, 26, 50, 24)
+                padding (56, 36, 68, 34)
 
-                vbox:
-                    spacing 10
+                text what id "what":
                     xfill True
-
-                    if who is not None:
-                        frame:
-                            background Frame("images/ui/btn_hud_selected.png", 18, 18)
-                            padding (22, 6)
-                            xalign 0.0
-                            text who id "who":
-                                font gui.name_text_font
-                                size gui.name_text_size
-                    else:
-                        null height 6
-
-                    text what id "what":
-                        xfill True
-                        line_spacing 8
+                    yalign 0.5
+                    line_spacing 9
 
             ## Sağ altta sade ilerleme göstergesi
             text "▾":
                 xalign 0.978
-                yalign 0.92
+                yalign 0.90
                 font gui.mono_font
                 size 26
                 color MS_GOLD
@@ -296,7 +292,7 @@ screen inspect_scene_screen(scene_id, prompt_text="Sahnedeki işaretli nesnelere
                 text_idle_color MS_GOLD
                 text_hover_color "#FFE8B8"
 
-    ## Görsel Üzerindeki Dokunmatik/Tıklanabilir Odak Noktaları
+    ## Görsel Üzerindeki Gizemli Arama Noktaları (Varsayılan: İpucu Gizli — Keşfedildikçe Adı Açılır)
     for hs in hotspots:
         $ is_done = hs["id"] in inspected_hotspots
         $ idle_img = "images/ui/hotspot_done.png" if is_done else ("images/ui/hotspot_cyan.png" if hs["accent"] == "cyan" else "images/ui/hotspot_amber.png")
@@ -309,20 +305,22 @@ screen inspect_scene_screen(scene_id, prompt_text="Sahnedeki işaretli nesnelere
 
             imagebutton:
                 xalign 0.5
-                idle idle_img
+                idle (idle_img if (is_done or inspect_hints_visible) else Transform(idle_img, alpha=0.22))
                 hover hover_img
                 action Function(ms_inspect_hotspot, scene_id, hs["id"])
 
-            frame:
-                xalign 0.5
-                background Frame("images/ui/btn_hud_idle.png", 18, 18)
-                padding (16, 6)
-                text (("✓ " if is_done else "") + hs["short"]):
-                    font gui.mono_font
-                    size (22 if renpy.variant("small") else 17)
-                    color (MS_SILVER_CYAN if hs["accent"] == "cyan" else MS_GOLD)
+            if is_done or inspect_hints_visible:
+                frame:
+                    xalign 0.5
+                    background Frame("images/ui/btn_hud_idle.png", 18, 18)
+                    padding (16, 6)
+                    text (("✓ " + hs["short"]) if is_done else "?"):
+                        substitute False
+                        font gui.mono_font
+                        size (22 if renpy.variant("small") else 17)
+                        color (MS_SILVER_CYAN if hs["accent"] == "cyan" else MS_GOLD)
 
-    ## Alt Panel: İnceleme Yönergesi + Mobilde Kolay Dokunulabilir Kartlar + Devam Butonu
+    ## Alt Panel: Gizemli Keşif Yönergesi + İpucu Göster/Gizle + Bulunanlar + Devam Butonu
     frame:
         xalign 0.5
         yalign 0.975
@@ -335,8 +333,9 @@ screen inspect_scene_screen(scene_id, prompt_text="Sahnedeki işaretli nesnelere
             xfill True
 
             text prompt_text:
+                substitute False
                 font gui.text_font
-                size (34 if renpy.variant("small") else 26)
+                size (32 if renpy.variant("small") else 25)
                 color "#E4DFEC"
 
             hbox:
@@ -344,19 +343,30 @@ screen inspect_scene_screen(scene_id, prompt_text="Sahnedeki işaretli nesnelere
                 yalign 0.5
 
                 hbox:
-                    spacing 14
+                    spacing 12
                     yalign 0.5
+                    textbutton ("İpucu Işıkları: AÇIK" if inspect_hints_visible else "İpucu Göster"):
+                        action ToggleVariable("inspect_hints_visible")
+                        background Frame("images/ui/btn_hud_selected.png" if inspect_hints_visible else "images/ui/btn_hud_idle.png", 18, 18)
+                        hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
+                        padding (20, 12)
+                        text_font gui.mono_font
+                        text_size (22 if renpy.variant("small") else 18)
+                        text_idle_color (MS_GOLD if inspect_hints_visible else "#D7D2E6")
+                        text_hover_color MS_GOLD
+
                     for hs in hotspots:
                         $ is_done = hs["id"] in inspected_hotspots
-                        textbutton (("✓ " if is_done else "◈ ") + hs["short"]):
-                            action Function(ms_inspect_hotspot, scene_id, hs["id"])
-                            background Frame("images/ui/btn_hud_idle.png" if not is_done else "images/ui/btn_hud_selected.png", 18, 18)
-                            hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
-                            padding (22, 14)
-                            text_font gui.mono_font
-                            text_size (26 if renpy.variant("small") else 21)
-                            text_idle_color (MS_SILVER_CYAN if hs["accent"] == "cyan" else MS_GOLD)
-                            text_hover_color "#FFFFFF"
+                        if is_done or inspect_hints_visible:
+                            textbutton (("✓ " + hs["short"]) if is_done else "◈ ???"):
+                                action Function(ms_inspect_hotspot, scene_id, hs["id"])
+                                background Frame("images/ui/btn_hud_selected.png" if is_done else "images/ui/btn_hud_idle.png", 18, 18)
+                                hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
+                                padding (20, 12)
+                                text_font gui.mono_font
+                                text_size (22 if renpy.variant("small") else 18)
+                                text_idle_color (MS_SILVER_CYAN if hs["accent"] == "cyan" else MS_GOLD)
+                                text_hover_color "#FFFFFF"
 
                 textbutton "Konuşmaya Devam Et →":
                     xalign 1.0
@@ -370,7 +380,7 @@ screen inspect_scene_screen(scene_id, prompt_text="Sahnedeki işaretli nesnelere
                     text_color "#100A18"
 
 
-## İnceleme Detay Paneli — Kodla Çizilen Gizem Nesnesi + Canlı 00:17 Saati
+## İnceleme Detay Paneli — Tıklanabilir Tam Ekran Büyütmeli Gizem Nesnesi + Canlı Saat/Çark
 screen inspect_detail_overlay():
     modal True
     zorder 60
@@ -397,6 +407,7 @@ screen inspect_detail_overlay():
                             size (24 if renpy.variant("small") else 18)
                             color MS_GOLD
                         text active_inspect_hotspot["label"]:
+                            substitute False
                             font gui.serif_font
                             size (46 if renpy.variant("small") else 38)
                             color "#F5EFE6"
@@ -414,7 +425,7 @@ screen inspect_detail_overlay():
 
                 add "images/ui/divider_gothic.png" xalign 0.5 zoom 0.92
 
-                ## Kodla Üretilen Nesne Görseli (Canlı 00:17 Saat / Canlı Takılan 17. Diş Çark / Statik Prop)
+                ## Tıklanınca Tam Ekran Okuma (prop_lightbox) Açılan Nesne Görseli
                 if active_inspect_hotspot.get("is_live_clock"):
                     fixed:
                         xalign 0.5
@@ -433,20 +444,38 @@ screen inspect_detail_overlay():
                                 add "images/props/prop_c2_gear_wheel.png" at ms_gear_freed_spin(0.58)
                             else:
                                 add "images/props/prop_c2_gear_wheel.png" at ms_gear_stuck_17(0.58)
-                        frame:
+                        button:
                             background Solid("#0D0816CC")
+                            hover_background Solid("#221738E8")
                             padding (12, 10)
                             yalign 0.5
-                            add active_inspect_hotspot["prop_image"] zoom (0.56 if renpy.variant("small") else 0.62)
+                            action [SetVariable("active_prop_image", active_inspect_hotspot["prop_image"]), SetVariable("active_prop_title", active_inspect_hotspot["label"]), Show("prop_lightbox")]
+                            vbox:
+                                spacing 6
+                                add active_inspect_hotspot["prop_image"] zoom (0.54 if renpy.variant("small") else 0.60)
+                                text "🔍 Tam Ekran Büyüt":
+                                    xalign 0.5
+                                    font gui.mono_font
+                                    size 15
+                                    color MS_GOLD
                 elif active_inspect_hotspot.get("prop_image"):
-                    frame:
+                    button:
                         xalign 0.5
                         background Solid("#0D0816CC")
+                        hover_background Solid("#221738E8")
                         padding (12, 10)
-                        add active_inspect_hotspot["prop_image"] xalign 0.5 zoom (0.64 if renpy.variant("small") else 0.70)
+                        action [SetVariable("active_prop_image", active_inspect_hotspot["prop_image"]), SetVariable("active_prop_title", active_inspect_hotspot["label"]), Show("prop_lightbox")]
+                        vbox:
+                            spacing 6
+                            add active_inspect_hotspot["prop_image"] xalign 0.5 zoom (0.62 if renpy.variant("small") else 0.68)
+                            text "🔍 Belgeyi / Görseli Tam Ekran Okumak İçin Tıkla":
+                                xalign 0.5
+                                font gui.mono_font
+                                size 16
+                                color MS_GOLD
 
                 viewport:
-                    ymaximum (310 if renpy.variant("small") else 300)
+                    ymaximum (300 if renpy.variant("small") else 285)
                     scrollbars "vertical"
                     mousewheel True
                     draggable True
@@ -460,6 +489,7 @@ screen inspect_detail_overlay():
                         xfill True
                         for line in active_inspect_hotspot["lines"]:
                             text line:
+                                substitute False
                                 font gui.text_font
                                 size (32 if renpy.variant("small") else 26)
                                 color "#EAE5F5"
@@ -480,11 +510,13 @@ screen inspect_detail_overlay():
                                             size (22 if renpy.variant("small") else 18)
                                             color MS_GOLD
                                         text (cl["title"] + " (" + cl["time"] + ")"):
+                                            substitute False
                                             font gui.text_font
                                             size (30 if renpy.variant("small") else 25)
                                             color "#FFFFFF"
                                         if cl.get("contradiction"):
                                             text ("Çelişki: " + cl["contradiction"]):
+                                                substitute False
                                                 font gui.text_font
                                                 size (26 if renpy.variant("small") else 22)
                                                 color MS_SILVER_CYAN
@@ -564,7 +596,7 @@ screen clues_screen():
                     xfill True
                     background Frame("images/ui/panel_card.png", 52, 52)
                     padding (36, 30)
-                    text "Bu bölümde henüz toplanmış bir kanıt yok. Sahnelerdeki işaretli nesneleri inceledikçe notların ve görsel kanıtların burada birikecek.":
+                    text "Bu bölümde henüz toplanmış bir kanıt yok. Sahneleri dikkatle inceledikçe notların ve tam ekran okunabilir belgelerin burada birikecek.":
                         size (32 if renpy.variant("small") else 26)
                         color "#C2BCD4"
             else:
@@ -580,11 +612,20 @@ screen clues_screen():
                                 xfill True
 
                                 if cl.get("prop_image"):
-                                    frame:
+                                    button:
                                         background Solid("#0C0815E0")
+                                        hover_background Solid("#221738E8")
                                         padding (10, 10)
                                         yalign 0.5
-                                        add cl["prop_image"] zoom 0.34 xalign 0.5 yalign 0.5
+                                        action [SetVariable("active_prop_image", cl["prop_image"]), SetVariable("active_prop_title", cl["title"]), Show("prop_lightbox")]
+                                        vbox:
+                                            spacing 6
+                                            add cl["prop_image"] zoom 0.34 xalign 0.5 yalign 0.5
+                                            text "🔍 Büyüt":
+                                                xalign 0.5
+                                                font gui.mono_font
+                                                size 14
+                                                color MS_GOLD
 
                                 vbox:
                                     spacing 10
@@ -592,10 +633,12 @@ screen clues_screen():
                                     hbox:
                                         xfill True
                                         text cl["title"]:
+                                            substitute False
                                             font gui.serif_font
                                             size (38 if renpy.variant("small") else 32)
                                             color "#F5EFE6"
                                         text cl["time"]:
+                                            substitute False
                                             xalign 1.0
                                             yalign 0.5
                                             font gui.mono_font
@@ -603,11 +646,13 @@ screen clues_screen():
                                             color MS_GOLD
 
                                     text (cl["date"] + " · " + cl["scene"] + " · İlgili: " + cl["characters"]):
+                                        substitute False
                                         font gui.mono_font
                                         size (22 if renpy.variant("small") else 18)
                                         color MS_LAVENDER
 
                                     text cl["description"]:
+                                        substitute False
                                         size (28 if renpy.variant("small") else 24)
                                         color "#E6E1F0"
                                         line_spacing 6
@@ -618,6 +663,7 @@ screen clues_screen():
                                             background Solid("#131F2CE0")
                                             padding (18, 12)
                                             text ("Çelişki: " + cl["contradiction"]):
+                                                substitute False
                                                 size (26 if renpy.variant("small") else 22)
                                                 color MS_SILVER_CYAN
 
@@ -1920,4 +1966,209 @@ screen ch03_end_card(ending_id):
                     padding (36, 14)
                     text_font gui.mono_font
                     text_size (26 if renpy.variant("small") else 21)
+                    text_color "#100A18"
+
+
+## ============================================================================
+## 7. TAM EKRAN BELGE / MEKTUP / FOTOĞRAF BÜYÜTME (PROP LIGHTBOX)
+## ============================================================================
+screen prop_lightbox():
+    modal True
+    zorder 140
+    if active_prop_image:
+        add Solid("#05030AF0")
+        vbox:
+            xalign 0.5
+            yalign 0.5
+            spacing 20
+
+            text active_prop_title:
+                substitute False
+                xalign 0.5
+                font gui.serif_font
+                size (42 if renpy.variant("small") else 34)
+                color MS_GOLD
+
+            frame:
+                xalign 0.5
+                background Frame("images/ui/panel_card.png", 52, 52)
+                padding (26, 22)
+                add active_prop_image xalign 0.5 yalign 0.5 zoom (1.58 if renpy.variant("small") else 1.78)
+
+            textbutton "Tam Ekranı Kapat ×":
+                xalign 0.5
+                action Hide("prop_lightbox")
+                background Frame("images/ui/btn_primary_idle.png", 24, 24)
+                hover_background Frame("images/ui/btn_primary_hover.png", 24, 24)
+                padding (42, 14)
+                text_font gui.mono_font
+                text_size (26 if renpy.variant("small") else 21)
+                text_color "#100A18"
+
+
+## ============================================================================
+## 8. CANLI SAAT ARA SAHNESİ (00:16→00:17 / 00:17→00:18 / 00:18→00:19)
+## ============================================================================
+screen clock_transition_cutscene(time_header, caption, start_deg=96.0, end_deg=102.0, dial_img="images/props/prop_clock_dial.png"):
+    modal True
+    zorder 95
+    add Solid("#06040CE6")
+
+    frame:
+        xalign 0.5
+        yalign 0.5
+        xsize (1500 if renpy.variant("small") else 1020)
+        background Frame("images/ui/panel_card.png", 52, 52)
+        padding (54, 42)
+
+        vbox:
+            spacing 18
+            xfill True
+
+            text time_header:
+                substitute False
+                xalign 0.5
+                font gui.mono_font
+                size (24 if renpy.variant("small") else 19)
+                color MS_GOLD
+
+            fixed:
+                xalign 0.5
+                xysize (430, 430)
+                add dial_img xalign 0.5 yalign 0.5 zoom 0.82
+                add "images/props/prop_clock_hour.png" at ms_clock_hour_0017(0.82)
+                add "images/props/prop_clock_minute.png" at ms_clock_minute_sweep(start_deg, end_deg, 0.82)
+
+            text caption:
+                substitute False
+                xalign 0.5
+                text_align 0.5
+                font gui.serif_italic_font
+                size (30 if renpy.variant("small") else 25)
+                color "#E4DFEC"
+
+            textbutton "Devam Et →":
+                xalign 1.0
+                action Return(True)
+                background Frame("images/ui/btn_primary_idle.png", 24, 24)
+                hover_background Frame("images/ui/btn_primary_hover.png", 24, 24)
+                padding (40, 14)
+                text_font gui.mono_font
+                text_size (26 if renpy.variant("small") else 21)
+                text_color "#100A18"
+
+
+## ============================================================================
+## 9. ETKİLEŞİMLİ GİZEM BULMACASI — 4 HANELİ PİRİNÇ KİLİT KADRANI (0 KOTA)
+## ============================================================================
+screen puzzle_dial_lock(title, riddle_text, target_code, hint_text):
+    modal True
+    zorder 85
+    add Solid("#07040CE0")
+
+    frame:
+        xalign 0.5
+        yalign 0.5
+        xsize (1560 if renpy.variant("small") else 1080)
+        background Frame("images/ui/panel_card.png", 52, 52)
+        padding (54, 40)
+
+        vbox:
+            spacing 20
+            xfill True
+
+            text "GİZEM BULMACASI · PİRİNÇ KİLİT":
+                xalign 0.5
+                font gui.mono_font
+                size (22 if renpy.variant("small") else 18)
+                color MS_GOLD
+
+            text title:
+                substitute False
+                xalign 0.5
+                font gui.serif_font
+                size (44 if renpy.variant("small") else 36)
+                color "#F7F2FA"
+
+            text riddle_text:
+                substitute False
+                xalign 0.5
+                text_align 0.5
+                font gui.text_font
+                size (28 if renpy.variant("small") else 24)
+                color "#DCD6EB"
+                line_spacing 6
+
+            ## 4 Haneli Pirinç Kadran
+            hbox:
+                xalign 0.5
+                spacing 24
+                for idx, val in [(0, puzzle_d0), (1, puzzle_d1), (2, puzzle_d2), (3, puzzle_d3)]:
+                    frame:
+                        background Solid("#140D24F0")
+                        padding (22, 16)
+                        vbox:
+                            spacing 10
+                            xalign 0.5
+                            textbutton "▲":
+                                xalign 0.5
+                                action Function(ms_puzzle_step, idx, 1)
+                                background Frame("images/ui/btn_hud_idle.png", 18, 18)
+                                hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
+                                padding (20, 8)
+                                text_size 24
+                                text_idle_color MS_GOLD
+                            text str(val):
+                                xalign 0.5
+                                font gui.mono_font
+                                size 56
+                                color "#F7F2FA"
+                            textbutton "▼":
+                                xalign 0.5
+                                action Function(ms_puzzle_step, idx, -1)
+                                background Frame("images/ui/btn_hud_idle.png", 18, 18)
+                                hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
+                                padding (20, 8)
+                                text_size 24
+                                text_idle_color MS_GOLD
+
+            frame:
+                xfill True
+                background Solid("#131C2AD8")
+                padding (22, 14)
+                text ("İpucu: " + hint_text):
+                    substitute False
+                    xalign 0.5
+                    text_align 0.5
+                    font gui.serif_italic_font
+                    size (24 if renpy.variant("small") else 21)
+                    color MS_SILVER_CYAN
+
+            if puzzle_feedback:
+                text puzzle_feedback:
+                    substitute False
+                    xalign 0.5
+                    font gui.mono_font
+                    size 20
+                    color ("#9AE6B4" if "AÇILDI" in puzzle_feedback else "#F6AD55")
+
+            hbox:
+                xalign 1.0
+                spacing 16
+                textbutton "Sıfırla":
+                    action Function(ms_puzzle_reset)
+                    background Frame("images/ui/btn_hud_idle.png", 18, 18)
+                    hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
+                    padding (26, 14)
+                    text_font gui.mono_font
+                    text_size 20
+                    text_idle_color "#D7D2E6"
+                    text_hover_color MS_GOLD
+                textbutton "Kilidi Dene →":
+                    action If(("%d%d%d%d" % (puzzle_d0, puzzle_d1, puzzle_d2, puzzle_d3)) == target_code, true=[Function(ms_play_sfx, "door_open"), Return(True)], false=Function(ms_puzzle_check, target_code))
+                    background Frame("images/ui/btn_primary_idle.png", 24, 24)
+                    hover_background Frame("images/ui/btn_primary_hover.png", 24, 24)
+                    padding (36, 14)
+                    text_font gui.mono_font
+                    text_size 22
                     text_color "#100A18"

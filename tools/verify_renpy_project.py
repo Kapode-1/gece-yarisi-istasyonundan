@@ -219,6 +219,7 @@ def check_screens_rpy_rules():
         "screen ch02_start_picker():", "screen ch02_end_card(", "screen letter_modal():",
         "screen ch03_start_picker():", "screen clock_release_modal():", "screen ch03_end_card(",
         "screen memories_gallery():", "screen cg_lightbox():",
+        "screen prop_lightbox():", "screen clock_transition_cutscene(", "screen puzzle_dial_lock(",
     ):
         if required not in text:
             fail(f"screens.rpy missing self-contained definition: {required}")
@@ -456,7 +457,16 @@ def run_story_state_runtime_tests(graph_meta):
         store.visited_scenes = []
         store.active_inspect_hotspot = None
         store.active_inspect_first_time = False
+        store.inspect_hints_visible = False
         store.clues_tab = 1
+        store.active_cg_id = None
+        store.active_prop_image = None
+        store.active_prop_title = ""
+        store.puzzle_d0 = 0
+        store.puzzle_d1 = 0
+        store.puzzle_d2 = 0
+        store.puzzle_d3 = 0
+        store.puzzle_feedback = ""
 
     persistent.unlocked_endings = []
     persistent.completed_routes = []
@@ -635,6 +645,62 @@ def run_story_state_runtime_tests(graph_meta):
     ld1, tot1, det1 = ns["ms_audio_pack_status"]()
     if not (ld0 == 0 and tot0 == 12 and ld1 == 12 and tot1 == 12 and len(det1) == 12):
         fail(f"ms_audio_pack_status mismatch: ({ld0}/{tot0}), ({ld1}/{tot1})")
+
+    # Verify all 12 real .ogg files exist on disk with valid OggS header
+    valid_ogg_count = 0
+    for cue_id, rel_path in sorted(ns["AUDIO_FILES"].items()):
+        ap = GAME / rel_path
+        if not ap.exists():
+            fail(f"Missing real audio file on disk: game/{rel_path}")
+            continue
+        hdr = ap.read_bytes()[:4]
+        if hdr != b"OggS":
+            fail(f"Audio file game/{rel_path} does not have valid OggS header (got {hdr!r})")
+            continue
+        valid_ogg_count += 1
+
+    # Static Ren'Py interpolation safety check: no unescaped [ ... ] in catalog text or dialogue
+    unsafe_bracket_re = re.compile(r"(?<!\[)\[[^\[\]]+\](?!\])")
+    def scan_catalog_strings(obj, origin):
+        if isinstance(obj, str):
+            if unsafe_bracket_re.search(obj):
+                fail(f"Unsafe unescaped [...] in {origin}: {obj!r}")
+        elif isinstance(obj, dict):
+            for k, v in obj.items():
+                scan_catalog_strings(v, f"{origin}.{k}")
+        elif isinstance(obj, (list, tuple)):
+            for idx_item, v in enumerate(obj):
+                scan_catalog_strings(v, f"{origin}[{idx_item}]")
+
+    for cat_name in (
+        "CLUE_CATALOG", "HOTSPOT_CATALOG", "MEMORY_GALLERY_CATALOG",
+        "ENDING_CATALOG", "CH02_ENDING_CATALOG", "CH03_ENDING_CATALOG",
+    ):
+        scan_catalog_strings(ns[cat_name], cat_name)
+
+    for sf in [GAME / "script.rpy"] + sorted((GAME / "scripts").glob("*.rpy")):
+        for idx_ln, raw_ln in enumerate(sf.read_text(encoding="utf-8").splitlines(), 1):
+            m_say = re.match(r'^\s*(?:deniz|eylul|kemal|arda|nevin|rasim|mono|narrator)\s+"(.*)"\s*$', raw_ln)
+            if m_say and unsafe_bracket_re.search(m_say.group(1)):
+                fail(f"Unsafe unescaped [...] in {sf.name}:{idx_ln}: {m_say.group(1)!r}")
+
+    # Verify interactive brass dial lock puzzle engine (0017 & 1966)
+    reset_state()
+    ns["ms_puzzle_reset"]()
+    if ns["ms_puzzle_check"]("0017") is not False:
+        fail("Puzzle accepted wrong code 0000 instead of 0017!")
+    ns["ms_puzzle_step"](2, 1)
+    for _ in range(7):
+        ns["ms_puzzle_step"](3, 1)
+    if ns["ms_puzzle_check"]("0017") is not True:
+        fail("Puzzle rejected valid code 0017!")
+    ns["ms_puzzle_reset"]()
+    for idx_d, digit in enumerate((1, 9, 6, 6)):
+        for _ in range(digit):
+            ns["ms_puzzle_step"](idx_d, 1)
+    if ns["ms_puzzle_check"]("1966") is not True:
+        fail("Puzzle rejected valid code 1966!")
+    ok(f"Verified v1.1.0 additions: {valid_ogg_count}/12 valid OggS audio files, 0 unsafe [...] brackets, and brass dial puzzles (0017 & 1966).")
 
     # Per-route pacing metrics for all 9 routes across 3 chapters
     lc = graph_meta["scene_line_counts"]

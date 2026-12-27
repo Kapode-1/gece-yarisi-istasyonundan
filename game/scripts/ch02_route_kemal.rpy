@@ -32,14 +32,23 @@ label c2_s05b_lower_archive:
     deniz "Yani o zamandan beri her şey bu çekmecedeydi."
     kemal "Evet. Atmaya gönlüm elvermedi, ortaya çıkarmaya da cesaretim yetmedi."
 
-    narrator "Kemal çekmeceden ince, mavi karbon mürekkebiyle kaplı eski bir yaprağı ve köşesi sararmış kapalı küçük bir ahşap kutuyu masanın üstüne koyuyor."
+    narrator "Kemal çekmeceden ince, mavi karbon mürekkebiyle kaplı eski bir yaprağı ve köşesi sararmış şifreli küçük bir ahşap kutuyu masanın üstüne koyuyor."
 
-    ## ETKİLEŞİMLİ İNCELEME: Yırtık Sayfanın Mavi Karbon Kopyası
+    ## MİNİ BULMACA #2: Rıfat Usta'nın R.U. 17 Emanet Kutusu (0017)
     hide deniz with dissolve
     hide kemal with dissolve
+    $ ms_puzzle_reset()
+    call screen puzzle_dial_lock(
+        "R.U. 17 — Kilitli Alt Raf Kutusu",
+        "Rıfat Usta'nın 17 yıl önce Kemal'e bıraktığı ahşap emanet kutusu dört haneli pirinç kilitle mühürlü. Anahtardaki ve durmuş saatteki sayıyı hizala.",
+        "0017",
+        "Anahtar sapında 'R.U. 17' kazılı — kırılma dakikası: 00:17."
+    )
+
+    ## ETKİLEŞİMLİ İNCELEME: Yırtık Sayfanın Mavi Karbon Kopyası
     call screen inspect_scene_screen(
         "c2_s05b_lower_archive",
-        "Kemal'in kilitli alt raftan çıkardığı mavi karbon kopyayı inceleyip 17 yıl önce yırtılan sayfanın aslını okuyabilirsin."
+        "Kutu açıldı! Masadaki mavi karbon kopyayı bulup 17 yıl önce yırtılan sayfanın aslını oku."
     )
 
     show deniz at ms_left("deniz") with dissolve

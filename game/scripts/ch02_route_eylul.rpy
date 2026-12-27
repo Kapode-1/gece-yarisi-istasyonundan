@@ -37,8 +37,10 @@ label c2_s05a_clockmaker_shop:
 
     deniz "Eski tren garından geliyoruz. Kapı üstündeki büyük saat hakkında konuşmak istedik."
 
-    narrator "Nevin'in parmakları masadaki cımbızın üstünde bir saniyeliğine duruyor."
+    show nevin at ms_react_shock("right")
+    narrator "Nevin'in parmakları masadaki cımbızın üstünde bir saniyeliğine donuyor."
     narrator "Çok kısa bir duraksama — ama tezgâhtaki sarı lambanın altında gözden kaçmıyor."
+    show nevin at ms_right("nevin")
 
     nevin "O istasyonun saatini babam kurdu."
     nevin "Ben tamir etmeye gitmem. Bırakın 00:17'de dursun."
@@ -55,7 +57,7 @@ label c2_s05a_clockmaker_shop:
     hide nevin with dissolve
     call screen inspect_scene_screen(
         "c2_s05a_clockmaker_shop",
-        "Nevin'in meşe tezgâhında duran 60 dişli pirinç saat çarkını inceleyebilirsin."
+        "Atölye tezgâhını dikkatlice tara — sarı lambanın altında garın saatine ait eski bir parça parlıyor."
     )
 
     show deniz at ms_left("deniz") with dissolve
@@ -74,9 +76,20 @@ label c2_s05a_clockmaker_shop:
     deniz "Evet. Ertesi sabahki sayfa da yırtılmış."
     narrator "Nevin kısa, buruk bir tebessümle çayından bir yudum alıyor."
     nevin "Kayıp falan olmadım."
-    nevin "O gece babama haber vermeden şehirden ayrılmaya karar verdim. Güney geçidi kilitliydi; yan kapıdan Peron 3'e çıktım."
-    nevin "O peronda... garip bir an yaşadım. Trene binmedim."
-    nevin "Bavulumu bırakıp arka servis kapısından çıktım, sabah ilk otobüsle gittim. İnsanlar açıklayamadığı gidişlere 'kayıp' yazıyor."
+
+    ## GEÇMİŞ FLASHBACK'İ — ON YEDİ YIL ÖNCE (PERON 03)
+    scene bg platform_3 with flashback_in
+    show fx flashback_frame
+    show fx midnight_rain
+    narrator "{font=fonts/LabelMono.ttf}{size=20}{color=#F4D08A}ANILAR · ON YEDİ YIL ÖNCE · 00:17{/color}{/size}{/font}\n“O gece babama haber vermeden şehirden ayrılmaya karar verdim. Güney geçidi kilitliydi; yan kapıdan Peron 3'e çıktım. Trene binmedim — bavulumu bırakıp arka servis kapısından yürüdüm.”"
+
+    scene bg c2_clockmaker_shop with flashback_in
+    show fx amber_aura
+    show fx golden_motes
+    show deniz at ms_left("deniz") with dissolve
+    show nevin at ms_right("nevin") with dissolve
+
+    nevin "Sabah ilk otobüsle gittim. İnsanlar açıklayamadığı gidişlere 'kayıp' yazıyor."
 
     hide deniz with dissolve
     show eylul at ms_left("eylul") with dissolve

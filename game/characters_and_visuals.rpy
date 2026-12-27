@@ -264,14 +264,47 @@ transform ms_fx_gear_bg_spin:
         linear 0.01 rotate 0.0
         repeat
 
-image fx moonlight_beams  = At("images/fx/fx_moonlight_beams.png", ms_fx_moonlight)
-image fx morning_sunbeams = At("images/fx/fx_morning_sunbeams.png", ms_fx_moonlight)
+transform ms_fx_sunbeams_sweep:
+    blend "add"
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zoom 1.04
+    alpha 0.48
+    block:
+        parallel:
+            easein 4.2 alpha 0.82
+            easeout 4.2 alpha 0.44
+        parallel:
+            ease 5.5 xoffset 22 yoffset -6
+            ease 5.5 xoffset -18 yoffset 6
+        repeat
+
+transform ms_fx_flashback_pulse:
+    alpha 0.84
+    block:
+        ease 3.2 alpha 0.96
+        ease 3.2 alpha 0.80
+        repeat
+
+image fx wind_gusts = SnowBlossom(
+    "images/ui/particle_wind.png",
+    count=16,
+    border=120,
+    xspeed=(260, 440),
+    yspeed=(14, 42),
+    start=4,
+    fast=True,
+)
+
+image fx moonlight_beams  = At("images/fx/fx_moonlight_beams.png", ms_fx_sunbeams_sweep)
+image fx morning_sunbeams = At("images/fx/fx_morning_sunbeams.png", ms_fx_sunbeams_sweep)
 image fx dusk_amber       = At("images/fx/fx_dusk_amber.png", ms_fx_amber_breath)
-image fx dawn_glow        = At("images/fx/fx_dawn_glow.png", ms_fx_amber_breath)
+image fx dawn_glow        = At("images/fx/fx_dawn_glow.png", ms_fx_sunbeams_sweep)
 image fx cyan_mist        = At("images/fx/fx_cyan_mist.png", ms_fx_mist_drift)
 image fx amber_aura       = At("images/fx/fx_amber_aura.png", ms_fx_amber_breath)
 image fx train_headlights = At("images/fx/fx_train_headlights.png", ms_fx_headlight_pulse)
 image fx clockwork_gears  = At("images/props/prop_c2_gear_wheel.png", ms_fx_gear_bg_spin)
+image fx flashback_frame  = At("images/fx/fx_flashback_frame.png", ms_fx_flashback_pulse)
 image fx vignette         = "images/ui/vignette_gothic.png"
 
 ## Canlı 00:17 Takılı Saat İbreleri (ATL — her saniye 17. dakikada titreyip geri atar)
@@ -292,6 +325,18 @@ transform ms_clock_minute_stuck(sc=0.76):
         pause 0.10
         ease 0.09 rotate 102.0
         repeat
+
+## Canlı Ara Sahne Saat Süpürmesi (00:14→00:17, 00:16→00:17, 00:17→00:18, 00:18→00:19)
+transform ms_clock_minute_sweep(start_deg=96.0, end_deg=102.0, sc=0.84):
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zoom sc
+    rotate start_deg
+    pause 0.45
+    ease 0.85 rotate end_deg
+    pause 0.15
+    ease 0.08 rotate (end_deg + 1.4)
+    ease 0.09 rotate end_deg
 
 ## Canlı 00:17 -> 00:18 -> 00:19 Serbest Kalan Saat İbresi (Bölüm 03 Doruk Animasyonu)
 transform ms_clock_minute_release_0018(sc=0.92):
@@ -329,6 +374,58 @@ transform ms_gear_freed_spin(sc=0.58):
     linear 12.0 rotate 360.0
     repeat
 
+## ============================================================================
+## KARAKTER DUYGU TEPKİ ANİMASYONLARI (0-KOTA ATL — Şaşırma, İç Çekme, Onay, Ürperme)
+## ============================================================================
+transform ms_react_shock(side="right"):
+    anchor (0.5, 1.0)
+    pos (0.73 if side == "right" else 0.27, 1.02)
+    xzoom (-1.0 if side == "right" else 1.0)
+    yzoom 1.0
+    ease 0.08 yoffset -28 xzoom (-1.045 if side == "right" else 1.045) yzoom 1.045
+    ease 0.07 yoffset 6 xoffset 10
+    ease 0.07 xoffset -8
+    ease 0.09 xoffset 0 yoffset 0 xzoom (-1.02 if side == "right" else 1.02) yzoom 1.02
+
+transform ms_react_sigh(side="right"):
+    anchor (0.5, 1.0)
+    pos (0.73 if side == "right" else 0.27, 1.02)
+    xzoom (-1.0 if side == "right" else 1.0)
+    yzoom 1.0
+    ease 0.38 yoffset 22 xzoom (-0.99 if side == "right" else 0.99) yzoom 0.99
+    pause 0.18
+    ease 0.45 yoffset 0 xzoom (-1.01 if side == "right" else 1.01) yzoom 1.01
+
+transform ms_react_nod(side="right"):
+    anchor (0.5, 1.0)
+    pos (0.73 if side == "right" else 0.27, 1.02)
+    xzoom (-1.0 if side == "right" else 1.0)
+    yzoom 1.0
+    ease 0.14 yoffset 14
+    ease 0.14 yoffset 0
+    ease 0.14 yoffset 10
+    ease 0.16 yoffset 0
+
+transform ms_react_shiver(side="right"):
+    anchor (0.5, 1.0)
+    pos (0.73 if side == "right" else 0.27, 1.02)
+    xzoom (-1.0 if side == "right" else 1.0)
+    yzoom 1.0
+    linear 0.05 xoffset -7
+    linear 0.05 xoffset 7
+    linear 0.05 xoffset -5
+    linear 0.05 xoffset 5
+    linear 0.06 xoffset 0
+
+transform ms_react_lean(side="right"):
+    anchor (0.5, 1.0)
+    pos (0.73 if side == "right" else 0.27, 1.02)
+    xzoom (-1.0 if side == "right" else 1.0)
+    yzoom 1.0
+    ease 0.28 xzoom (-1.055 if side == "right" else 1.055) yzoom 1.055 yoffset -8
+    pause 0.4
+    ease 0.35 xzoom (-1.02 if side == "right" else 1.02) yzoom 1.02 yoffset 0
+
 ## Sinematik 0-Kota Kamera Hareketleri (Hareketli Vagon & Yavaş Nefes)
 transform ms_cam_train_sway:
     anchor (0.5, 0.5)
@@ -352,3 +449,4 @@ define slow_dissolve = Dissolve(0.75)
 define mist_fade = Fade(0.55, 0.2, 0.65, color="#0D0917")
 define flash_cyan = Fade(0.15, 0.1, 0.45, color="#8BBFC4")
 define flash_amber = Fade(0.15, 0.1, 0.45, color="#D9A35F")
+define flashback_in = Fade(0.35, 0.15, 0.45, color="#D9C8A9")

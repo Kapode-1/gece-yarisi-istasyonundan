@@ -32,14 +32,25 @@ label s05b_archive_room:
 
     deniz "Masadaki defterle şu yanındaki dosyaya bir dakika bakabilir miyim? Sadece tarih ve saate."
 
-    narrator "Kemal bir an masanın üstündeki dosyayı kapatacak gibi elini uzatıyor, sonra duruyor. Omuzları düşüyor ve yana çekiliyor."
+    narrator "Kemal bir an masanın üstündeki pirinç kilitli klasörü kapatacak gibi elini uzatıyor, sonra duruyor. Omuzları düşüyor ve yana çekiliyor."
+    show kemal at ms_react_sigh("right")
+    show kemal at ms_right("kemal")
 
-    ## ETKİLEŞİMLİ İNCELEME: Sefer Defteri vs Resmî Bakım Raporu
+    ## MİNİ BULMACA #1: Arşiv Klasörü Pirinç Kilidi (0017)
     hide deniz with dissolve
     hide kemal with dissolve
+    $ ms_puzzle_reset()
+    call screen puzzle_dial_lock(
+        "Arşiv Klasörü Pirinç Kilidi",
+        "Yedi yıl önceki gece sefer defteri pirinç bir şifreli kelepçeyle kapalı. İstasyonun durmuş saatinin dört hanesini kadranlara yerleştir.",
+        "0017",
+        "Kapı üstündeki analog saat ve yedi yıl önceki son seferin saati: 00:17."
+    )
+
+    ## ETKİLEŞİMLİ İNCELEME: Sefer Defteri vs Resmî Bakım Raporu
     call screen inspect_scene_screen(
         "s05b_archive_room",
-        "Masada açık duran Sefer Defteri ile Resmî Bakım Raporunu inceleyip iki zaman damgasını karşılaştırabilirsin."
+        "Kilit açıldı! Masadaki belgeleri dikkatlice inceleyip iki zaman damgası arasındaki çelişkiyi bul."
     )
 
     show deniz at ms_left("deniz") with dissolve

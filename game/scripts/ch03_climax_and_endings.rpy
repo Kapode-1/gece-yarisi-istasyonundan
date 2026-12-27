@@ -62,6 +62,7 @@ label c3_s08_beyond_the_rails:
 
     scene bg c3_coastal_pier with slow_dissolve
     show fx dawn_glow
+    show fx wind_gusts
     show fx golden_motes
 
     narrator "Doğu ufkunda ince, soluk altın-pembe bir şafak çizgisi beliriyor. Deniz sakin; fenerin sıcak ışığı gün ağarırken yavaşça yumuşuyor."
@@ -119,6 +120,16 @@ label c3_s09_ending_morning_train:
     $ ms_add_memory("mem_c3_ending_morning_train")
     $ ms_play_ambient("morning_harbor")
     $ ms_play_music("dawn_piano")
+    $ ms_play_sfx("clock_tick")
+
+    ## CANLI SAAT ARA SAHNESİ: 00:18 -> 00:19 ve arka plan altın şafağa dönüşür
+    call screen clock_transition_cutscene(
+        "00:18 → 00:19 · ŞAFAK GARI",
+        "Pirinç yelkovan engelsizce 00:19'u aşıyor — yüksek taş kemerlerden ilk kez sıcak sabah güneşi içeri doluyor.",
+        start_deg=108.0,
+        end_deg=114.0,
+        dial_img="images/props/prop_clock_dial_0019.png"
+    )
 
     scene bg c3_dawn_station with slow_dissolve
     show fx dawn_glow

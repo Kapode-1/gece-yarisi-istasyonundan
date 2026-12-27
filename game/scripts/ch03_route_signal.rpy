@@ -33,24 +33,35 @@ label c3_s05b_signal_box:
 
     hide deniz with dissolve
     show arda at ms_left("arda") with dissolve
+    show arda at ms_react_shock("left")
 
     arda "Beni gördünüz mü?! Kimse o hatta inmiyor sanıyordum!"
+    show arda at ms_left("arda")
     rasim "Ben bu rayın üstünde elli yıl yaşadım, oğlum. Çakıl taşı yerinden oynasa duyarım."
 
     hide arda with dissolve
     show deniz at ms_left("deniz") with dissolve
 
     deniz "Rasim Usta... Bize 1966'da bu garın açıldığı geceyi ve Peron 3'ü anlatabilir misiniz?"
-    narrator "Rasim Usta kısa bir an duvardaki demir makas kollarına bakıyor, sonra masanın alt çekmecesinden koyu mavi bir ozalit rulosu çıkarıp lambanın altına seriyor."
+    narrator "Rasim Usta kısa bir an duvardaki demir makas kollarına bakıyor, sonra masanın altından pirinç kilitli eski ozalit sandığını çıkarıyor."
 
-    rasim "Herkes 00:17'yi garip bir uğursuzluk sanıyor. Oysa açın da Mimar Halit Bey'in kendi el yazısını görün."
+    rasim "Herkes 00:17'yi garip bir uğursuzluk sanıyor. Şu sandığın kuruluş yılını çevir de Mimar Halit Bey'in kendi el yazısını gör, evlat."
 
-    ## ETKİLEŞİMLİ İNCELEME: Mimar Halit Bey'in 1966 Mavi Ozalit Planı
+    ## MİNİ BULMACA #3: 1966 Kuruluş Sandığı Kilidi (1966)
     hide deniz with dissolve
     hide rasim with dissolve
+    $ ms_puzzle_reset()
+    call screen puzzle_dial_lock(
+        "Mimar Halit Bey'in 1966 Ozalit Sandığı",
+        "Rasim Usta'nın altmış yıldır sakladığı mimari plan sandığı istasyonun açılış yılıyla kilitli. Dört haneli kuruluş yılını kadranlara gir.",
+        "1966",
+        "Saat kulesi plaketindeki ve Rasim Usta'nın az önce andığı kuruluş yılı: 1966."
+    )
+
+    ## ETKİLEŞİMLİ İNCELEME: Mimar Halit Bey'in 1966 Mavi Ozalit Planı
     call screen inspect_scene_screen(
         "c3_s05b_signal_box",
-        "Rasim Usta'nın 60 yıldır sakladığı 1966 mavi ozalit planını inceleyebilirsin."
+        "Sandık açıldı! Masaya yayılan mavi ozalit planı incele."
     )
 
     show deniz at ms_left("deniz") with dissolve
