@@ -11,7 +11,6 @@ label s06_announcement:
     $ ms_play_sfx("station_announcement")
 
     scene bg waiting_hall with mist_fade
-    show fx golden_motes
 
     narrator "İstasyonun yüksek tavanındaki eski metal hoparlörlerden önce kuru bir cızırtı, ardından yıllar öncesinin analog bant kayıtlarını andıran sakin bir ses yayılıyor."
 
@@ -75,7 +74,7 @@ label s08_last_ticket:
     else:
         mono "Bu istasyonun taşlarında yedi yıl önceki geceden kalma bir eksik parça var. Her şeyi çözmedim ama artık aynı insan değilim."
 
-    mono "İstasyonun gösterdiği ihtimal geçmişi silmedi. Yedi yıl geri gelmiyor. Ama bu kapıdan bu gece nasıl çıkacağım hâlâ benim elimde."
+    mono "Yedi yıl geri gelmiyor. Ama bu kapıdan bu gece nasıl çıkacağım hâlâ benim elimde."
 
     if active_route == "eylul":
         show deniz at ms_left("deniz") with dissolve
@@ -99,27 +98,27 @@ label s08_last_ticket:
         "Bu gece son biletini nereye keseceksin? (Bölüm 01 Final Kararı)"
 
         "Eylül'ün yanına yürü. Yarım kalan konuşmayı gerçek dünyada tamamla." if active_route == "eylul":
-            $ ms_apply_choice("c08_choose_eylul", add_flags=["ending_chosen_eylul"], set_ending="eylul_yolu")
+            $ ms_apply_choice("c08_choose_eylul", set_ending="eylul_yolu")
             jump s09_ending_eylul
 
         "Eylül'ün yanına dön; cebindeki bileti ve bu gece öğrendiğini ona anlat." if active_route in ("kemal", "arda") and ms_has_flag("flag_showed_ticket_eylul") and rel_eylul >= 58:
-            $ ms_apply_choice("c08_choose_eylul_cross", add_flags=["ending_chosen_eylul", "flag_cross_route_ending"], set_ending="eylul_yolu")
+            $ ms_apply_choice("c08_choose_eylul_cross", add_flags=["flag_cross_route_ending"], set_ending="eylul_yolu")
             jump s09_ending_eylul
 
         "Kemal'in arşivine dön. Saklanan kaydın arkasındaki gerçeği kapatma." if active_route == "kemal":
-            $ ms_apply_choice("c08_choose_record", add_flags=["ending_chosen_record"], set_ending="kayip_kayit")
+            $ ms_apply_choice("c08_choose_record", set_ending="kayip_kayit")
             jump s09_ending_record
 
         "Arşiv Odası'na in ve Kemal'den saatlerin neden değiştiğini sor." if active_route == "arda" and ms_knows("fact_log_tampered"):
-            $ ms_apply_choice("c08_choose_record_cross", add_flags=["ending_chosen_record", "flag_cross_route_ending"], set_ending="kayip_kayit")
+            $ ms_apply_choice("c08_choose_record_cross", add_flags=["flag_cross_route_ending"], set_ending="kayip_kayit")
             jump s09_ending_record
 
         "Peron 3'e, “Gitmediğin Yer” tabelasının altına yürü." if active_route == "arda":
-            $ ms_apply_choice("c08_choose_platform3", add_flags=["ending_chosen_untraveled"], set_ending="gitmedigin_yer")
+            $ ms_apply_choice("c08_choose_platform3", set_ending="gitmedigin_yer")
             jump s09_ending_untraveled
 
         "Çizelgede olmayan 00:17 seferinin peşinden Peron 3'e in." if active_route in ("eylul", "kemal") and ms_has_clue("clue_timetable_gap") and ms_knows("fact_station_anomaly"):
-            $ ms_apply_choice("c08_choose_platform3_cross", add_flags=["ending_chosen_untraveled", "flag_cross_route_ending"], set_ending="gitmedigin_yer")
+            $ ms_apply_choice("c08_choose_platform3_cross", add_flags=["flag_cross_route_ending"], set_ending="gitmedigin_yer")
             jump s09_ending_untraveled
 
 
@@ -135,7 +134,6 @@ label s09_ending_eylul:
 
     scene bg platform_2 with mist_fade
     show fx cyan_mist
-    show fx golden_motes
     show fx crimson_petals
     show deniz at ms_left("deniz") with dissolve
     show eylul at ms_right("eylul") with dissolve
@@ -157,7 +155,9 @@ label s09_ending_eylul:
 
     narrator "Eylül trençkotunun cebinden o eski fotoğrafı değil, bu kez elini çıkarıyor. Parmakları soğuk; yağmur dinmeye başlarken giriş kapısına doğru birlikte yürüyoruz."
 
-    if ms_knows("fact_ticket_platform_2"):
+    if ms_has_flag("flag_kept_ticket_hidden"):
+        deniz "Girişte cebimde saklamıştım — üstünde Peron 2 yazan o eski bilet. Az önce gişenin kenarına bıraktım; artık saklamanın bir anlamı kalmadı."
+    elif ms_knows("fact_ticket_platform_2"):
         deniz "Cebimdeki eski bileti gişenin kenarına bıraktım. Artık yedi yıl öncesinin peron numarasını taşımama gerek yok."
 
     eylul "Yarın sabah on gibi rıhtımdaki eski fırının önünde buluşalım mı? Tren yok, bavul yok. Sadece iki kahve."
@@ -167,7 +167,6 @@ label s09_ending_eylul:
     $ ms_play_sfx("door_open")
     scene bg rainy_city with slow_dissolve
     show fx moonlight_beams
-    show fx golden_motes
 
     narrator "İstasyonun ağır ahşap kapısını itip dışarı çıkıyoruz. Yağmur ince bir çiselemeye dönmüş; gece havası serin ama temiz."
     narrator "Caddenin karşısındaki eski belediye binasının ışıklı saati hafif bir tıkla rakam değiştiriyor: 00:18."
@@ -199,7 +198,6 @@ label s09_ending_record:
 
     scene bg archive_room with mist_fade
     show fx amber_aura
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
     show kemal at ms_right("kemal") with dissolve
 
@@ -262,7 +260,6 @@ label s09_ending_untraveled:
 
     scene bg platform_3 with mist_fade
     show fx train_headlights
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
     show arda at ms_right("arda") with dissolve
 

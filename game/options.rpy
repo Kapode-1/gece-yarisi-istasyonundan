@@ -4,7 +4,7 @@
 
 define config.name = _("Gece Yarısı İstasyonundan")
 define gui.show_name = True
-define config.version = "1.1.0-season1"
+define config.version = "1.2.0-season1-rc1"
 
 define gui.about = _p("""
 {b}GECE YARISI İSTASYONUNDAN — SEZON 1 (TAM SÜRÜM){/b}
@@ -56,6 +56,7 @@ define config.end_game_transition = Fade(0.6, 0.2, 0.6, color="#0B0712")
 define config.window = "auto"
 define config.window_show_transition = Dissolve(0.2)
 define config.window_hide_transition = Dissolve(0.2)
+define config.check_conflicting_properties = True
 
 ## Mobil Android / iOS Paketleme ve Dokunmatik Optimizasyon
 define config.gl2 = True

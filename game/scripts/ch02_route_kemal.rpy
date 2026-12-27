@@ -11,9 +11,8 @@ label c2_s05b_lower_archive:
 
     scene bg archive_room with mist_fade
     show fx amber_aura
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show kemal guilty at ms_right("kemal") with dissolve
 
     narrator "Arşiv odası gece olunca daha dar görünüyor."
     narrator "Pirinç masa lambasının sıcak ışığı tozlu ciltlerin sırtında altın çizgiler bırakıyor; pencerenin dışında yağmur ince ince camı tıklatıyor."
@@ -22,7 +21,12 @@ label c2_s05b_lower_archive:
     narrator "Avucundaki kararmış pirinç anahtarın dişleri kilitte sert bir tık sesiyle dönüyor."
 
     kemal "Bu çekmeceyi on yedi yıldır açmadım, Deniz."
-    kemal "Rıfat Usta istifa ettiği sabah anahtarı bana bırakıp 'bir gün biri sorarsa göster' demişti."
+    if ms_has_flag("flag_kemal_confronted") or ms_has_flag("flag_kemal_cold"):
+        kemal "Dün gece yüzüme vurduğun korkaklığı bugün de tekrar etmeyeceğim. Rıfat Usta istifa ettiği sabah anahtarı bana bırakmıştı."
+    elif ms_has_flag("flag_kemal_forgiven") or ms_has_flag("flag_kemal_empathy"):
+        kemal "Dün gece bana söz hakkı verdiğin için bu çekmeceyi ilk kez birinin önünde açabiliyorum. Rıfat Usta istifa ettiği sabah anahtarı bana bırakmıştı."
+    else:
+        kemal "Rıfat Usta istifa ettiği sabah anahtarı bana bırakıp 'bir gün biri sorarsa göster' demişti."
     deniz "O zaman neden bunca yıl kimseye göstermediniz?"
     narrator "Kemal derin bir nefes alıp masanın kenarına yaslanıyor."
     kemal "Çünkü o gün gar şefi asıl sayfayı defterden gözümün önünde yırttı."
@@ -32,17 +36,20 @@ label c2_s05b_lower_archive:
     deniz "Yani o zamandan beri her şey bu çekmecedeydi."
     kemal "Evet. Atmaya gönlüm elvermedi, ortaya çıkarmaya da cesaretim yetmedi."
 
-    narrator "Kemal çekmeceden ince, mavi karbon mürekkebiyle kaplı eski bir yaprağı ve köşesi sararmış şifreli küçük bir ahşap kutuyu masanın üstüne koyuyor."
+    narrator "Kemal çekmeceden şifreli küçük bir ahşap emanet kutusu çıkarıp masanın üstüne koyuyor."
+    narrator "Kutunun pirinç plakasında 'R.U. 17' kazılı; kapağın yanındaki silik istifa damgası ise şimdiden (2026) tam on yedi yıl önceki o yıla işaret ediyor."
 
-    ## MİNİ BULMACA #2: Rıfat Usta'nın R.U. 17 Emanet Kutusu (0017)
+    ## MİNİ BULMACA #2: Rıfat Usta'nın R.U. 17 Emanet Kutusu (2009 — Yeni Şifre, Aşamalı İpuçlu)
     hide deniz with dissolve
     hide kemal with dissolve
     $ ms_puzzle_reset()
     call screen puzzle_dial_lock(
-        "R.U. 17 — Kilitli Alt Raf Kutusu",
-        "Rıfat Usta'nın 17 yıl önce Kemal'e bıraktığı ahşap emanet kutusu dört haneli pirinç kilitle mühürlü. Anahtardaki ve durmuş saatteki sayıyı hizala.",
-        "0017",
-        "Anahtar sapında 'R.U. 17' kazılı — kırılma dakikası: 00:17."
+        "R.U. 17 — Rıfat Usta'nın Emanet Kutusu",
+        "Rıfat Usta'nın on yedi yıl önce istifa edip mühürlediği ahşap kutu dört haneli pirinç kilitle kapalı. Yırtık sayfanın ve istifasının dört haneli yılını kadranlara yerleştir.",
+        "2009",
+        "Gündüz garında gördüğün siyah ciltli defterin tarihini — yani şimdiki yıldan (2026) tam on yedi yıl gerisini düşün.",
+        "Bilet & Notlar'daki 'Yırtık Sayfa' kaydına bak; 2026'dan 17 çıkarıldığında Rıfat Usta'nın istifa ettiği yıl ortaya çıkar.",
+        "Dört haneli yıl iki binlerle başlar — iki bin dokuz yılının rakamlarını sırayla hizala."
     )
 
     ## ETKİLEŞİMLİ İNCELEME: Yırtık Sayfanın Mavi Karbon Kopyası
@@ -52,7 +59,7 @@ label c2_s05b_lower_archive:
     )
 
     show deniz at ms_left("deniz") with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show kemal guilty at ms_right("kemal") with dissolve
 
     $ ms_add_fact("fact_c2_nevin_alive")
     $ ms_add_fact("fact_c2_rifat_gear")
@@ -154,12 +161,12 @@ label c2_s07b_clockwork_room:
         "Kemal açılmamış beyaz zarfı ve karbon kopyayı avucuna bırakıyor."
 
         "“Bu gece sadece zarfı değil, defterdeki o yırtık sayfayı da yerine koyalım, Kemal Bey.”":
-            $ ms_apply_choice("c2_07b_restore_record", rel_deltas={"kemal": 10}, add_flags=["flag_c2_restore_ledger"])
+            $ ms_apply_choice("c2_07b_restore_record", rel_deltas={"kemal": 10})
             kemal "Evet."
             kemal "On yedi yıl sonra ilk kez bir şeyi gizlemek yerine kayda geçirelim."
 
         "“Zarfı Nevin Hanım'a ulaştıracağım. Ama bu işin hesabı artık sizin vicdanınızda.”":
-            $ ms_apply_choice("c2_07b_take_envelope", rel_deltas={"kemal": -2}, add_flags=["flag_c2_keep_distance"])
+            $ ms_apply_choice("c2_07b_take_envelope", rel_deltas={"kemal": -2})
             kemal "Anlıyorum, Deniz."
             kemal "Yeter ki on yedi yıl sonra sahibine ulaşsın."
 

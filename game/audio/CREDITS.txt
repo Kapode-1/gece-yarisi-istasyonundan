@@ -1,16 +1,18 @@
-# Gece Yarısı İstasyonundan — Sezon 1 Gerçek Ses Dosyaları & Lisans Atıfları
-# Tüm 12 ses dosyası Wikimedia Commons (CC0 / CC-BY / CC-BY-SA / Public Domain) kaynaklıdır.
-# Format: <dosya> | <Lisans> | <Yazar> | <Kaynak>
+# Gece Yarısı İstasyonundan — Sezon 1 Gerçek Ses Dosyaları & Lisans Atıfları (Dalga 1)
+# Tüm 12 ses dosyası Wikimedia Commons (CC0 / Public Domain / CC BY / CC BY-SA) kaynaklıdır.
+# Not: CC BY-SA altında düzenlenen/kırpılan ses dosyalarının kendileri de aynı CC BY-SA lisansı
+# altında paylaşılır; bu atıflar oyun içi "Lisanslar & Ses Künyesi" ekranında da görünürdür.
+# Format: <dosya> | <Lisans> | <Yazar> | <Değişiklik> | <Kaynak> | <Lisans URL>
 
-rain_loop.ogg | CC BY-SA 4.0 | Wikimedia Commons | https://commons.wikimedia.org/wiki/File%3ASound_of_light_rainfall.ogg
-station_ambience.ogg | CC BY-SA 4.0 | A Chinese ID | https://commons.wikimedia.org/wiki/File%3AVoice_of_train_going_to_Dali_Railway_Station_%28Shaanxi%29.ogg
-morning_harbor.ogg | Public domain | ezwa | https://commons.wikimedia.org/wiki/File%3ABirds_singing_in_garden.ogg
-sea_waves.ogg | Public domain | Anthropic42 at en.wikipedia | https://commons.wikimedia.org/wiki/File%3ABeach_sounds_South_Carolina.ogg
-ambient_theme.ogg | CC BY 3.0 | Kevin MacLeod (Erik Satie - Gymnopedie No. 3) | https://commons.wikimedia.org/wiki/File%3AKevin_MacLeod_-_Erik_Satie_Gymnopedie_No_3.ogg
-dawn_piano.ogg | Public domain | Ludwig van Beethoven (Sonate Clair de lune) | https://commons.wikimedia.org/wiki/File%3ASonate_Clair_de_lune.ogg
-distant_train.ogg | CC BY 4.0 | Work With Sounds / Konrad Gutkowski | https://commons.wikimedia.org/wiki/File%3AWWS_SignallingWhistle.ogg
-clock_tick.ogg | CC0 | Wikimedia Commons | https://commons.wikimedia.org/wiki/File%3AClock_%28tic_tac%29.ogg
-footsteps.ogg | Public domain | ezwa | https://commons.wikimedia.org/wiki/File%3ARain_thunder_steps.ogg
-door_open.ogg | Public domain | Wikimedia Commons | https://commons.wikimedia.org/wiki/File%3AGarage_door_closing.ogg
-station_announcement.ogg | CC BY-SA 4.0 | Beat Winterberger | https://commons.wikimedia.org/wiki/File%3AStreckenl%C3%A4utewerk_Kerzers_01.ogg
-brass_chime.ogg | CC BY-SA 4.0 | Wikimedia Commons | https://commons.wikimedia.org/wiki/File%3ABytom_Margaret_church_John_of_Nepomuk_bell_ringing.ogg
+ambient_theme.ogg | CC BY 3.0 | Kevin MacLeod (Erik Satie — Gymnopédie No. 3) | Doğrusal ses seviyesi dengesi (-20 LUFS) ve yumuşak giriş/çıkış geçişi | https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Erik_Satie_Gymnopedie_No_3.ogg | https://creativecommons.org/licenses/by/3.0/
+dawn_piano.ogg | Public Domain | Ludwig van Beethoven (Kişisel piyano kaydı — Wikimedia Commons) | Doğrusal ses seviyesi dengesi (-20.5 LUFS), stereo dönüştürme ve yumuşak geçiş | https://commons.wikimedia.org/wiki/File:Sonate_Clair_de_lune.ogg | https://creativecommons.org/publicdomain/mark/1.0/
+rain_loop.ogg | CC BY-SA 4.0 | Mijesty | Doğrusal ortam dengesi (-26.5 LUFS) ve döngü yumuşatma (CC BY-SA 4.0) | https://commons.wikimedia.org/wiki/File:Sound_of_light_rainfall.ogg | https://creativecommons.org/licenses/by-sa/4.0/
+station_ambience.ogg | CC BY-SA 4.0 | A Chinese ID | Diyalog uyumu için -27.5 LUFS dengeleme ve 6.5 kHz yumuşatma (CC BY-SA 4.0) | https://commons.wikimedia.org/wiki/File:Voice_of_train_going_to_Dali_Railway_Station_(Shaanxi).ogg | https://creativecommons.org/licenses/by-sa/4.0/
+morning_harbor.ogg | Public Domain | ezwa | Ogg Skeleton veri akışı temizlendi, -26.5 LUFS ortam dengesi uygulandı | https://commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg | https://creativecommons.org/publicdomain/mark/1.0/
+sea_waves.ogg | Public Domain | Anthropic42 (en.wikipedia) | Doğrusal ortam dengesi (-26 LUFS) ve döngü yumuşatma | https://commons.wikimedia.org/wiki/File:Beach_sounds_South_Carolina.ogg | https://creativecommons.org/publicdomain/mark/1.0/
+distant_train.ogg | CC BY 4.0 | Work With Sounds / Konrad Gutkowski | İlk 3.4 sn düdük kesitine kırpıldı, 4.2 kHz uzaklık filtresi ve -18.5 LUFS dengeleme | https://commons.wikimedia.org/wiki/File:WWS_SignallingWhistle.ogg | https://creativecommons.org/licenses/by/4.0/
+station_announcement.ogg | CC BY-SA 4.0 | Beat Winterberger | İlk 5.0 sn çan dizisine kırpıldı, -18 LUFS dengeleme ve çıkış geçişi (CC BY-SA 4.0) | https://commons.wikimedia.org/wiki/File:Streckenl%C3%A4utewerk_Kerzers_01.ogg | https://creativecommons.org/licenses/by-sa/4.0/
+brass_chime.ogg | CC BY-SA 4.0 | Adrian Tync | 5.0 sn çan vuruşuna kırpıldı, doğrusal yükseltme (-18.5 LUFS) ve sönüm geçişi (CC BY-SA 4.0) | https://commons.wikimedia.org/wiki/File:Bytom_Margaret_church_John_of_Nepomuk_bell_ringing.ogg | https://creativecommons.org/licenses/by-sa/4.0/
+clock_tick.ogg | CC0 1.0 | Saaabaaato | 1.9 sn iki tık kesitine kırpıldı, -21 LUFS dengeleme | https://commons.wikimedia.org/wiki/File:Clock_(tic_tac).ogg | https://creativecommons.org/publicdomain/zero/1.0/
+door_open.ogg | Public Domain | stephan | İlk 2.7 sn kapı kolu/gıcırtı kesitine kırpıldı, -20 LUFS dengeleme | https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg | https://creativecommons.org/publicdomain/mark/1.0/
+footsteps.ogg | CC BY-SA 3.0 | Pwaivers | 2.4 sn 3 adım yürüyüşüne döngülendi, -21.5 LUFS dengeleme ve çıkış geçişi (CC BY-SA 3.0) | https://commons.wikimedia.org/wiki/File:Concrete_Steps_2.ogg | https://creativecommons.org/licenses/by-sa/3.0/

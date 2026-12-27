@@ -24,7 +24,7 @@ KNOWN_RENPY_CONFIG_VARS = {
     "enter_transition", "exit_transition", "intra_transition",
     "after_load_transition", "end_game_transition", "window",
     "window_show_transition", "window_hide_transition", "gl2",
-    "image_cache_size_mb",
+    "image_cache_size_mb", "check_conflicting_properties",
 }
 
 errors = []
@@ -127,8 +127,12 @@ def check_assets_and_fonts():
             if im.size != (1920, 1080):
                 fail(f"Background {bg} has size {im.size}, expected (1920, 1080)")
 
-    # Check 6 transparent RGBA character sprites (Deniz, Eylül, Kemal, Arda, Nevin, Rasim)
-    expected_chars = ["deniz.png", "eylul.png", "kemal.png", "arda.png", "nevin.png", "rasim.png"]
+    # Check 9 transparent RGBA character sprites (6 base + 3 Dalga 2 expressions)
+    expected_chars = [
+        "deniz.png", "eylul.png", "eylul_hurt.png",
+        "kemal.png", "kemal_guilty.png", "arda.png",
+        "nevin.png", "nevin_stern.png", "rasim.png",
+    ]
     for ch in expected_chars:
         p = GAME / "images" / "characters" / ch
         if not p.exists():
@@ -220,9 +224,13 @@ def check_screens_rpy_rules():
         "screen ch03_start_picker():", "screen clock_release_modal():", "screen ch03_end_card(",
         "screen memories_gallery():", "screen cg_lightbox():",
         "screen prop_lightbox():", "screen clock_transition_cutscene(", "screen puzzle_dial_lock(",
+        "screen licenses_screen():",
     ):
         if required not in text:
             fail(f"screens.rpy missing self-contained definition: {required}")
+
+    if "🔍" in text:
+        fail("screens.rpy contains unsupported magnifier emoji '🔍' (missing in embedded fonts).")
 
     defined_screens = set(re.findall(r"^\s*screen\s+([A-Za-z0-9_]+)\s*\(", text, flags=re.M))
     all_rpy_text = "\n".join(p.read_text(encoding="utf-8") for p in sorted(GAME.rglob("*.rpy")))
@@ -681,26 +689,87 @@ def run_story_state_runtime_tests(graph_meta):
     for sf in [GAME / "script.rpy"] + sorted((GAME / "scripts").glob("*.rpy")):
         for idx_ln, raw_ln in enumerate(sf.read_text(encoding="utf-8").splitlines(), 1):
             m_say = re.match(r'^\s*(?:deniz|eylul|kemal|arda|nevin|rasim|mono|narrator)\s+"(.*)"\s*$', raw_ln)
-            if m_say and unsafe_bracket_re.search(m_say.group(1)):
-                fail(f"Unsafe unescaped [...] in {sf.name}:{idx_ln}: {m_say.group(1)!r}")
+            if m_say:
+                if unsafe_bracket_re.search(m_say.group(1)):
+                    fail(f"Unsafe unescaped [...] in {sf.name}:{idx_ln}: {m_say.group(1)!r}")
+                if "**" in m_say.group(1):
+                    fail(f"Raw Markdown '**' in dialogue {sf.name}:{idx_ln}: {m_say.group(1)!r}")
+            if re.match(r"^\s*\$\s+rel_(?:eylul|kemal|arda|nevin|rasim)\s*=", raw_ln):
+                fail(f"Direct non-idempotent relationship mutation in {sf.name}:{idx_ln}: {raw_ln.strip()}")
 
-    # Verify interactive brass dial lock puzzle engine (0017 & 1966)
+    # Verify Dalga 1 state guards: inspect_hints_visible reset, save_name, corrupt save protection, AUDIO_LICENSES_CATALOG
+    reset_state()
+    store.inspect_hints_visible = True
+    store.active_inspect_hotspot = {"id": "dummy"}
+    store.current_chapter = 2
+    ns["ms_set_scene_meta"]("c2_s01_morning_after", "10:00 / ESKİ RIHTIM", "00:18'den Sonra")
+    if store.inspect_hints_visible is not False or store.active_inspect_hotspot is not None:
+        fail("ms_set_scene_meta failed to reset inspect_hints_visible / active_inspect_hotspot!")
+    if store.save_name != "Bölüm 02 · 00:18 | 00:18'den Sonra":
+        fail(f"Unexpected save_name format: {store.save_name!r}")
+
+    # Test corrupt-save safety in ms_continue_latest()
+    def _corrupt_load(slot):
+        raise RuntimeError("Corrupt save file simulation")
+    ns["renpy"].newest_slot = lambda: "1-1"
+    ns["renpy"].load = _corrupt_load
+    notify_log.clear()
+    if ns["ms_continue_latest"]() is not False or not notify_log:
+        fail("ms_continue_latest failed corrupt-save graceful fallback!")
+
+    assert len(ns["AUDIO_LICENSES_CATALOG"]) == 12, f"Expected 12 audio license entries, got {len(ns['AUDIO_LICENSES_CATALOG'])}"
+
+    # Verify Dalga 3: 0 dead flags, all 5 relationships active in scripts, Ch03 carbon-copy gate
+    written_flags, read_flags = set(), set()
+    active_rels = set()
+    for rpy_f in sorted(GAME.rglob("*.rpy")):
+        txt = rpy_f.read_text(encoding="utf-8")
+        for m in re.finditer(r"add_flags\s*=\s*\[([^\]]*)\]", txt):
+            written_flags.update(re.findall(r"[\"']([^\"']+)[\"']", m.group(1)))
+        for m in re.finditer(r"ms_add_flag\(\s*[\"']([^\"']+)[\"']\s*\)", txt):
+            written_flags.add(m.group(1))
+        for m in re.finditer(r"ms_has_flag\(\s*[\"']([^\"']+)[\"']\s*\)", txt):
+            read_flags.add(m.group(1))
+        if rpy_f.parent.name == "scripts":
+            for ln in txt.splitlines():
+                if "rel_delta" not in ln:
+                    for m in re.finditer(r"\b(rel_(?:eylul|kemal|arda|nevin|rasim))\b", ln):
+                        active_rels.add(m.group(1))
+    dead_flags = sorted(written_flags - read_flags)
+    if dead_flags:
+        fail(f"Dead unread story flags found: {dead_flags}")
+    missing_rels = sorted({"rel_eylul", "rel_kemal", "rel_arda", "rel_nevin", "rel_rasim"} - active_rels)
+    if missing_rels:
+        fail(f"Character relationships never read in scripts: {missing_rels}")
+    if 'if ms_knows("fact_c2_chief_coverup"):' not in (GAME / "scripts" / "ch03_opening.rpy").read_text(encoding="utf-8"):
+        fail("Ch03 Scene 03 Nevin carbon-copy dialogue is not gated by fact_c2_chief_coverup!")
+
+    # Verify interactive brass dial lock puzzle engine (0017, 2009 & 1966 + progressive feedback)
     reset_state()
     ns["ms_puzzle_reset"]()
-    if ns["ms_puzzle_check"]("0017") is not False:
-        fail("Puzzle accepted wrong code 0000 instead of 0017!")
+    if ns["ms_puzzle_check"]("0017") is not False or store.puzzle_attempts != 1 or "2 hane" not in store.puzzle_feedback:
+        fail(f"Puzzle wrong-code feedback mismatch: attempts={store.puzzle_attempts}, fb={store.puzzle_feedback!r}")
+    ns["ms_puzzle_clear_digits"]()
+    if store.puzzle_attempts != 1:
+        fail("ms_puzzle_clear_digits accidentally wiped puzzle_attempts!")
     ns["ms_puzzle_step"](2, 1)
     for _ in range(7):
         ns["ms_puzzle_step"](3, 1)
     if ns["ms_puzzle_check"]("0017") is not True:
         fail("Puzzle rejected valid code 0017!")
     ns["ms_puzzle_reset"]()
+    for idx_d, digit in enumerate((2, 0, 0, 9)):
+        for _ in range(digit):
+            ns["ms_puzzle_step"](idx_d, 1)
+    if ns["ms_puzzle_check"]("2009") is not True:
+        fail("Puzzle rejected valid Ch02 code 2009!")
+    ns["ms_puzzle_reset"]()
     for idx_d, digit in enumerate((1, 9, 6, 6)):
         for _ in range(digit):
             ns["ms_puzzle_step"](idx_d, 1)
     if ns["ms_puzzle_check"]("1966") is not True:
         fail("Puzzle rejected valid code 1966!")
-    ok(f"Verified v1.1.0 additions: {valid_ogg_count}/12 valid OggS audio files, 0 unsafe [...] brackets, and brass dial puzzles (0017 & 1966).")
+    ok(f"Verified Dalga 1+2+3 checks: {valid_ogg_count}/12 valid OggS audio files, {len(written_flags)}/{len(written_flags)} active flags (0 dead), 5/5 active relationships (incl. rel_rasim), 0 knowledge leaks, and brass dial puzzles (0017/2009/1966).")
 
     # Per-route pacing metrics for all 9 routes across 3 chapters
     lc = graph_meta["scene_line_counts"]

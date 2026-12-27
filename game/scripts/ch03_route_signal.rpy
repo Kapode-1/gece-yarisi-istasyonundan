@@ -11,7 +11,6 @@ label c3_s05b_signal_box:
 
     scene bg c3_signal_box with mist_fade
     show fx amber_aura
-    show fx golden_motes
 
     narrator "Peron 3'ün ot bürümüş taş kenarından birkaç yüz metre yürüdüğümüzde sarmaşıklarla kaplı eski taş makas kulübesi beliriyor."
     narrator "İçeride uzun sıra hâlinde antik demir makas kolları dizili; yüksek kemerli pencerelerden yağmur ve sis süzülüyor. Tavandan asılı gaz lambasının sıcak ışığı odayı dolduruyor."
@@ -47,15 +46,17 @@ label c3_s05b_signal_box:
 
     rasim "Herkes 00:17'yi garip bir uğursuzluk sanıyor. Şu sandığın kuruluş yılını çevir de Mimar Halit Bey'in kendi el yazısını gör, evlat."
 
-    ## MİNİ BULMACA #3: 1966 Kuruluş Sandığı Kilidi (1966)
+    ## MİNİ BULMACA #3: 1966 Kuruluş Sandığı Kilidi (1966 — Aşamalı İpuçlu)
     hide deniz with dissolve
     hide rasim with dissolve
     $ ms_puzzle_reset()
     call screen puzzle_dial_lock(
-        "Mimar Halit Bey'in 1966 Ozalit Sandığı",
-        "Rasim Usta'nın altmış yıldır sakladığı mimari plan sandığı istasyonun açılış yılıyla kilitli. Dört haneli kuruluş yılını kadranlara gir.",
+        "Mimar Halit Bey'in Kuruluş Ozalit Sandığı",
+        "Rasim Usta'nın altmış yıldır sakladığı mimari plan sandığı istasyonun açılış yılıyla kilitli. Dört haneli kuruluş yılını kadranlara yerleştir.",
         "1966",
-        "Saat kulesi plaketindeki ve Rasim Usta'nın az önce andığı kuruluş yılı: 1966."
+        "Saat kulesindeki döküm plakette ya da Rasim Usta'nın altmış yıl önceki açılış anısında geçen yılı düşün.",
+        "Bilet & Notlar'daki 'Kuruluş Plaketi' kaydına bak; şimdiki yıldan (2026) tam altmış yıl geriye git.",
+        "İstasyon bin dokuz yüz altmış altı yılında açıldı — bu dört rakamı sırayla hizala."
     )
 
     ## ETKİLEŞİMLİ İNCELEME: Mimar Halit Bey'in 1966 Mavi Ozalit Planı
@@ -92,11 +93,11 @@ label c3_s05b_signal_box:
         "Rasim Usta, elli yıldır kilitli duran 3 numaralı demir makas kolunun yanına geçiyor."
 
         "“O makası bu gece son kez açalım, Rasim Usta. Yarım kalan bu hikâyeyi şafakta kapatalım.”":
-            $ ms_apply_choice("c3_05b_open_switch", rel_deltas={"rasim": 10, "kemal": 6}, add_flags=["flag_c3_switch_opened"])
+            $ ms_apply_choice("c3_05b_open_switch", rel_deltas={"rasim": 10, "kemal": 6})
             rasim "İşte elli yıldır beklediğim cümle buydu, evlat. Tut bakalım kolun ucundan."
 
         "“Bu hattı açarsak istasyonun sırrı gerçekten bitecek mi?”":
-            $ ms_apply_choice("c3_05b_ask_closure", rel_deltas={"rasim": 5, "arda": 6}, add_flags=["flag_c3_questioned_end"])
+            $ ms_apply_choice("c3_05b_ask_closure", rel_deltas={"rasim": 5, "arda": 6})
             rasim "İstasyon sır saklamayı sevmez, evlat. İnsanlar yarım kalanı bitirdi mi o da susup dinlenir."
 
     $ ms_play_sfx("brass_chime")
@@ -123,10 +124,10 @@ label c3_s07b_founding_echo:
     narrator "Raylar tam denizin kıyısındaki ahşap tamponda bitiyor. Su durgun; üstünde gümüş ay ışığı ve fenerin kehribar yansıması geziniyor."
 
     rasim "İşte, 'Gitmediğin Yer' dedikleri yer burası, çocuklar."
-    kemal "Altmış yıl önce burada durduğumu hatırlıyorum... Ne kadar geniş görünüyordu."
+    kemal "Çocukken babamla burada durduğumu hatırlıyorum... O zaman bile bu taş iskele bana ne kadar geniş görünüyordu."
 
     narrator "Sıcak kehribar ışık iskelenin taşlarını sararken 1966 açılış gecesinden dingin, kısa bir yankı beliriyor."
-    narrator "İskelenin ucunda uzun paltolu Mimar Halit Bey, yanında henüz otuzlu yaşlarındaki Rıfat Usta ve gencecik, kasketli bir Rasim duruyor."
+    narrator "İskelenin ucunda uzun paltolu Mimar Halit Bey, yanında henüz yirmili yaşlarındaki Rıfat Usta ve on sekiz yaşındaki kasketli çırak Rasim duruyor."
     narrator "Üçü de ceplerinden çıkardıkları cep saatlerine bakıp gülümsüyor. Mimar Halit Bey'in sakin sesi rüzgârla duyuluyor:"
     narrator "“Vapur 00:05'te yanaşır. Yokuş on iki dakika. Kimse sevdiğini beş dakika için kaçırmasın — saatimizi 00:17'ye bağlayalım.”"
 
@@ -136,6 +137,9 @@ label c3_s07b_founding_echo:
     arda "Bütün bu gar... hiçbir zaman insanları geçmişte tutmak için yapılmamış."
     rasim "Hiçbir zaman, oğlum. Garlar insanı tutmak için değil, kavuşturmak için yapılır."
     rasim "Yarım kaldığı için kırıldı. Ama kırılan şey de el birliğiyle onarılır."
+
+    if rel_rasim >= 58:
+        rasim "Sana bir şey daha söyleyeyim, Deniz — o gece kolu birlikte çektiğimiz an anladım: Halit Bey planın kenarına 'rayın bittiği yerde fener yanar, korkmasınlar' yazmıştı. Bunu altmış yıldır kimseye okumamıştım."
 
     hide arda with dissolve
     show deniz at ms_left("deniz") with dissolve
@@ -148,13 +152,13 @@ label c3_s07b_founding_echo:
         "Kemal derin bir nefes alıp yıllardır taşıdığı anahtar destesini elinde tartıyor."
 
         "“Kemal Bey, bu gece görevinizi başınız dik bitirdiniz. Artık huzurla dinlenmeyi hak ediyorsunuz.”":
-            $ ms_apply_choice("c3_07b_kemal_peace", rel_deltas={"kemal": 10, "rasim": 6}, add_flags=["flag_c3_kemal_retire"])
+            $ ms_apply_choice("c3_07b_kemal_peace", rel_deltas={"kemal": 10, "rasim": 6})
             hide rasim with dissolve
             show kemal at ms_right("kemal") with dissolve
             kemal "Sağ ol, Deniz. Altmış yıllık defterin son sayfasını yalansız kapatmak... bundan büyük huzur olmaz."
 
         "“Arda, bu istasyonun hem makinelerini hem hikâyesini artık en iyi sen biliyorsun.”":
-            $ ms_apply_choice("c3_07b_arda_torch", rel_deltas={"arda": 10, "rasim": 4}, add_flags=["flag_c3_arda_keeper"])
+            $ ms_apply_choice("c3_07b_arda_torch", rel_deltas={"arda": 10, "rasim": 4})
             hide rasim with dissolve
             show arda at ms_right("arda") with dissolve
             arda "Cihazları kapatıp insanı dinlemeyi öğrendim diyelim. Bu garı iyi koruyacağım, söz."

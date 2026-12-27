@@ -9,8 +9,6 @@ label s05a_old_waiting_hall:
     $ ms_play_music("ambient_theme")
 
     scene bg waiting_hall with mist_fade
-    show fx golden_motes
-    show fx crimson_petals
     show deniz at ms_left("deniz") with dissolve
     show eylul at ms_right("eylul") with dissolve
 
@@ -19,7 +17,14 @@ label s05a_old_waiting_hall:
     narrator "Eylül dizlerinin üstünde küçük, kapağı yıpranmış bir not defteri tutuyor. Yanına oturduğumda defteri kapatmıyor ama hafifçe kendine doğru çekiyor."
 
     eylul "Yukarıdaki o gençle gitmedin demek. Meraklı görünüyordu."
-    deniz "Arda bir şeyler kurcalıyor. Ama yedi yıl sonra konuşmam gereken kişi o değil."
+    if ms_has_flag("flag_tone_honest"):
+        deniz "Arda bir şeyler kurcalıyor. Ama bu gece yarım kalan bir defteri kapatmak için geldim — yedi yıl sonra konuşmam gereken kişi o değil."
+    elif ms_has_flag("flag_tone_avoidant"):
+        deniz "Sadece yağmurdan kaçtığımı söyleyip durdum kendime. Ama sen şurada otururken başka kapıya yürüyemezdim."
+    elif ms_has_flag("flag_tone_curious"):
+        deniz "Arda bir şeyler kurcalıyor. Ayaklarım beni bu gece buraya boşuna getirmedi — önce seninle konuşmam lazım."
+    else:
+        deniz "Arda bir şeyler kurcalıyor. Ama yedi yıl sonra konuşmam gereken kişi o değil."
 
     if rel_eylul >= 58:
         eylul "Hatırlıyor musun, bir keresinde son vapuru kaçırıp burada sabahlamıştık. Şu köşedeki otomattan aldığımız çay su gibiydi ama ikimiz de şikâyet etmemiştik."
@@ -42,26 +47,42 @@ label s05a_old_waiting_hall:
     hide eylul with dissolve
     call screen inspect_scene_screen(
         "s05a_old_waiting_hall",
-        "Eylül'ün banka bıraktığı solmuş fotoğrafı inceleyebilirsin. Arkasındaki not o geceye dair önemli bir ayrıntı taşıyor."
+        "Eylül'ün banka bıraktığı solmuş fotoğrafı incele — arka yüzündeki not ile damga arasındaki ayrıntıya dikkat et."
     )
 
     show deniz at ms_left("deniz") with dissolve
-    show eylul at ms_right("eylul") with dissolve
+    show eylul hurt at ms_right("eylul") with dissolve
 
     $ ms_add_fact("fact_eylul_came")
     $ ms_add_fact("fact_gate_malfunction")
 
-    eylul "Ben o gece geldim, Deniz. Kararsızdım, evet. Ama bavulumu toplamadan, sadece sana yetişmek için koştum."
-    eylul "Güney geçidine indiğimde demir kapı kilitliydi. Ne bir yazı vardı ne de anons. Üst yoldan dolaşmamı söylediler, beni yanlış perona çıkardılar."
+    ## ROTA A ETKİLEŞİMLİ ÇIKARIM: Fotoğraf ve Hatıra Karşılaştırması
+    if ms_has_clue("clue_waiting_room_photo"):
+        menu:
+            "Fotoğrafın arkasındaki kurşun kalem notu ile 00:14 turnike damgasına bakıyorsun. O geceki kopukluğun asıl sebebi ne?"
+
+            "“Biletimde Peron 2 yazıyordu ama tren Peron 1'den kalktı — sen 00:14'te girince geçit seni de yanlış perona savurmuş.”" if ms_knows("fact_ticket_platform_2"):
+                $ ms_apply_choice("c05a_deduce_ticket_photo", rel_deltas={"eylul": 6})
+                show eylul at ms_react_shock("right")
+                narrator "Eylül'ün bakışı fotoğraftan gözlerime kayıyor; yedi yıldır ilk kez ikimizin parçası tam üst üste oturuyor."
+                show eylul hurt at ms_right("eylul")
+                eylul "Demek senin de peronun değişmiş... İkimiz de aynı istasyonun iki ayrı yakasında birbirimizi beklemişiz."
+
+            "“00:14'te turnikeden geçmişsin; tren 00:17'de kalktığına göre kapalı güney geçidi seni üç dakikada başka perona sürüklemiş.”":
+                $ ms_apply_choice("c05a_deduce_timestamp", rel_deltas={"eylul": 4})
+                eylul "Evet... Tam üç dakika. Sadece bir geçidin arkası yüzünden yedi yıl kaybettik."
+
+            "“Notun yazısı bile koşarken karalanmış gibi... O gece gerçekten yetişmek için gelmişsin.”":
+                $ ms_apply_choice("c05a_deduce_emotion", rel_deltas={"eylul": 2})
+                eylul "Bavulumu bile toplamamıştım, Deniz. Sadece sana yetişmek için koştum."
+
+    eylul "Ben o gece geldim, Deniz. Kararsızdım, evet. Ama güney geçidine indiğimde demir kapı kilitliydi. Ne bir yazı vardı ne de anons. Üst yoldan dolaşmamı söylediler, beni yanlış perona çıkardılar."
     eylul "Rayların karşısından senin treninin arka ışıklarını gördüm. Telefonum çekmiyordu, sonra... sonra aramadım. Çünkü beklememişsin sandım."
 
     narrator "Eylül cümleyi bitirince gözlerini pencereye çeviriyor. Camda ikimizin yansıması yan yana duruyor; aramızda sadece bir kol boyu mesafe var ama yıllarca koca bir şehir kadar geniş gelmiş."
 
     deniz "Ben de istasyondan çıktığın anda vazgeçtin sandım, Eylül. “Kalmayı seçti, beni uğurlamaya bile gelmedi” diye düşündüm."
     eylul "İkimiz de aynı geceye bakıp iki ayrı hikâye yazmışız demek. Ne kadar aptalca... ve ne kadar yorucu."
-
-    if ms_knows("fact_ticket_platform_2"):
-        deniz "Benim biletimde Peron 2 yazıyordu ama treni Peron 1'den kaldırdılar. İkimiz de aynı istasyonun iki ayrı yakasında birbirimizi beklemişiz."
 
     mono "Yedi yıl. Bir telefon, bir mesaj, tek bir soru. İkimiz de kendi sessizliğimizi diğerinin cevabı sanmışız."
 
@@ -70,6 +91,7 @@ label s05a_old_waiting_hall:
 
         "“Bunu yedi yıldır tek başına mı taşıdın? Özür dilerim, Eylül. Sormadan gittim.”":
             $ ms_apply_choice("c05a_listen_gently", rel_deltas={"eylul": 10}, add_flags=["flag_eylul_trusted"])
+            show eylul at ms_right("eylul") with dissolve
             narrator "Eylül başını öne eğiyor. Uzun bir nefes veriyor; sanki yıllardır tuttuğu omuzları ilk kez biraz düşüyor."
             eylul "Sadece senin suçun değil. Ben de ertesi sabah arayabilirdim. Gurur bazen kırgınlıktan daha inatçı çıkıyor."
             eylul "Ama bunu senden duymak... sandığımdan daha çok şeyi değiştirdi."
@@ -111,15 +133,11 @@ label s07a_possibility_eylul:
 
     mono "Elinde küçük bir valizle trene binmekten vazgeçip geri dönen benim. Ve nefes nefese üst geçitten koşup karşıma çıkan Eylül."
 
-    narrator "Sahne bir rüya gibi bulanık değil; tam tersine, gereğinden fazla gerçek. Birbirine sarılan o iki kişi gülüyor ama sesleri su altından gelir gibi yumuşak."
-
-    narrator "O gecedeki ben valizini yere bırakıyor. “Tren kaçtı” diyor. Karşısındaki Eylül “Boş ver, sabaha ilk otobüs var” diye gülümsüyor. Bir anlığına her şeyin ne kadar hafif olabileceğini görüyorum."
+    narrator "Sahne bir rüya gibi bulanık değil; tam tersine, gereğinden fazla gerçek. O gecedeki ben valizini yere bırakıp “Tren kaçtı” diyor; karşısındaki Eylül “Boş ver, sabaha ilk otobüs var” diye gülümsüyor."
 
     deniz "Trene binmediğim gece... Eğer iki dakika daha bekleyip güney geçidine yürüseydim."
 
-    narrator "Sis kıpırdıyor. Görüntü perondan kopup dar, sıcak ışıklı küçük bir mutfak masasına kayıyor. İki yıl sonrası. Aynı şehirde kalmışız."
-
-    narrator "Masanın üstünde iki soğumuş çay bardağı ve yarısı katlanmış eski bir iş ilanı var. O ihtimaldeki ben pencereden dışarı, gelmeyen bir trenin yönüne bakıyorum."
+    narrator "Sis kıpırdıyor. Görüntü perondan kopup dar, sıcak ışıklı küçük bir mutfak masasına kayıyor. İki yıl sonrası. Masanın üstünde iki soğumuş çay bardağı ve yarısı katlanmış eski bir iş ilanı var."
 
     narrator "Kimse bağırmıyor, kırılan bir tabak yok. Ama odada söylenmeyen bir cümle asılı duruyor: İkimiz de birbirimizi kırmamak için kendi hayalimizden sessizce biraz eksiltmişiz."
 
@@ -136,17 +154,17 @@ label s07a_possibility_eylul:
 
     narrator "İhtimaldeki görüntü, raylardan gelen hafif bir rüzgârla dağılıyor. Soluk camgöbeği sis çekilirken Peron 2 yeniden boş, ıslak ve gerçek hâline dönüyor."
 
-    mono "Hiçbir şey silinmedi. Yedi yıl önceki tren yine kalktı, ben yine gittim. İstasyon geçmişi değiştirmiyor — sadece “ya öyle olsaydı” yükünü omzundan indirmene izin veriyor."
+    mono "Yedi yıl önceki tren yine kalktı, ben yine gittim. Ama “ya kalsaydım” yükü ilk kez omzumdan biraz indi."
 
     menu:
         "Sis dağılırken Eylül sana bakıyor. Gözlerinde hem yorgunluk hem de ilk kez gerçek bir sakinlik var."
 
         "“Geçmişi geri alamayız. Ama artık yanlış bir hikâyeye kızarak yaşamamız gerekmiyor.”":
-            $ ms_apply_choice("c07a_accept_past", rel_deltas={"eylul": 8}, add_flags=["flag_accepted_past_eylul"])
+            $ ms_apply_choice("c07a_accept_past", rel_deltas={"eylul": 8})
             eylul "İlk kez ikimiz aynı cümlenin içinde duruyoruz, Deniz. Bu bana yeter."
 
         "“Yine de yedi yıl boşa geçmiş gibi hissediyorum.”":
-            $ ms_apply_choice("c07a_mourn_lost_time", rel_deltas={"eylul": 2}, add_flags=["flag_mourned_years"])
+            $ ms_apply_choice("c07a_mourn_lost_time", rel_deltas={"eylul": 2})
             eylul "Boşa geçmedi. Sadece ayrı geçti. Eğer o gece kalsaydın belki bugün birbirimize böyle bakamazdık."
 
     $ ms_play_sfx("clock_tick")

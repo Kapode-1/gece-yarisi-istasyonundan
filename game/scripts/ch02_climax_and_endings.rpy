@@ -12,7 +12,6 @@ label c2_s06_second_chime:
 
     scene bg waiting_hall with mist_fade
     show fx moonlight_beams
-    show fx golden_motes
 
     narrator "Gece tam 00:17'yi bulduğunda istasyonun yüksek taş kemerleri boyunca tek, derin bir pirinç çan sesi yankılanıyor."
     narrator "Ardından tavan hoparlörleri yumuşak bir cızırtıyla açılıyor."
@@ -72,14 +71,12 @@ label c2_s08_the_envelope:
     scene bg last_train with mist_fade
     show fx train_headlights
     show fx midnight_rain
-    show fx golden_motes
 
     narrator "Üç peronun birleştiği ana geçide geri döndüğümüzde yağmur hafif bir çiselemeye dönmüş."
     narrator "Solda gişenin altın ışığı, ortada Peron 3'teki trenin farları, sağda Peron 2'nin gümüş sisi aynı zeminde buluşuyor."
 
-    mono "Artık parçaların hepsi önümde."
-    mono "On yedi yıl önce kimse kaybolmamış — Nevin hâlâ bu şehirde. Ve 00:17 kilidi, kızına tek bir veda zarfı yetiştirmeye çalışan bir babanın elinde yamulmuş."
-    mono "İstasyon geçmişi silemiyor. Ama on yedi yıldır bekleyen bu emanetle bu gece ne yapacağım hâlâ benim elimde."
+    mono "Artık parçaların hepsi önümde. On yedi yıl önce kimse kaybolmamış — 00:17 kilidi, kızına tek bir veda zarfı yetiştirmeye çalışan bir babanın elinde yamulmuş."
+    mono "On yedi yıldır bekleyen bu emanetle bu gece ne yapacağım hâlâ benim elimde."
 
     if ch02_route == "eylul":
         show eylul at ms_left("eylul") with dissolve
@@ -104,27 +101,27 @@ label c2_s08_the_envelope:
         "Bu gece on yedi yıllık emanetle nasıl bir son seçeceksin? (Bölüm 02 Final Kararı)"
 
         "Nevin'in yanında kal; Rıfat Usta'nın beyaz zarfını bizzat açıp 17 yıllık vedayı tamamla." if ch02_route == "eylul":
-            $ ms_apply_choice("c2_08_choose_letter", add_flags=["c2_ending_letter"], set_ch02_ending="c2_sahibine_ulasan_zarf")
+            $ ms_apply_choice("c2_08_choose_letter", set_ch02_ending="c2_sahibine_ulasan_zarf")
             jump c2_s09_ending_letter
 
         "Zarfı alıp Eylül'le birlikte rıhtım atölyesine, Nevin'e bizzat teslim etmeye git." if ch02_route in ("kemal", "arda") and ms_knows("fact_c2_nevin_alive") and ms_knows("fact_c2_envelope_owner") and rel_eylul >= 58:
-            $ ms_apply_choice("c2_08_choose_letter_cross", add_flags=["c2_ending_letter", "flag_c2_cross_ending"], set_ch02_ending="c2_sahibine_ulasan_zarf")
+            $ ms_apply_choice("c2_08_choose_letter_cross", add_flags=["flag_c2_cross_ending"], set_ch02_ending="c2_sahibine_ulasan_zarf")
             jump c2_s09_ending_letter
 
         "Kemal ile arşive dön; yırtık sayfanın karbon kopyasını ve 7 yıl önceki gerçeği deftere geri işle." if ch02_route == "kemal":
-            $ ms_apply_choice("c2_08_choose_clock", add_flags=["c2_ending_clock"], set_ch02_ending="c2_kirilan_suskunluk")
+            $ ms_apply_choice("c2_08_choose_clock", set_ch02_ending="c2_kirilan_suskunluk")
             jump c2_s09_ending_clock
 
         "Kemal'in arşivine in; eski şefin mührünü ve 17. diş gerçeğini resmî deftere birlikte işle." if ch02_route == "arda" and ms_knows("fact_c2_chief_seal") and ms_knows("fact_c2_rifat_gear"):
-            $ ms_apply_choice("c2_08_choose_clock_cross", add_flags=["c2_ending_clock", "flag_c2_cross_ending"], set_ch02_ending="c2_kirilan_suskunluk")
+            $ ms_apply_choice("c2_08_choose_clock_cross", add_flags=["flag_c2_cross_ending"], set_ch02_ending="c2_kirilan_suskunluk")
             jump c2_s09_ending_clock
 
         "Arda ile Peron 3'teki aydınlanmış vagonun başına yürü; ikinci biletin sırrını aç." if ch02_route == "arda":
-            $ ms_apply_choice("c2_08_choose_departure", add_flags=["c2_ending_departure"], set_ch02_ending="c2_ikinci_bilet")
+            $ ms_apply_choice("c2_08_choose_departure", set_ch02_ending="c2_ikinci_bilet")
             jump c2_s09_ending_departure
 
         "Peron 3'e in; emanetin açtığı ikinci boş biletin peşinden git." if ch02_route in ("eylul", "kemal") and (ch01_ending == "gitmedigin_yer" or ms_knows("fact_c2_manual_override")) and ms_knows("fact_c2_envelope_owner"):
-            $ ms_apply_choice("c2_08_choose_departure_cross", add_flags=["c2_ending_departure", "flag_c2_cross_ending"], set_ch02_ending="c2_ikinci_bilet")
+            $ ms_apply_choice("c2_08_choose_departure_cross", add_flags=["flag_c2_cross_ending"], set_ch02_ending="c2_ikinci_bilet")
             jump c2_s09_ending_departure
 
 
@@ -162,9 +159,12 @@ label c2_s09_ending_letter:
 
     narrator "Odada bir süre kimse konuşmuyor. Yalnızca duvardaki sarkaçlı saatlerin dingin tik takları duyuluyor."
 
-    if rel_nevin >= 55:
+    if ms_has_flag("flag_c2_nevin_softened") or rel_nevin >= 55:
         nevin "On yedi yıl... Bana kızgın olduğu için o kapıyı kilitledi sanmıştım."
-        nevin "Oysa sadece gözlerime bakıp yolun açık olsun demek istemiş."
+        nevin "Oysa sadece gözlerime bakıp yolun açık olsun demek istemiş. Bana bunu ilk sen hatırlattın, Deniz."
+    elif ms_has_flag("flag_c2_nevin_guarded"):
+        nevin "Atölyede biraz sert konuşmuştun ama... yine de beni o kapıya kadar yürütmeseydin bu mektubu hiç okumayacaktım."
+        nevin "İlk kez bu dükkânda nefes alırken göğsüm daralmıyor."
     else:
         nevin "Bir kâğıt parçası on yedi yılı geri getirmez, biliyorum."
         nevin "Ama... ilk kez bu dükkânda nefes alırken göğsüm daralmıyor."
@@ -194,8 +194,7 @@ label c2_s09_ending_letter:
     eylul "Gördün mü? İlk kez kıpırdadı. Ama hâlâ tam geçmedi."
     deniz "Çünkü bu istasyonda kapanmayı bekleyen tek hikâye bizimki ve Nevin Hanım'ınki değilmiş."
 
-    mono "Sabah ışığı garın taşlarına vururken Eylül elimi tutuyor."
-    mono "Geçmişi değiştiremedik — ama yaşayan iki insanın omzundan on yedi yıllık bir yükü indirdik."
+    mono "Sabah ışığı garın taşlarına vururken Eylül elimi tutuyor — yaşayan iki insanın omzundan on yedi yıllık bir yük indi."
 
     call screen ch02_end_card("c2_sahibine_ulasan_zarf")
     if _return == "continue_ch03":
@@ -216,16 +215,18 @@ label c2_s09_ending_clock:
     scene bg archive_room with mist_fade
     show fx amber_aura
     show fx clockwork_gears
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
     show kemal at ms_right("kemal") with dissolve
 
     narrator "Arşiv masasının başında pirinç lamba sabaha kadar sönmemiş."
     narrator "Kemal, elindeki ince fırça ve zamkla mavi karbon kopyayı on yedi yıl önce yırtılan sayfanın dikiş payına özenle yerleştiriyor."
 
-    if rel_kemal >= 55:
-        kemal "Yıllarca bu defterin eksik sayfasına bakıp başımı çevirdim."
-        kemal "Şimdi yerine koyunca ne kadar hafiflediğini tarif edemem, Deniz."
+    if ms_has_flag("flag_c2_kemal_redeemed") or rel_kemal >= 55:
+        kemal "Yıllarca bu defterin eksik sayfasına bakıp başımı çevirdim. O zinciri kırmama yardım ettiğin için sağ ol, Deniz."
+        kemal "Şimdi yerine koyunca ne kadar hafiflediğini tarif edemem."
+    elif ms_has_flag("flag_c2_kemal_guilt"):
+        kemal "Haklıydın — susmak kimseyi korumadı. Beni affetmeni beklemiyorum."
+        kemal "Ama en azından senden sonra bu masaya oturacak kişi yalan bir defter devralmayacak."
     else:
         kemal "Beni affetmeni beklemiyorum."
         kemal "Ama en azından senden sonra bu masaya oturacak kişi yalan bir defter devralmayacak."
@@ -242,10 +243,10 @@ label c2_s09_ending_clock:
     narrator "Kemal, masanın kenarındaki kutudan pirinç kapak anahtarını alıp saatin arka bakım kapağını indiriyor."
     narrator "Feneri kasanın iç yüzeyine tuttuğunda ikimiz de duraksıyoruz."
 
-    narrator "Pirinç kasanın iç duvarında, Rıfat Usta'nın 'R.U. 17' işaretinden çok daha eski, kararmış bir kazıma seçiliyor."
-    narrator "İstasyonun tam kuruluş yılı — ve yanında yine aynı dört rakam: 00:17."
+    narrator "Pirinç kasanın iç duvarında, 'R.U. 17' işaretinin çok daha üstünde, garın kuruluş yılından kalma kararmış bir kazıma seçiliyor."
+    narrator "1966 — ve yanında yine aynı dört rakam: 00:17."
 
-    kemal "Dur bir dakika... Bu saat Rıfat Usta'dan bile önce bu gar için dökülmüş."
+    kemal "Dur bir dakika... Rıfat Usta bu saati daha gençliğinde, istasyonun açıldığı 1966 yılında kurmuş."
     kemal "On yedi yıl önceki gece de ilk değilmiş, Deniz."
 
     mono "Bir suskunluk zincirini kırdık."
@@ -269,7 +270,6 @@ label c2_s09_ending_departure:
 
     scene bg c2_carriage_interior with mist_fade
     show fx train_headlights
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
     show arda at ms_right("arda") with dissolve
 
@@ -285,8 +285,8 @@ label c2_s09_ending_departure:
     narrator "Varış yerleri hâlâ boş — ama bu kez arka yüzlerinde silik bir istasyon haritası ve tek bir satır seçiliyor:"
     narrator "“EMANET SAHİBİNE ULAŞTIĞINDA, GİTMEDİĞİN YERİN KAPISI İKİ KİŞİYE AÇILIR.”"
 
-    if rel_arda >= 60:
-        arda "Sabah ilk iş bu beyaz zarfı Nevin Hanım'a verelim."
+    if ms_has_flag("flag_c2_arda_partner") or rel_arda >= 60:
+        arda "Vagonda verdiğin sözü unutmadım: sabah ilk iş beyaz zarfı Nevin Hanım'a verelim."
         arda "Sonra... gece 00:17'de bu iki biletle o kapıdan içeri adım atmaya var mısın?"
     else:
         arda "Ne yalan söyleyeyim, biraz ürküyorum."

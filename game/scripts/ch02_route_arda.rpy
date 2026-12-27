@@ -10,7 +10,6 @@ label c2_s05c_relay_vault:
     $ ms_play_music(None)
 
     scene bg c2_relay_vault with mist_fade
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
     show arda at ms_right("arda") with dissolve
 
@@ -21,6 +20,8 @@ label c2_s05c_relay_vault:
     narrator "Sağda ise Arda'nın dün geceden beri aşağı taşıdığı küçük camgöbeği osiloskop sessizce parlıyor."
 
     arda "Burası istasyonun kalp pili gibi bir yer. Kafasını çarpmamaya dikkat et."
+    if ch01_ending == "gitmedigin_yer":
+        arda "Dün gece Peron 3'te vagonun kapısı açıldığında ikimiz de neyle karşılaştığımızı anlamıştık — şimdi kablonun başladığı yerdeyiz."
     arda "Yirmi yıl önce otomasyona geçilince şebeke hattını kestiler; teoride burada tek bir volt elektrik bile olmaması lazım."
     deniz "Ama ekran çalışıyor."
     arda "Ekranı kendi akümden besliyorum — yoksa mühendislik diplomamı yırtmam gerekirdi."
@@ -37,7 +38,7 @@ label c2_s05c_relay_vault:
     hide arda with dissolve
     call screen inspect_scene_screen(
         "c2_s05c_relay_vault",
-        "Bakır anons tamburunu ve osiloskop ekranını inceleyerek 17 yıl önceki ilk 00:17 sinyalinin kaynağını çözebilirsin."
+        "Bakır anons tamburunu ve osiloskop ekranını incele — dalga çizgisiyle tambur sesini eşleştir."
     )
 
     show deniz at ms_left("deniz") with dissolve
@@ -46,10 +47,21 @@ label c2_s05c_relay_vault:
     $ ms_add_fact("fact_c2_rifat_gear")
     $ ms_add_fact("fact_c2_manual_override")
 
-    deniz "Saat 00:15'te kilit kolu içeriden elle durdurulmuş."
-    deniz "Bu bir arıza değilmiş, Arda — birisi geçidi iki dakikalığına kendi eliyle tutmaya çalışmış."
-    arda "Ve tamburun içine kazınmış o boğuk ses... 'Nevin! Bekle, zarf...'"
-    arda "Bir babanın kızına yetişmek için mekanizmayı eliyle kilitlemesi... Bunun şeması hiçbir bakım kitabında yazmıyor, Deniz."
+    ## ROTA C ETKİLEŞİMLİ ÇIKARIM: 00:15 Manuel Müdahale & Sinyal Eşleştirmesi
+    menu:
+        "Osiloskopta 00:15:10'da sürekli bir direnç, iki dakika sonra 00:17:00'de ani bir kırılma ve tamburda kesik bir ses var. Bu iz neyi gösteriyor?"
+
+        "“Elektrik kesintisi değil — 00:15'te biri geçit kolunu içeriden elle tutup 00:17'de çarkı yamultmuş.”":
+            $ ms_apply_choice("c2_05c_deduce_override", rel_deltas={"arda": 5})
+            arda "Aynen öyle! Şebeke arızası böyle temiz iki dakikalık elle baskı izi bırakmaz. Üstelik tamburdaki ses de her şeyi tamamlıyor: 'Nevin! Bekle, zarf...'"
+
+        "“Tamburdaki 'Nevin! Bekle, zarf...' sesi bunun bir arıza değil, bir babanın kızına yetişme çabası olduğunu kanıtlıyor.”":
+            $ ms_apply_choice("c2_05c_deduce_voice", rel_deltas={"arda": 3, "eylul": 3})
+            arda "Bir babanın kızına yetişmek için 00:15'te kilit kolunu eliyle tutması... Bunun şeması hiçbir bakım kitabında yazmıyor, Deniz."
+
+        "“İki zaman damgası arasındaki mekanik bağlantıyı bana netleştir, Arda.”":
+            $ ms_apply_choice("c2_05c_ask_trace")
+            arda "00:15'te kol içeriden elle zorlanmış, 00:17'de 17. diş bükülüp kilitlenmiş; tambur da o anda 'Nevin! Bekle, zarf...' sesini belleğine kazımış."
 
     if ms_knows("fact_c2_bakery_address"):
         deniz "Nevin bu şehirde, Arda."
@@ -70,12 +82,12 @@ label c2_s05c_relay_vault:
         "Arda bakır tamburun kapağına dokunuyor; içeride ince bir titreşim başlıyor."
 
         "“Tamburun o kaydını sonuna kadar aç, Arda. 00:17'de Peron 3'e ne bağlanıyor görmek istiyorum.”":
-            $ ms_apply_choice("c2_05c_push_signal", rel_deltas={"arda": 10}, add_flags=["flag_c2_arda_full_sync"])
+            $ ms_apply_choice("c2_05c_push_signal", rel_deltas={"arda": 10})
             arda "İşte bu! Tampon bellekteki son üç saniyeyi çözüyorum."
             arda "Hazır ol, yukarıda garın çanı vurmak üzere."
 
         "“Mekanizmayı zorlama, Arda. Bu bir makine arızası değil, bir insanın vedasıymış.”":
-            $ ms_apply_choice("c2_05c_gentle_stop", rel_deltas={"arda": -2, "eylul": 4}, add_flags=["flag_c2_arda_cautious"])
+            $ ms_apply_choice("c2_05c_gentle_stop", rel_deltas={"arda": -2, "eylul": 4})
             arda "...Haklısın galiba."
             arda "İlk kez bir veriyi çözmek değil, sadece anlamak istiyorum."
 
@@ -132,8 +144,7 @@ label c2_s07c_carriage_interior:
     narrator "Birinde rıhtımdaki küçük atölyede sarı lambanın altında çalışan Nevin'in penceresi."
     narrator "Diğerinde ise henüz hiç gitmediğim, ışıklarının rengi bile yabancı, serin bir sahil istasyonu."
 
-    mono "İstasyon sadece yarım kalmış geçmişi tutmuyor."
-    mono "Bir emanet sahibine dönmeye hazır olduğunda, henüz seçilmemiş yeni bir ihtimale yer açıyor."
+    mono "Bir emanet sahibine dönmeye hazır olduğunda, istasyon henüz seçilmemiş yeni bir ihtimale yer açıyor."
 
     arda "Görüyor musun? Vagon bizi bir yere hapsetmiyor. Kapı hâlâ arkamızda açık."
 
@@ -146,7 +157,7 @@ label c2_s07c_carriage_interior:
             arda "Bu kez konsolun arkasında tek başıma kalmayacağım demek."
 
         "“Emaneti aldık. Şimdi vagonun kapısı kapanmadan ana geçide dönelim.”":
-            $ ms_apply_choice("c2_07c_step_back", rel_deltas={"arda": 3, "eylul": 4}, add_flags=["flag_c2_cautious_exit"])
+            $ ms_apply_choice("c2_07c_step_back", rel_deltas={"arda": 3, "eylul": 4})
             arda "Haklısın."
             arda "Önce yaşayan insanların yarım kalan hesabını kapatalım."
 

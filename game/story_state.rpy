@@ -44,6 +44,7 @@ default puzzle_d0 = 0
 default puzzle_d1 = 0
 default puzzle_d2 = 0
 default puzzle_d3 = 0
+default puzzle_attempts = 0
 default puzzle_feedback = ""
 
 ## Kalıcı Açılan Sonlar & Hatıralar Galerisi (Tüm Sezon 1 oynayışları boyunca hatırlanır)
@@ -595,7 +596,7 @@ init -5 python:
                 "accent": "cyan",
                 "prop_image": "images/props/prop_c2_station_seal.png",
                 "lines": [
-                    "Gişe tezgâhının arkasında açık kalmış eski siyah ciltli defterin on yedi yıl önceki sayfasına yakından bakıyorum.",
+                    "Gişe tezgâhının arkasında açık kalmış 2009 tarihli eski siyah ciltli defterin on yedi yıl önceki sayfasına yakından bakıyorum.",
                     "Soldaki sayfada o meşhur satır duruyor: '00:17 — Güney geçidi kilit arızası. Bir yolcu Peron 3 yönünde kayıp.'",
                     "Sağdaki sayfa ise kökten yırtılmış. Ama dikiş payında eski gar şefinin mor 'GİZLİ TASNİF' mührünün tam sol yarısı kalmış.",
                     "Bu sayfa eskidiği için düşmemiş; mühürlendikten sonra birisi tarafından bilerek koparılmış.",
@@ -908,9 +909,20 @@ init -5 python:
     def ms_clues_for_chapter(ch):
         return [cid for cid in store.clues if CLUE_CATALOG.get(cid, {}).get("chapter", 1) == ch]
 
+    def ms_chapter_label(ch=None):
+        c = store.current_chapter if ch is None else ch
+        if c >= 3:
+            return "Bölüm 03 · 00:19"
+        if c == 2:
+            return "Bölüm 02 · 00:18"
+        return "Bölüm 01 · 00:17"
+
     def ms_set_scene_meta(scene_id, tag, title):
         store.current_scene_tag = tag
         store.current_scene_title = title
+        store.inspect_hints_visible = False
+        store.active_inspect_hotspot = None
+        store.save_name = ms_chapter_label() + " | " + title
         if scene_id not in store.visited_scenes:
             store.visited_scenes.append(scene_id)
         ms_sync_gallery_from_trigger(scene_id)
@@ -1067,6 +1079,9 @@ init -5 python:
             store.rel_eylul = 68
             store.rel_kemal = 50
             store.rel_arda = 52
+            ms_add_flag("flag_tone_honest")
+            ms_add_flag("flag_showed_ticket_eylul")
+            ms_add_flag("flag_eylul_trusted")
             ms_add_clue("clue_old_ticket", notify=False)
             ms_add_clue("clue_waiting_room_photo", notify=False)
             ms_add_fact("fact_ticket_platform_2")
@@ -1076,6 +1091,9 @@ init -5 python:
             store.rel_eylul = 52
             store.rel_kemal = 64
             store.rel_arda = 54
+            ms_add_flag("flag_tone_curious")
+            ms_add_flag("flag_kemal_empathy")
+            ms_add_flag("flag_kemal_forgiven")
             ms_add_clue("clue_altered_log", notify=False)
             ms_add_clue("clue_unposted_notice", notify=False)
             ms_add_fact("fact_log_tampered")
@@ -1085,6 +1103,8 @@ init -5 python:
             store.rel_eylul = 52
             store.rel_kemal = 48
             store.rel_arda = 68
+            ms_add_flag("flag_tone_curious")
+            ms_add_flag("flag_arda_allied")
             ms_add_clue("clue_timetable_gap", notify=False)
             ms_add_clue("clue_sensor_echo", notify=False)
             ms_add_fact("fact_no_official_0017")
@@ -1114,6 +1134,10 @@ init -5 python:
             store.rel_kemal = 54
             store.rel_arda = 56
             store.rel_nevin = 70
+            ms_add_flag("flag_eylul_trusted")
+            ms_add_flag("flag_showed_ticket_eylul")
+            ms_add_flag("flag_c2_together")
+            ms_add_flag("flag_c2_nevin_softened")
             ms_add_clue("clue_c2_nevin_gear", notify=False)
             ms_add_clue("clue_c2_bakery_note", notify=False)
         elif from_ch02_ending == "c2_kirilan_suskunluk":
@@ -1123,6 +1147,8 @@ init -5 python:
             store.rel_kemal = 70
             store.rel_arda = 58
             store.rel_nevin = 60
+            ms_add_flag("flag_kemal_forgiven")
+            ms_add_flag("flag_c2_kemal_redeemed")
             ms_add_clue("clue_c2_torn_carbon", notify=False)
             ms_add_clue("clue_c2_archive_key", notify=False)
             ms_add_fact("fact_c2_chief_coverup")
@@ -1133,6 +1159,9 @@ init -5 python:
             store.rel_kemal = 52
             store.rel_arda = 72
             store.rel_nevin = 58
+            ms_add_flag("flag_arda_allied")
+            ms_add_flag("flag_c2_driven")
+            ms_add_flag("flag_c2_arda_partner")
             ms_add_clue("clue_c2_relay_drum", notify=False)
             ms_add_fact("fact_c2_manual_override")
 
@@ -1192,9 +1221,142 @@ init -5 python:
         renpy.sound.stop(channel="sound")
 
     def ms_continue_latest():
-        slot = renpy.newest_slot()
-        if slot:
+        try:
+            slot = renpy.newest_slot()
+            if not slot:
+                renpy.notify("Devam edilecek kayıtlı oyun bulunamadı.")
+                return False
             renpy.load(slot)
+            return True
+        except Exception:
+            renpy.notify("Son kayıt dosyası bozuk veya uyumsuz; lütfen Kayıt Yükle ekranından başka bir yuva seç.")
+            return False
+
+    ## ------------------------------------------------------------------------
+    ## SES DOSYALARI LİSANS & ATIF KATALOĞU (OYUN İÇİ LİSANS EKRANI İÇİN)
+    ## ------------------------------------------------------------------------
+    AUDIO_LICENSES_CATALOG = [
+        {
+            "file": "ambient_theme.ogg",
+            "category": "Müzik",
+            "title": "Erik Satie — Gymnopédie No. 3",
+            "author": "Kevin MacLeod",
+            "license": "CC BY 3.0",
+            "license_url": "https://creativecommons.org/licenses/by/3.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Erik_Satie_Gymnopedie_No_3.ogg",
+            "modifications": "Doğrusal ses seviyesi dengesi (-20 LUFS) ve yumuşak giriş/çıkış geçişi uygulandı.",
+        },
+        {
+            "file": "dawn_piano.ogg",
+            "category": "Müzik",
+            "title": "Sonate pour piano n° 14 (Clair de lune)",
+            "author": "Ludwig van Beethoven (Kişisel piyano kaydı — Wikimedia Commons)",
+            "license": "Public Domain",
+            "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Sonate_Clair_de_lune.ogg",
+            "modifications": "Doğrusal ses seviyesi dengesi (-20.5 LUFS), stereo dönüştürme ve yumuşak geçiş uygulandı.",
+        },
+        {
+            "file": "rain_loop.ogg",
+            "category": "Ortam",
+            "title": "Sound of light rainfall",
+            "author": "Mijesty",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Sound_of_light_rainfall.ogg",
+            "modifications": "Doğrusal ortam seviyesi dengesi (-26.5 LUFS) ve döngü yumuşatma uygulandı (CC BY-SA 4.0).",
+        },
+        {
+            "file": "station_ambience.ogg",
+            "category": "Ortam",
+            "title": "Voice of train going to Dali Railway Station (Shaanxi)",
+            "author": "A Chinese ID",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Voice_of_train_going_to_Dali_Railway_Station_(Shaanxi).ogg",
+            "modifications": "Diyalog uyumu için -27.5 LUFS dengeleme ve 6.5 kHz yumuşatma uygulandı (CC BY-SA 4.0).",
+        },
+        {
+            "file": "morning_harbor.ogg",
+            "category": "Ortam",
+            "title": "Birds singing in garden",
+            "author": "ezwa",
+            "license": "Public Domain",
+            "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg",
+            "modifications": "Ogg Skeleton veri akışı temizlendi, -26.5 LUFS ortam dengesi uygulandı.",
+        },
+        {
+            "file": "sea_waves.ogg",
+            "category": "Ortam",
+            "title": "Beach sounds South Carolina",
+            "author": "Anthropic42 (en.wikipedia)",
+            "license": "Public Domain",
+            "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Beach_sounds_South_Carolina.ogg",
+            "modifications": "Doğrusal ortam dengesi (-26 LUFS) ve yumuşak döngü geçişi uygulandı.",
+        },
+        {
+            "file": "distant_train.ogg",
+            "category": "Efekt",
+            "title": "WWS SignallingWhistle",
+            "author": "Work With Sounds / Konrad Gutkowski",
+            "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:WWS_SignallingWhistle.ogg",
+            "modifications": "İlk 3.4 sn düdük kesitine kırpıldı, 4.2 kHz uzaklık filtresi ve -18.5 LUFS dengeleme uygulandı.",
+        },
+        {
+            "file": "station_announcement.ogg",
+            "category": "Efekt",
+            "title": "Streckenläutewerk Kerzers 01",
+            "author": "Beat Winterberger",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Streckenl%C3%A4utewerk_Kerzers_01.ogg",
+            "modifications": "İlk 5.0 sn çan dizisine kırpıldı, -18 LUFS dengeleme ve çıkış geçişi uygulandı (CC BY-SA 4.0).",
+        },
+        {
+            "file": "brass_chime.ogg",
+            "category": "Efekt",
+            "title": "Bytom Margaret church John of Nepomuk bell ringing",
+            "author": "Adrian Tync",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Bytom_Margaret_church_John_of_Nepomuk_bell_ringing.ogg",
+            "modifications": "5.0 sn çan vuruşuna kırpıldı, doğrusal yükseltme (-18.5 LUFS) ve sönüm geçişi uygulandı (CC BY-SA 4.0).",
+        },
+        {
+            "file": "clock_tick.ogg",
+            "category": "Efekt",
+            "title": "Clock (tic tac)",
+            "author": "Saaabaaato",
+            "license": "CC0 1.0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Clock_(tic_tac).ogg",
+            "modifications": "1.9 sn'lik temiz iki tık kesitine kırpıldı, -21 LUFS dengeleme uygulandı.",
+        },
+        {
+            "file": "door_open.ogg",
+            "category": "Efekt",
+            "title": "Door handle creaking",
+            "author": "stephan",
+            "license": "Public Domain",
+            "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg",
+            "modifications": "İlk 2.7 sn kapı kolu/gıcırtı kesitine kırpıldı, -20 LUFS dengeleme uygulandı.",
+        },
+        {
+            "file": "footsteps.ogg",
+            "category": "Efekt",
+            "title": "Concrete Steps 2",
+            "author": "Pwaivers",
+            "license": "CC BY-SA 3.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Concrete_Steps_2.ogg",
+            "modifications": "2.4 sn'lik 3 adım yürüyüşüne döngülendi, -21.5 LUFS dengeleme ve çıkış geçişi uygulandı (CC BY-SA 3.0).",
+        },
+    ]
 
     ## ------------------------------------------------------------------------
     ## HATIRA & CG GALERİSİ (12 SİMGESEL SEZON 1 SAHNESİ — 0 EK GÖRSEL KOTASI)
@@ -1344,6 +1506,14 @@ init -5 python:
         store.puzzle_d1 = 0
         store.puzzle_d2 = 0
         store.puzzle_d3 = 0
+        store.puzzle_attempts = 0
+        store.puzzle_feedback = ""
+
+    def ms_puzzle_clear_digits():
+        store.puzzle_d0 = 0
+        store.puzzle_d1 = 0
+        store.puzzle_d2 = 0
+        store.puzzle_d3 = 0
         store.puzzle_feedback = ""
 
     def ms_puzzle_step(idx, delta):
@@ -1359,5 +1529,12 @@ init -5 python:
             store.puzzle_feedback = "✓ KİLİT AÇILDI!"
             ms_play_sfx("door_open")
             return True
-        store.puzzle_feedback = "Kilit dönmedi — ipucunu kontrol edip rakamları yeniden hizala."
+        store.puzzle_attempts = getattr(store, "puzzle_attempts", 0) + 1
+        exact = sum(1 for a, b in zip(entered, target_code) if a == b)
+        if exact == 0:
+            store.puzzle_feedback = "Kilit dönmedi — hiçbir hane yerine oturmadı. (Deneme %d)" % store.puzzle_attempts
+        elif exact == 1:
+            store.puzzle_feedback = "Kilit dönmedi — 1 hane doğru yerinde tık etti. (Deneme %d)" % store.puzzle_attempts
+        else:
+            store.puzzle_feedback = "Kilit dönmedi — %d hane doğru yerinde tık etti. (Deneme %d)" % (exact, store.puzzle_attempts)
         return False

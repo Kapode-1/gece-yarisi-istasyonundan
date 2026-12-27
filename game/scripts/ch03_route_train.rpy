@@ -11,7 +11,6 @@ label c3_s05c_boarding_platform3:
 
     scene bg c2_carriage_interior at ms_cam_train_sway with mist_fade
     show fx train_headlights
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
     show eylul at ms_right("eylul") with dissolve
 
@@ -31,6 +30,8 @@ label c3_s05c_boarding_platform3:
     narrator "Arda camın kenarına eğilmiş, elindeki taşınabilir osiloskobun mavi ekranını izliyor."
 
     arda "İnanılmaz bir şey oluyor, Deniz. Tren hareket ettikçe kontrol odasından gelen o on yedi yıllık gürültü azalıyor."
+    if ms_has_flag("flag_c2_arda_partner") or ch01_ending == "gitmedigin_yer":
+        arda "İlk geceden beri 'bu sinyalin sonuna kadar gidelim' demiştin ya — sonunda gerçekten içindeyiz!"
     deniz "Nereye gidiyoruz, görebiliyor musun?"
     arda "Şehrin arka sokaklarını geçtik... Sarmaşıklı eski bir taş kulübenin yanından süzülüyoruz. İleride deniz var!"
 
@@ -61,11 +62,11 @@ label c3_s05c_boarding_platform3:
         "Tren yavaşlayıp kıyıya yaklaşırken pencere kenarında Eylül'e dönüyorsun."
 
         "“Yedi yıl önce bu trende tek başıma oturup seni düşünmüştüm. Bu gece o anı artık güzel bir yere taşıyabiliriz.”":
-            $ ms_apply_choice("c3_05c_heal_train", rel_deltas={"eylul": 10}, add_flags=["flag_c3_healed_journey"])
+            $ ms_apply_choice("c3_05c_heal_train", rel_deltas={"eylul": 10})
             eylul "Bazen aynı koltukta farklı bir kalple oturmak her şeyi değiştiriyormuş, Deniz."
 
         "“Arda'ya da teşekkür borçluyuz. O şebekesiz sinyali takip etmeseydi bu kapıyı hiç göremezdik.”":
-            $ ms_apply_choice("c3_05c_credit_arda", rel_deltas={"arda": 10, "eylul": 4}, add_flags=["flag_c3_arda_bond"])
+            $ ms_apply_choice("c3_05c_credit_arda", rel_deltas={"arda": 10, "eylul": 4})
             hide eylul with dissolve
             show arda at ms_right("arda") with dissolve
             arda "Bana teşekkür edeceğine şu ekranın sıfıra inmesine bak — hayatımın en güzel grafiği!"
@@ -86,7 +87,6 @@ label c3_s07c_coastal_terminus:
 
     scene bg c3_coastal_pier with flash_cyan
     show fx cyan_mist
-    show fx golden_motes
 
     narrator "Vagon, iki paralel rayın eski taş iskelede son bulduğu ahşap tamponun hemen önünde yumuşakça duruyor."
     narrator "Kapılar kendiliğinden açıldığında içeri taze, serin tuzlu deniz rüzgârı doluyor. İleri baktığımda yalnızca karanlık su, gümüş ay ışığı ve karşı burunda dönen sıcak deniz feneri var."
@@ -124,11 +124,11 @@ label c3_s07c_coastal_terminus:
         "Rasim Usta fenerini kaldırıp açık denizi işaret ediyor."
 
         "“Bu geceyi ve bu kıyıyı hiç unutmayacağız, Rasim Usta. Artık ufka bakma zamanı.”":
-            $ ms_apply_choice("c3_07c_embrace_horizon", rel_deltas={"rasim": 10, "arda": 6}, add_flags=["flag_c3_open_horizon"])
+            $ ms_apply_choice("c3_07c_embrace_horizon", rel_deltas={"rasim": 10, "arda": 6})
             rasim "İşte bu, evlat. İnsan geriye değil ileriye baktı mı, hiçbir saat bir daha durmaz."
 
         "“Eylül'ün elini bırakmadan şafakta istasyona dönelim; Kemal ve Nevin Hanım da bu anı görmeli.”":
-            $ ms_apply_choice("c3_07c_return_together", rel_deltas={"eylul": 8, "rasim": 6}, add_flags=["flag_c3_everyone_together"])
+            $ ms_apply_choice("c3_07c_return_together", rel_deltas={"eylul": 8, "rasim": 6})
             rasim "Bak arkana — zaten fenerleriyle yürüye yürüye geliyorlar."
 
     $ ms_play_sfx("footsteps")

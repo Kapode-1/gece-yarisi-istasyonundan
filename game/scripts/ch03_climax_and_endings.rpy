@@ -63,7 +63,6 @@ label c3_s08_beyond_the_rails:
     scene bg c3_coastal_pier with slow_dissolve
     show fx dawn_glow
     show fx wind_gusts
-    show fx golden_motes
 
     narrator "Doğu ufkunda ince, soluk altın-pembe bir şafak çizgisi beliriyor. Deniz sakin; fenerin sıcak ışığı gün ağarırken yavaşça yumuşuyor."
     narrator "Rayların bittiği taş iskelede altı kişi yan yana duruyor: Eylül, Kemal, Arda, Nevin, Rasim Usta ve ben."
@@ -74,7 +73,10 @@ label c3_s08_beyond_the_rails:
     narrator "Rasim Usta yün kazağının cebinden altmış yıldır sakladığı ağır, sekizgen bir pirinç jeton çıkarıp avucuma bırakıyor."
 
     rasim "1966 açılış gecesinden kalma son hatıra jetonu, Deniz. Üstünde '00:17 — Peron 3' yazar."
-    rasim "Ama benim için artık anlamı şu: raylar biter, yol bitmez. Bu emanet artık senin cebinde dursun."
+    if rel_rasim >= 58:
+        rasim "Arka kenarına bak — Mimar Halit Bey'in açılış gecesi bana fısıldadığı satırı kendi elimle kazımıştım: 'Geç kalanı değil, yürümekten vazgeçeni bekler bu gar.' Bunu sadece yüreği açık birine bırakabilirdim."
+    else:
+        rasim "Ama benim için artık anlamı şu: raylar biter, yol bitmez. Bu emanet artık senin cebinde dursun."
 
     $ ms_add_clue("clue_c3_brass_token", notify=True)
     $ ms_add_fact("fact_c3_rasim_blessing")
@@ -89,25 +91,29 @@ label c3_s08_beyond_the_rails:
     eylul "Üç gecedir bu istasyonun içindeydik. Şimdi her şey yerini buldu — peki biz bu şafakta hangi adımı atacağız?"
 
     mono "Yedi yıl önce tek başıma bindiğim o trenden beri ilk kez göğsümde hiçbir düğüm yok."
-    mono "İstasyon geçmişi silmedi. Ama bize bugünü ve yarını özgürce seçme şansı verdi."
+    mono "Yedi yıl geri gelmiyor; ama bugünü ve yarını ilk kez korkmadan seçebiliyoruz."
+
+    $ _can_c3_morning = (ch03_route == "train") or (ch03_route == "tower" and rel_eylul >= 60) or (rel_eylul >= 65 and (ch01_ending == "eylul_yolu" or ms_has_flag("flag_c3_choose_future")))
+    $ _can_c3_legacy = (ch03_route in ("tower", "signal")) or ms_has_flag("flag_c3_honor_legacy") or (ms_knows("fact_c3_founding_1966") and (rel_kemal >= 58 or rel_nevin >= 58))
+    $ _can_c3_horizon = (ch03_route == "train") or (rel_rasim >= 58) or ms_has_flag("flag_c3_seek_horizon") or (ch03_route == "signal" and rel_arda >= 58) or (ch03_route == "tower" and ms_knows("fact_c3_coastal_spur") and ms_knows("fact_c3_two_tickets_arc"))
 
     menu:
         "Şafak sökerken Sezon 1'in son adımını seç: (Bölüm 03 Final Kararı)"
 
-        "Eylül'ün elini tut ve gün doğumu garına yürü; birlikte iki gerçek sabah bileti al." if ch03_route == "train" or (ch03_route == "tower" and rel_eylul >= 60) or (rel_eylul >= 65 and (ch01_ending == "eylul_yolu" or ms_has_flag("flag_c3_choose_future"))):
-            $ ms_apply_choice("c3_08_choose_morning_train", add_flags=["c3_ending_morning_train"], set_ch03_ending="c3_sabah_treni")
+        "Eylül'ün elini tut ve gün doğumu garına yürü; birlikte iki gerçek sabah bileti al." if _can_c3_morning:
+            $ ms_apply_choice("c3_08_choose_morning_train", set_ch03_ending="c3_sabah_treni")
             jump c3_s09_ending_morning_train
 
-        "Nevin, Kemal ve Arda ile istasyona dön; 60 yıllık saatin ve defterin yeni dönemine tanık ol." if ch03_route in ("tower", "signal") or (ms_knows("fact_c3_founding_1966") and (rel_kemal >= 58 or rel_nevin >= 58)):
-            $ ms_apply_choice("c3_08_choose_legacy", add_flags=["c3_ending_legacy"], set_ch03_ending="c3_saat_ustasinin_mirasi")
+        "Nevin, Kemal ve Arda ile istasyona dön; 60 yıllık saatin ve defterin yeni dönemine tanık ol." if _can_c3_legacy:
+            $ ms_apply_choice("c3_08_choose_legacy", set_ch03_ending="c3_saat_ustasinin_mirasi")
             jump c3_s09_ending_clockmaker_legacy
 
-        "Herkesle birlikte Kıyı Feneri İskelesi'nde kal; Peron 3 treninin son vedasını ve açık ufku izle." if ch03_route == "train" or (ch03_route == "signal" and rel_arda >= 58) or (ch03_route == "tower" and ms_knows("fact_c3_coastal_spur") and ms_knows("fact_c3_two_tickets_arc")):
-            $ ms_apply_choice("c3_08_choose_horizon", add_flags=["c3_ending_horizon"], set_ch03_ending="c3_acik_ufuk")
+        "Herkesle birlikte Kıyı Feneri İskelesi'nde kal; Peron 3 treninin son vedasını ve açık ufku izle." if _can_c3_horizon:
+            $ ms_apply_choice("c3_08_choose_horizon", set_ch03_ending="c3_acik_ufuk")
             jump c3_s09_ending_open_horizon
 
-        "Şafağı birlikte karşıla; geçmişi bu iskelede huzurla bırakıp yeni sabaha yürü." if True:
-            $ ms_apply_choice("c3_08_choose_morning_fallback", add_flags=["c3_ending_morning_train"], set_ch03_ending="c3_sabah_treni")
+        "Şafağı birlikte karşıla; geçmişi bu iskelede huzurla bırakıp yeni sabaha yürü." if not (_can_c3_morning or _can_c3_legacy or _can_c3_horizon):
+            $ ms_apply_choice("c3_08_choose_morning_fallback", set_ch03_ending="c3_sabah_treni")
             jump c3_s09_ending_morning_train
 
 
@@ -159,6 +165,11 @@ label c3_s09_ending_morning_train:
 
     narrator "Kemal camın altından iki taze, normal sabah bileti uzatıyor. Eylül birini alıp ceketinin cebine koyuyor — yedi yıl önceki solmuş biletin tam aksine, kırışıksız ve yeni."
 
+    if ms_has_flag("flag_showed_ticket_eylul"):
+        eylul "İlk gece cebinden çıkardığın o yıpranmış Peron 2 biletini hatırlıyor musun? Şimdi ikimizin elinde tertemiz sabah biletleri var."
+    elif ms_has_flag("flag_eylul_trusted") or rel_eylul >= 65:
+        eylul "İlk gece bana açıkça özür dilediğin an içimde bir şey açılmıştı — bugün o cümlenin sabahına uyanıyoruz."
+
     if rel_eylul >= 65:
         eylul "Kahveleri ben alırım, simitleri sen. Bu kez kimse kimseyi peronda beklemiyor."
         deniz "Anlaştık. Yedi yıl geç kaldık ama zamanımız bol."
@@ -194,16 +205,27 @@ label c3_s09_ending_clockmaker_legacy:
     narrator "Kapı üstündeki büyük pirinç saat düzenli, tok ve sağlıklı bir ritimle işliyor — 00:19 çoktan aşılmış, gerçek sabah saatine kavuşmuş."
 
     nevin "Babamın 1966'da kurduğu mekanizma bir altmış yıl daha çalışır. Tek eksiği eğik bir dişle değil, huzurla dönmekmiş."
-    kemal "Bunca yıl bu garın bütün sessizliğini tek başıma sırtladım sanıyordum, Nevin Hanım. Meğer asıl yükü sakladığım gerçekler yapıyormuş."
+    if ch01_ending == "kayip_kayit" or ms_has_flag("flag_kemal_forgiven"):
+        kemal "İlk gece arşiv kapısından geri dönmeseydin bu yükle emekli olacaktım, Deniz. Meğer asıl ağırlığı sakladığım gerçekler yapıyormuş."
+    elif ms_has_flag("flag_kemal_confronted") or ms_has_flag("flag_kemal_cold"):
+        kemal "İlk gece bana sertçe yüzleşmem gerektiğini söylediğinde kaçmak istemiştim, Deniz. İyi ki kaçmadım — asıl yükü suskunluk yapıyormuş."
+    else:
+        kemal "Bunca yıl bu garın bütün sessizliğini tek başıma sırtladım sanıyordum, Nevin Hanım. Meğer asıl yükü sakladığım gerçekler yapıyormuş."
 
-    narrator "Kemal, kalın siyah gar kayıt defterini — hem 17 yıl önceki karbon kopya hem de 7 yıl önceki dürüst düzeltme sayfası yerinde duran o defteri — Arda'nın önüne bırakıyor."
+    if ch02_ending == "c2_kirilan_suskunluk":
+        narrator "Kemal, kalın siyah gar kayıt defterini — hem 17 yıl önceki karbon kopya hem de 7 yıl önceki dürüst düzeltme sayfası yerinde duran o defteri — Arda'nın önüne bırakıyor."
+    else:
+        narrator "Kemal, bu gece saklamaktan vazgeçtiği bütün gerçek satırları temiz mürekkeple işlediği kalın siyah gar kayıt defterini Arda'nın önüne bırakıyor."
 
     hide nevin with dissolve
     show arda at ms_left("arda") with dissolve
 
     kemal "Anahtarlar da defter de artık senin, Arda. Bir gün bir geçit bozulursa, ilanını kendi elinle as."
     arda "Söz, Kemal abi. Ama arada bir gelip çay içmezsen bu garın tadı çıkmaz."
-    kemal "Emekli adamın işi ne? Rasim abiyle rıhtımda bol bol otururuz."
+    if rel_rasim >= 58:
+        kemal "Emekli adamın işi ne? Az önce Rasim abi kendi 1966 köstekli saat zincirini bana uzattı — artık rıhtımda bol bol çay içeriz."
+    else:
+        kemal "Emekli adamın işi ne? Rasim abiyle rıhtımda bol bol otururuz."
 
     hide arda with dissolve
     show deniz at ms_left("deniz") with dissolve
@@ -242,13 +264,21 @@ label c3_s09_ending_open_horizon:
 
     rasim "Görüyor musun, evlat? Ne bir patlama oldu ne bir mucize. Sadece işi biten eski bir tren farlarını kapattı."
     deniz "Bir daha 00:17'de kalkmayacak mı?"
-    rasim "Bu şehirde biri yine söyleyecek sözünü yarım bırakıp kapıda kalmadıkça... hayır. Artık rahat uyuyabilir."
+    if rel_rasim >= 58:
+        rasim "Bu şehirde biri yine söyleyecek sözünü yarım bırakıp kapıda kalmadıkça... hayır. Senin gibi rayın ucuna kadar yürümeye cesaret eden biri çıkınca benim nöbetim de tamamlandı."
+    else:
+        rasim "Bu şehirde biri yine söyleyecek sözünü yarım bırakıp kapıda kalmadıkça... hayır. Artık rahat uyuyabilir."
 
     hide rasim with dissolve
     show arda at ms_right("arda") with dissolve
 
-    arda "Bütün bu olanları teknik rapora nasıl yazacağımı hâlâ bilmiyorum, Deniz."
-    deniz "Yazma, Arda. Sadece 'sistem normal çalışıyor' de yeter."
+    if ch01_ending == "gitmedigin_yer" or ms_has_flag("flag_arda_allied"):
+        arda "İlk gece kontrol odasında 'bu sinyali sonuna kadar takip edelim' dediğin an böyle bir sabaha çıkacağımızı hiç tahmin etmemiştim, Deniz."
+    elif ms_has_flag("flag_arda_skeptic"):
+        arda "İlk gece 'eski yazılım hatasıdır' diye dalga geçiyordun ama... şükür ki yine de buraya kadar geldik, Deniz."
+    else:
+        arda "Bütün bu olanları teknik rapora nasıl yazacağımı hâlâ bilmiyorum, Deniz."
+    deniz "Rapora takılma, Arda. Sadece 'sistem normal çalışıyor' de yeter."
     arda "Bak bu hayatımda duyduğum en iyi mühendislik tavsiyesi."
 
     hide arda with dissolve

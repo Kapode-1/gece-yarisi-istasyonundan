@@ -38,7 +38,6 @@ label c3_s01_half_past_seventeen:
 
     scene bg station_gate with mist_fade
     show fx moonlight_beams
-    show fx golden_motes
 
     narrator "Ertesi gece yağmur ince bir sise dönmüş. Eski garın yüksek kemerleri gümüş ay ışığıyla sessizce parlıyor."
     narrator "Ama kapının üstündeki büyük pirinç saatte ilk kez gözle görülür bir fark var: yelkovan on yedinci çizginin yarım adım ötesinde duruyor."
@@ -62,7 +61,7 @@ label c3_s01_half_past_seventeen:
         narrator "Kemal, ceketinin cebinden dün gece saat kasasının içinden kurşun kalemle kopyaladığı küçük kâğıt şeridi çıkarıyor."
         kemal "Bütün gün o kazımayı düşündüm, Deniz. '1966 · 00:17.'"
         deniz "Yani Rıfat Usta'nın bile genç olduğu yıl."
-        kemal "Bu istasyonun açıldığı ilk gece. Ben daha çocukmuşum."
+        kemal "Bu istasyonun açıldığı ilk gece. Ben daha doğmamışım bile."
         kemal "Defterdeki yedi yıllık hatamı da on yedi yıllık yırtık sayfayı da yerine koydum. Ama saat hâlâ yarım çizgide takılı."
         narrator "Kemal başıyla gişenin arkasındaki dar taş merdiven kapısını gösteriyor."
         kemal "Saat kulesinin kilidi yıllardır paslıydı — bu akşam kendi kendine açılmış gibi aralık duruyor."
@@ -103,17 +102,16 @@ label c3_s02_clock_tower_landing:
 
     scene bg c3_clock_tower with mist_fade
     show fx amber_aura
-    show fx golden_motes
 
     narrator "Taş merdiven bittiğinde kendimizi devasa, yarı saydam bir saat kadranının hemen arkasında buluyoruz."
     narrator "Camın ardında yağmurlu şehrin loş ışıkları ve dolunay seçiliyor; solda iki insan boyu yüksekliğinde pirinç çarklar sessizce bekliyor."
 
     narrator "Sağdaki çalışma tezgâhının üstünde sıcak bir pirinç lamba yanık bırakılmış. Çevrede altmış yıllık üç belirgin iz hemen gözüme çarpıyor."
 
-    ## ETKİLEŞİMLİ İNCELEME #1 (1966 Kuruluş Plaketi, İki Boş Bilet, 1967 Kıyı Hattı Haritası)
+    ## ETKİLEŞİMLİ İNCELEME #1 (Gizemli Arama — Nesne Adlarını Ele Vermez)
     call screen inspect_scene_screen(
         "c3_s02_clock_tower_landing",
-        "Aşağıda herkesle buluşmadan önce saat kulesindeki üç izi inceleyebilirsin: 1966 plaketi, iki boş Peron 3 bileti ve eski kıyı hattı haritası."
+        "Aşağıda herkesle buluşmadan önce saat kulesinin taş duvarını ve tezgâhını dikkatlice tara — altmış yıllık üç iz seni bekliyor."
     )
 
     show deniz at ms_left("deniz") with dissolve
@@ -134,7 +132,7 @@ label c3_s02_clock_tower_landing:
 
     if ms_knows("fact_c3_two_tickets_arc"):
         deniz "İki biletin arkasındaki satırı okudun mu? 'Emanet sahibine ulaştığında kapı iki kişiye açılır.'"
-        arda "Nevin'in mektubu ulaştığına göre... bu gece o kapı son kez açılacak demektir."
+        arda "Nevin Hanım'a babasının mektubu ulaştığına göre... bu gece o kapı son kez açılacak demektir."
 
     narrator "Aşağıdaki ana bekleme salonundan hafif bir kapı sesi ve tanıdık adımlar yükseliyor."
     arda "Eylül, Kemal abi ve Nevin Hanım aşağıda toplandı. İnelim, Deniz — bu gece hiçbir şeyi saklamadan konuşacağız."
@@ -155,7 +153,6 @@ label c3_s03_the_five_at_midnight:
 
     scene bg waiting_hall with slow_dissolve
     show fx amber_aura
-    show fx golden_motes
 
     narrator "Ana bekleme salonunun uzun ahşap banklarının yanında ilk kez beş kişi bir aradayız: Eylül, Kemal, Arda, Nevin ve ben."
     narrator "Arda gişenin arkasındaki eski elektrikli demlikten beş karton bardak sıcak çay doldurup herkese uzatıyor."
@@ -172,15 +169,21 @@ label c3_s03_the_five_at_midnight:
     eylul "Benimkini de şekersiz koymuşsun, sağ ol Arda."
     narrator "Eylül bardağını avuçlayıp bana kısa, sıcak bir bakış atıyor. İki gece önceki gerginlikten eser yok."
 
-    if rel_eylul >= 65:
-        eylul "İki gün önce bu bankta oturup göz göze bile bakamıyorduk. Şimdi beş kişi çay içiyoruz."
+    if ch01_ending == "eylul_yolu" and rel_eylul >= 65:
+        eylul "İlk gece şu eski bankta oturup göz göze bile bakamıyorduk. Şimdi beş kişi çay içiyoruz."
         deniz "Bazen insanın bir yeri yeniden görebilmesi için karanlıktan korkmayı bırakması gerekiyormuş."
+    elif ch01_ending == "kayip_kayit":
+        eylul "İlk gece arşivden o sarı ilanla çıktığın an, yedi yıllık düğüm çözülmüştü zaten."
+        deniz "O düğümü açmasaydık bugün beş kişi aynı masada oturamazdık."
+    elif ch01_ending == "gitmedigin_yer":
+        eylul "İlk gece Peron 3'ün eşiğinde durup geri döndüğün için hâlâ şükrediyorum, Deniz."
+        deniz "Tek başıma binmeyecektim — bu gece ne göreceksek birlikte göreceğiz."
     else:
         eylul "Hâlâ her şey tuhaf geliyor ama... en azından bu kez kimse kapının arkasında tek başına kalmadı."
 
     hide eylul with dissolve
-    show kemal at ms_left("kemal") with dissolve
-    show nevin at ms_right("nevin") with dissolve
+    show kemal guilty at ms_left("kemal") with dissolve
+    show nevin stern at ms_right("nevin") with dissolve
 
     narrator "Kemal çay bardağını masaya bırakıp Nevin'in karşısında hafifçe öne eğiliyor. Sesi alçak ama bu kez hiç titremiyor."
 
@@ -190,9 +193,16 @@ label c3_s03_the_five_at_midnight:
     narrator "Salonda kısa, dürüst bir sessizlik oluyor. Nevin gözlüğünü hafifçe düzeltip Kemal'e bakıyor."
 
     nevin "On yedi yılı tek bir özür geri getirmez, Kemal Bey. Bunu ikimiz de biliyoruz."
-    nevin "Ama o karbon kopyayı çöpten alıp saklamasaydın, ben babamın bana kırgın olduğunu sanarak ömrümü bitirecektim."
-    nevin "Aynı masada çay içebiliyorsak... o yük ikimizin de sırtından biraz inmiş demektir."
+    show nevin at ms_right("nevin") with dissolve
+    if ms_knows("fact_c2_chief_coverup"):
+        nevin "Ama o karbon kopyayı çöpten alıp saklamasaydın, ben babamın bana kırgın olduğunu sanarak ömrümü bitirecektim."
+        nevin "Aynı masada çay içebiliyorsak... o yük ikimizin de sırtından biraz inmiş demektir."
+    else:
+        kemal "Bilmediğin bir şey daha var: şef asıl sayfayı yırttı ama altındaki mavi karbon kopyayı çöpten alıp on yedi yıl çekmecede sakladım. Gerçeği yok edemedim."
+        $ ms_add_fact("fact_c2_chief_coverup")
+        nevin "Demek o gece her şeyi yakıp atmamışsın, Kemal Bey... Bunu saklamadan söylemen bile yükümüzü biraz indiriyor."
 
+    show kemal at ms_left("kemal") with dissolve
     narrator "Kemal'in omuzları yıllar sonra ilk kez gerçekten gevşiyor. Başını hafifçe öne eğip teşekkür ediyor."
 
     hide kemal with dissolve
@@ -238,7 +248,6 @@ label c3_s04_last_departure_choice:
 
     scene bg last_train with slow_dissolve
     show fx train_headlights
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
     show nevin at ms_right("nevin") with dissolve
 
@@ -269,16 +278,16 @@ label c3_s04_last_departure_choice:
         "Gece yarısına iki dakika kala hangi yoldan ilerleyeceksin? (Bölüm 03 Büyük Rota Seçimi)"
 
         "Nevin ve Kemal ile Saat Kulesi'ne çık; 17. dişi onar. {size=-6}{color=#F4D08A}(Rota A — Saat Kulesi ve Miras){/color}{/size}":
-            $ ms_apply_choice("c3_04_route_tower", rel_deltas={"nevin": 6, "kemal": 4}, add_flags=["c3_route_chosen_tower"], set_ch03_route="tower")
+            $ ms_apply_choice("c3_04_route_tower", rel_deltas={"nevin": 6, "kemal": 4}, set_ch03_route="tower")
             mono "On yedi yıldır duran bu saati kendi ellerimizle serbest bırakmadan hiçbir yere gitmeyeceğim."
             jump c3_s05a_clock_tower
 
         "Kemal ve Arda ile Eski Makas Kulübesi'ne yürü; Rasim Usta'yı bul. {size=-6}{color=#A6CBE0}(Rota B — 1966 Kuruluş Sırrı){/color}{/size}":
-            $ ms_apply_choice("c3_04_route_signal", rel_deltas={"kemal": 6, "arda": 4}, add_flags=["c3_route_chosen_signal"], set_ch03_route="signal")
+            $ ms_apply_choice("c3_04_route_signal", rel_deltas={"kemal": 6, "arda": 4}, set_ch03_route="signal")
             mono "Altmış yıl önce o ilk makası kapatan adam hâlâ hayattaysa, gerçeği kaynağından dinleyelim."
             jump c3_s05b_signal_box
 
         "Eylül ve Arda ile iki boş bileti okut; Peron 3'teki vagona bin. {size=-6}{color=#9BD3DA}(Rota C — Hareket Eden Vagon){/color}{/size}":
-            $ ms_apply_choice("c3_04_route_train", rel_deltas={"eylul": 6, "arda": 6}, add_flags=["c3_route_chosen_train"], set_ch03_route="train")
+            $ ms_apply_choice("c3_04_route_train", rel_deltas={"eylul": 6, "arda": 6}, set_ch03_route="train")
             mono "Yedi yıl önce o trene yalnız binmiştim. Bu gece korkmadan, yan yana binelim."
             jump c3_s05c_boarding_platform3

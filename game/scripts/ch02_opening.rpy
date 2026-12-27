@@ -38,13 +38,19 @@ label c2_s01_morning_after:
 
     scene bg c2_morning_city with mist_fade
     show fx morning_sunbeams
-    show fx golden_motes
 
     narrator "Sabah yağmur dinmiş. Islak taş kaldırımlardan hafif bir serinlik yükseliyor."
     narrator "Bulutlu göğün altından eski garın yüksek taş kemerleri ilk kez gündüz ışığında seçiliyor."
 
     mono "Dün geceki karanlık çekilince şehir sıradan bir yere dönmüş gibi duruyor."
-    mono "Otel penceresinden baktığımda bile saatlerin normal aktığına ikna olmak birkaç dakikamı aldı."
+    if ms_has_flag("flag_tone_avoidant"):
+        mono "Dün gece sadece yağmurdan kaçtığımı söyleyip duruyordum; şimdi sabahın köründe yine bu istasyonun izindeyim."
+    elif ms_has_flag("flag_tone_honest"):
+        mono "Yarım kalan defteri kapatmak için gelmiştim; meğer sadece benim defterim değilmiş."
+    elif ms_has_flag("flag_tone_curious"):
+        mono "Dün gece o tren sesinin peşinden yürümüştüm; şimdi sabah ışığında bile aklım hâlâ o saatte."
+    else:
+        mono "Otel penceresinden baktığımda bile saatlerin normal aktığına ikna olmak birkaç dakikamı aldı."
 
     narrator "Rıhtıma inen eski fırının dışarıdaki iki küçük ahşap masasında buharı tüten iki karton bardak kahve duruyor."
     narrator "Eylül, ceketinin yakasını kaldırmış, beni görünce elini hafifçe kaldırıyor."
@@ -56,8 +62,12 @@ label c2_s01_morning_after:
         eylul "Saat on dedim, dokuz elli sekizde geldin. Yedi yılda bir şeyi kesin değiştirmişsin."
         deniz "Şekersiz aldın mı?"
         eylul "Şekersiz. Yanına da iki sıcak simit koydum — dün geceki yüzün hâlâ solgun."
-        deniz "Seninki çok farklı sayılmaz."
-        eylul "En azından bugün ikimiz de aynı masadayız."
+        if ms_has_flag("flag_eylul_trusted"):
+            eylul "Dün gece 'sormadan gittim' dediğin an, yedi yılın yarısı o an düştü, Deniz."
+        elif ms_has_flag("flag_eylul_friction"):
+            eylul "Dün gece eski savunmamıza düşer gibi olduk... ama yine de sabah burada oturuyorsun. Bu da bir şey."
+        else:
+            eylul "En azından bugün ikimiz de aynı masadayız."
         narrator "İkimiz de ilk kez yedi yıl öncesinin ağırlığı olmadan gülümsüyoruz. Küçük, abartısız, gerçek bir sabah anı."
         eylul "Ama masaya oturmadan önce fırındaki yaşlı kadın şunu bıraktı."
         eylul "Dün gece istasyondan çıktığımızda ceketinden düşmüş sanmış — ama bizim değil."
@@ -133,7 +143,6 @@ label c2_s02_daylight_station:
 
     scene bg c2_daylight_gate with mist_fade
     show fx morning_sunbeams
-    show fx golden_motes
 
     narrator "Yüksek gotik pencerelerden soluk sabah ışığı süzülüp taş zemine düşüyor."
     narrator "Gündüz saatinde gar boş ama ürkütücü değil; sadece unutulmuş bir kütüphane gibi sakin."
@@ -153,21 +162,27 @@ label c2_s02_daylight_station:
     narrator "Kemal masadaki soğumuş çay bardağını elinde çeviriyor."
     kemal "Hem... dün geceden sonra eve gidip uyuyamadım."
 
-    if ch01_ending == "kayip_kayit":
+    if ms_has_flag("flag_kemal_confronted") or ms_has_flag("flag_kemal_cold"):
+        show kemal guilty at ms_right("kemal") with dissolve
+        kemal "Dün gece yüzüme söylediklerin kulağımdan gitmedi. Haklıydın da — bir kâğıt parçası o geceyi temize çıkarmıyor."
+        deniz "Buraya hesap sormaya değil, on yedi yıl önce başlayan şeyi anlamaya geldim."
+    elif ms_has_flag("flag_kemal_forgiven") or ms_has_flag("flag_kemal_empathy"):
+        kemal "Dün gece beni yargılamak yerine neden sustuğumu sorman... on yedi yıldır ilk kez biri dinledi, Deniz."
+        deniz "Bugün de saklanacak bir şey kalmasın diye buradayız."
+    elif ch01_ending == "kayip_kayit":
         kemal "Yedi yıl sakladığım kâğıdı sana verdikten sonra, evin duvarları üstüme geldi sanki."
         deniz "Bence bugün ilk kez daha rahat nefes alıyorsunuz."
     else:
         kemal "Dün gece o geçitten çıkarken yüzündeki ifadeyi gördüm. Bir şeylerin hâlâ yarım kaldığını biliyordum."
 
-    narrator "Gişe tezgâhının üstünde kararmış bir pirinç anahtar ile açık kalmış kalın siyah bir kayıt defteri duruyor."
-    narrator "Yanında sabah masadan aldığımız fırın peçetesi ve eski kartvizit var."
+    narrator "Gişe tezgâhının üstünde eski eşyalar ve açık bırakılmış bir kayıt defteri sabah güneşinde seçiliyor."
 
-    ## ETKİLEŞİMLİ İNCELEME #1 (Peçete & Kartvizit, R.U. 17 Anahtarı, Kopuk Sayfa Mührü)
+    ## ETKİLEŞİMLİ İNCELEME #1 (Gizemli Arama — Nesne Adlarını Ele Vermez)
     hide deniz with dissolve
     hide kemal with dissolve
     call screen inspect_scene_screen(
         "c2_s02_daylight_station",
-        "Kemal'le derinleşmeden önce gündüz ışığında üç izi inceleyebilirsin: fırın kartviziti, pirinç anahtar ve eski defterin yırtık dikiş payı."
+        "Kemal'le derinleşmeden önce gündüz ışığında giriş holünü ve gişe çevresini dikkatlice tara — üç iz sabah ışığında seçilmeyi bekliyor."
     )
 
     show deniz at ms_left("deniz") with dissolve
@@ -188,15 +203,14 @@ label c2_s02_daylight_station:
         deniz "Yırtılan sayfanın dikiş payında mor bir mühür yarısı kalmış: 'Gizli Tasnif — Gar Şefi'."
         deniz "Sayfa eskidiği için düşmemiş, bilerek koparılmış."
         kemal "Eski şef soruşturmadan korkardı. 'Dosya kapanırsa kimse başımızı ağrıtmaz' derdi."
-        kemal "Ben o zaman daha otuzlarımdaydım... sustum."
+        kemal "2009 yılıydı; daha otuzlarımdaydım... sustum."
 
     if ms_knows("fact_c2_bakery_address"):
         deniz "Rıhtım Sokak No: 17'deki eski saatçi dükkânı hâlâ açık. Kartvizitte 'Yeni İşletmeci: N. A.' yazıyor."
         kemal "Dur bir dakika... Rıfat Usta'nın dükkânı mı açık?"
         kemal "Ben kızı bu şehirden temelli gitti sanıyordum."
 
-    narrator "Tam o anda ana bekleme salonunun kemerinden Arda hızla çıkıp yanımıza geliyor; elinde yeni bastığı bir kâğıt şerit var."
-    narrator "Arkasından Eylül adımlarını yavaşlatarak ona yetişiyor."
+    narrator "Tam o anda ana bekleme salonunun kemerinden Arda elinde bir tomar kâğıtla çıkıp bize işaret ediyor; gündüz boyunca ayrı kollardan iz sürmeye karar veriyoruz."
 
     jump c2_s03_the_torn_edge
 
@@ -210,18 +224,22 @@ label c2_s03_the_torn_edge:
 
     scene bg waiting_hall with slow_dissolve
     show fx dusk_amber
-    show fx golden_motes
 
-    narrator "Saatler öğleden sonraya, oradan da serin bir alacakaranlığa devriliyor."
-    narrator "Dört kişi ilk kez ana bekleme salonunun uzun ahşap banklarının yanında yan yana duruyor."
+    narrator "Öğleden sonrayı üç ayrı koldan geçiriyoruz: Arda kontrol odasında eski manyetik yedekleri söküyor, Eylül rıhtım esnafına Rıfat Usta'nın atölyesini soruyor, ben de gişedeki ciltleri tarıyorum."
+    narrator "Güneş rıhtımın ardında alçalıp hava alacakaranlığa döndüğünde saat 18:10'u gösteriyor; dört kişi ilk kez ana bekleme salonunun uzun ahşap banklarının yanında yan yana duruyor."
 
     show deniz at ms_left("deniz") with dissolve
     show arda at ms_right("arda") with dissolve
 
+    if ms_has_flag("flag_arda_allied"):
+        arda "Dün gece bana inanıp o konsolu açtırdığından beri elimdeki en net veri bu, Deniz."
+    elif ms_has_flag("flag_arda_skeptic"):
+        arda "Dün gece 'eski yazılım döngüsüdür' demiştin ya — fişini söktüğüm makine gündüz vakti bile satır attı."
+
     arda "Dışarıda güneş varken bile kontrol odasındaki konsol her saat başının on yedinci dakikasında tek bir darbe sinyali verdi."
     deniz "Şebekeyi dün gece sökmemiş miydin?"
     arda "Söktüm! Fişi elimde tutarken bile ekran tek bir satır attı."
-    arda "Üstelik bu sinyal ne yedi yıl önceki geceden ne de bugünden başlıyor. En eski iz tam on yedi yıl öncesine tarihleniyor."
+    arda "Üstelik bu sinyal ne yedi yıl önceki geceden ne de bugünden başlıyor. En eski iz tam on yedi yıl öncesine, 2009'a tarihleniyor."
 
     hide arda with dissolve
     show kemal at ms_right("kemal") with dissolve
@@ -251,19 +269,19 @@ label c2_s03_the_torn_edge:
         "Eylül, Kemal ve Arda senin cevabını bekliyor. Bu gece neye söz vereceksin?"
 
         "Eylül'e dön: “Bu kez kaçmak için değil, bu istasyonun gölgesini aramızdan kaldırmak için bakıyorum.”":
-            $ ms_apply_choice("c2_03_promise_eylul", rel_deltas={"eylul": 8, "kemal": 2}, add_flags=["flag_c2_promised_eylul"])
+            $ ms_apply_choice("c2_03_promise_eylul", rel_deltas={"eylul": 8, "kemal": 2})
             eylul "Peki. Ama tek başına kaybolmak yok."
             eylul "Bu kez ne görüyorsak birlikte göreceğiz."
 
         "Kemal'e dön: “On yedi yıl önce de susmuşsunuz, Kemal Bey. Bugün o sayfayı açmazsak aynı şey tekrar edecek.”":
-            $ ms_apply_choice("c2_03_press_kemal", rel_deltas={"kemal": -6, "arda": 5}, add_flags=["flag_c2_pressed_kemal"])
+            $ ms_apply_choice("c2_03_press_kemal", rel_deltas={"kemal": -6, "arda": 5})
             hide eylul with dissolve
             show kemal at ms_right("kemal") with dissolve
             kemal "Sert konuşuyorsun, Deniz. Belki de haklısın."
             kemal "Ama gençken bir şefin emrine karşı çıkmak sandığın kadar kolay değildi."
 
         "Üçüne de bak: “Kimseyi yargılamak için burada değilim. Sadece yarım kalmış bir insan hikâyesini tamamlamak istiyorum.”":
-            $ ms_apply_choice("c2_03_balance_both", rel_deltas={"eylul": 4, "kemal": 5, "arda": 3}, add_flags=["flag_c2_empathetic"])
+            $ ms_apply_choice("c2_03_balance_both", rel_deltas={"eylul": 4, "kemal": 5, "arda": 3})
             eylul "Bu cümle... dün gecekinden çok daha farklı."
             eylul "Tamam, dinliyorum."
 
@@ -279,7 +297,6 @@ label c2_s04_three_leads:
 
     scene bg waiting_hall with slow_dissolve
     show fx dusk_amber
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
     show arda at ms_right("arda") with dissolve
 
@@ -312,16 +329,16 @@ label c2_s04_three_leads:
         "Gece 00:17'yi vurmadan önce hangi izin peşinden gideceksin? (Bölüm 02 Büyük Rota Seçimi)"
 
         "Eylül ile Rıhtım Sokak No: 17'deki Saatçi Atölyesi'ne git. {size=-6}{color=#A6CBE0}(Rota A — Nevin ve Yaşayan Tanık){/color}{/size}":
-            $ ms_apply_choice("c2_04_route_eylul", rel_deltas={"eylul": 6}, add_flags=["c2_route_chosen_eylul"], set_ch02_route="eylul")
+            $ ms_apply_choice("c2_04_route_eylul", rel_deltas={"eylul": 6}, set_ch02_route="eylul")
             mono "Defterler insanın ne hissettiğini yazmaz. Eğer o yolcu hâlâ bu şehirdeyse, gerçeği doğrudan ondan dinlemeliyiz."
             jump c2_s05a_clockmaker_shop
 
         "Kemal ile Arşiv Odası'ndaki kilitli alt rafı aç. {size=-6}{color=#F4D08A}(Rota B — Yırtık Sayfa ve Suskunluk){/color}{/size}":
-            $ ms_apply_choice("c2_04_route_kemal", rel_deltas={"kemal": 6}, add_flags=["c2_route_chosen_kemal"], set_ch02_route="kemal")
+            $ ms_apply_choice("c2_04_route_kemal", rel_deltas={"kemal": 6}, set_ch02_route="kemal")
             mono "Kemal 17 yıl sonra ilk kez kendi eliyle o çekmeceyi açmaya razı oldu. O kâğıdı görmeden çıkamam."
             jump c2_s05b_lower_archive
 
         "Arda ile Güney Geçidi altındaki Röle Odası'na in. {size=-6}{color=#9BD3DA}(Rota C — Bakır Tambur ve Peron 3){/color}{/size}":
-            $ ms_apply_choice("c2_04_route_arda", rel_deltas={"arda": 6}, add_flags=["c2_route_chosen_arda"], set_ch02_route="arda")
+            $ ms_apply_choice("c2_04_route_arda", rel_deltas={"arda": 6}, set_ch02_route="arda")
             mono "Şebekesiz bir mekanizma 17 yıldır aynı dakikada neden vuruyor? Önce aşağıdaki röle odasını kendi gözümle göreceğim."
             jump c2_s05c_relay_vault

@@ -10,7 +10,6 @@ label s05c_control_room:
     $ ms_play_music(None)
 
     scene bg control_room with mist_fade
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
     show arda at ms_right("arda") with dissolve
 
@@ -33,22 +32,33 @@ label s05c_control_room:
     hide arda with dissolve
     call screen inspect_scene_screen(
         "s05c_control_room",
-        "Anons konsolundaki soluk camgöbeği monitörü inceleyerek 00:14 geçit sensör kaydını ve kayıtsız 00:17 sinyalini görebilirsin."
+        "Anons konsolundaki soluk camgöbeği monitörü incele — saat damgaları ile yayın satırı arasındaki uyumsuzluğu yakala."
     )
 
     show deniz at ms_left("deniz") with dissolve
     show arda at ms_right("arda") with dissolve
 
-    if ms_knows("fact_station_anomaly"):
-        deniz "00:14:22... Güney geçidi kart okuyucusu bir geçişi reddetmiş. Hemen altında da Peron 3 yazıyor — “Gitmediğin Yer.”"
-    else:
+    if not ms_knows("fact_station_anomaly"):
         $ ms_add_fact("fact_gate_malfunction")
         $ ms_add_fact("fact_station_anomaly")
         $ ms_add_fact("fact_log_tampered")
-        deniz "Yani hem geçit kilidi o dakika arızalanmış, hem de çizelgede olmayan bir sefer sinyali kayda girmiş."
 
-    arda "Aynen öyle. Bakım raporunda geçit arızası 00:45 görünüyor ama sensör 00:14 diyor. Biri rapordaki saati sonradan değiştirmiş. Nedenini bilmiyorum."
-    arda "Ama beni asıl tutan şey ikinci satır. Bu istasyonda Peron 3'e yıllardır düzenli yolcu treni verilmiyor. Yine de 00:17'de biri — ya da bir şey — o perona anons kodu basmış."
+    ## ROTA C ETKİLEŞİMLİ ÇIKARIM: Zaman Damgası & Sinyal Eşleştirmesi
+    menu:
+        "Konsol dökümünde üç zaman damgası yan yana duruyor: 00:14:22 geçit reddi, 00:17:00 Peron 3 anonsu ve sabah 00:45 bakım raporu. Asıl kırılma noktası hangisi?"
+
+        "“00:14:22 ile 00:45 çakışıyor — kapı son trenden üç dakika önce kilitlenmiş, sabah raporu kasten ileri alınmış.”":
+            $ ms_apply_choice("c05c_deduce_gap", rel_deltas={"arda": 5})
+            arda "Tam üstüne bastınız! Arada tam yirmi sekiz dakikalık makyaj var. Biri sabah raporundaki saati sonradan değiştirmiş."
+            arda "Üstelik üç dakika sonra, 00:17'de, çizelgede hiç olmayan Peron 3 anonsu tetiklenmiş."
+
+        "“00:17:00 Peron 3 anonsu çizelgede yok — üstelik şebekeden kopuk konsol bu gece aynı sinyali tekrar basmış.”":
+            $ ms_apply_choice("c05c_deduce_signal", rel_deltas={"arda": 4})
+            arda "İşte benim de uykumu kaçıran satır o. Bu istasyonda Peron 3'e yıllardır düzenli yolcu treni verilmiyor — ama hemen üç dakika öncesinde, 00:14:22'de, güney geçidi bir yolcuyu kilitlemiş."
+
+        "“Saatler birbirine girmiş; 00:14 ile 00:45 arasındaki farkı bana netleştir.”":
+            $ ms_apply_choice("c05c_ask_breakdown")
+            arda "Kısacası: bakım raporunda geçit arızası 00:45 görünüyor ama sensör 00:14:22 diyor. Hemen ardından da çizelgede olmayan Peron 3 anons kodu düşmüş."
 
     deniz "Bunu Kemal Bey'e gösterdin mi?"
     arda "Gösterdim. Bana “o hatta rüzgâr ters eser, kablo nem yapmıştır” dedi. Nem kendi kendine Türkçe peron tabelası yazıyorsa elektrik mühendisliğini bırakmam lazım."
@@ -87,7 +97,6 @@ label s07c_possibility_arda:
     scene bg platform_3 with mist_fade
     show fx train_headlights
     show fx midnight_rain
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
     show arda at ms_right("arda") with dissolve
 
@@ -118,24 +127,21 @@ label s07c_possibility_arda:
 
     deniz "Evet. Yedi yıl boyunca hiç gelmediğini sandığım kişi."
 
-    narrator "Kayıtsız tren Peron 3'te tamamen duruyor. Kapıları açılmıyor. Kararmış pencere camına yaklaştığımda içeride boş koltuklar değil, soluk bir yansıma görüyorum."
+    narrator "Kayıtsız tren Peron 3'te tamamen duruyor. Kapıları açılmıyor. Kararmış pencere camında yedi yıl önceki halim değil, bugünkü yüzüm görünüyor; arkamda ise henüz seçmediğim yolların açıldığı karanlık bir koridor."
 
-    narrator "Camda yedi yıl önceki halim yok. Bugünkü yüzüm var; arkamda ise henüz seçmediğim yolların açıldığı karanlık bir koridor ve uzakta sıcak bir şehir ışığı."
+    arda "Vagonun tabelasında tarih bile yok. Sadece “GİTMEDİĞİN YER” yazıyor. Bu istasyonda çalışmaya başladığımdan beri ilk kez bir şeyi düzeltmek değil, sadece anlamak istiyorum."
 
-    arda "Geçmişi geri vermiyor. Baksana, vagonun tabelasında tarih bile yok. Sadece “GİTMEDİĞİN YER” yazıyor."
-    arda "Bu istasyonda çalışmaya başladığımdan beri ilk kez bir şeyi düzeltmek değil, sadece anlamak istiyorum."
-
-    mono "Bazı trenler bir yere gitmez. Bir ihtimale gider. Ama o ihtimal, geride kalanı silmek için değil — önümdeki adımı görmek için burada."
+    mono "Bazı trenler bir yere gitmez. Bir ihtimale gider — geride kalanı silmek için değil, önümdeki adımı görmek için."
 
     menu:
         "Trenin camına bakarken Arda sessizce yanında duruyor."
 
         "“Bu istasyon sadece geçmişimi saklamıyor, Arda. Neden 00:17'de durduğunu bulmadan çıkamayacağım.”":
-            $ ms_apply_choice("c07c_embrace_mystery", rel_deltas={"arda": 8}, add_flags=["flag_committed_platform3"])
+            $ ms_apply_choice("c07c_embrace_mystery", rel_deltas={"arda": 8})
             arda "Aynı fikirdeyim. Ama önce ana geçide dönelim; gişe makinesi az önce çalıştı, duydun mu?"
 
         "“Önce gerçek dünyada olanı çözmeliyim. Eylül o gece gelmiş — bunu bilmeden bir trene daha binemem.”":
-            $ ms_apply_choice("c07c_stay_grounded", rel_deltas={"arda": 2}, add_flags=["flag_grounded_truth"])
+            $ ms_apply_choice("c07c_stay_grounded", rel_deltas={"arda": 2})
             arda "Haklısın. Veriyi bulduk ama hikâye hâlâ dışarıda, canlı insanların arasında."
 
     $ ms_play_sfx("clock_tick")

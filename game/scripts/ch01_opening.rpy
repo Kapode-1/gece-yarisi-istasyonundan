@@ -13,7 +13,6 @@ label s01_rainy_city:
     scene bg rainy_city with mist_fade
     show fx midnight_rain
     show fx wind_gusts
-    show fx golden_motes
 
     narrator "Yağmur, istasyona inen taş kaldırımda ince bir çizgi gibi akıyor. Sokak fenerleri yarı kapalı dükkân kepenklerinde sıcak, altın lekeler bırakıyor."
 
@@ -86,7 +85,6 @@ label s02_station_gate:
 
     scene bg station_gate with mist_fade
     show fx moonlight_beams
-    show fx golden_motes
 
     narrator "İçerisi dışarıdaki yağmurdan kopmuş gibi sessiz. Yüksek gotik kemerlerden süzülen gümüş ay ışığı ile duvar fenerlerinin sıcak altın parıltısı taş zeminde buluşuyor."
 
@@ -139,14 +137,14 @@ label s02_station_gate:
         "Kemal'e nasıl karşılık vereceksin?"
 
         "“Beni hatırladınız mı, Kemal Bey?”":
-            $ ms_apply_choice("c02_ask_recognition", rel_deltas={"kemal": 4}, add_flags=["flag_kemal_recognized"])
-            show kemal at ms_react_shiver("right")
+            $ ms_apply_choice("c02_ask_recognition", rel_deltas={"kemal": 4})
+            show kemal guilty at ms_react_shiver("right")
             narrator "Kemal'in eli defterin üstünde bir anlığına donuyor. Çok kısa, ama gözden kaçmayacak kadar net."
-            show kemal at ms_right("kemal")
+            show kemal guilty at ms_right("kemal")
             kemal "İstasyonun kapısından her yıl binlerce yüz geçer... Ama bazı geceler unutulmuyor. Hoş geldin, Deniz."
 
         "“Sadece biraz bekleyip çıkacağım.”":
-            $ ms_apply_choice("c02_keep_short", add_flags=["flag_kemal_distant"])
+            $ ms_apply_choice("c02_keep_short")
             kemal "Nasıl istersen. Bekleme salonu açık. Ama peron kapılarına fazla yaklaşma, zemin kaygan."
 
     $ ms_play_sfx("footsteps")
@@ -168,13 +166,11 @@ label s03_eylul_reunion:
 
     scene bg waiting_hall with mist_fade
     show fx moonlight_beams
-    show fx golden_motes
-    show fx crimson_petals
     show deniz at ms_left("deniz") with dissolve
     show eylul at ms_right("eylul") with dissolve
 
     narrator "Eylül, yüksek gotik pencerenin önünde ellerini trençkotunun cebine sokmuş duruyor. Ayak sesimi duyunca başını yavaşça çeviriyor."
-    show eylul at ms_react_shock("right")
+    show eylul hurt at ms_react_shock("right")
     narrator "Çok kısa bir an nefesi kesilir gibi oluyor — sonra hemen eski sakin duruşuna çekiliyor; sanki gerçekten burada olup olmadığımı tartıyor."
     show eylul at ms_right("eylul")
 
@@ -191,8 +187,6 @@ label s03_eylul_reunion:
 
     scene bg waiting_hall with flashback_in
     show fx moonlight_beams
-    show fx golden_motes
-    show fx crimson_petals
     show deniz at ms_left("deniz") with dissolve
     show eylul at ms_right("eylul") with dissolve
 
@@ -210,20 +204,22 @@ label s03_eylul_reunion:
         "Eylül'e nasıl yaklaşacaksın? (Bu seçim Eylül ile ilişkini ve sonraki konuşmaları etkiler.)"
 
         "“Seni görmek istedim.”":
-            $ ms_apply_choice("c03_wanted_to_see", rel_deltas={"eylul": 10}, add_flags=["flag_eylul_open"])
+            $ ms_apply_choice("c03_wanted_to_see", rel_deltas={"eylul": 10})
             narrator "Eylül bakışını pencereye çeviriyor. Çenesindeki gerginlik çok az, neredeyse fark edilmeyecek kadar çözülüyor."
             eylul "Bunu söylemek için biraz geç kalmadın mı?"
             deniz "Kaldım. İnkar etmiyorum."
             eylul "...En azından bahane uydurmadın. Bu da bir şey."
 
         "“Bir şey öğrenmem gerekiyor.”":
-            $ ms_apply_choice("c03_need_answers", rel_deltas={"eylul": -2, "arda": 3}, add_flags=["flag_truth_seeker"])
+            $ ms_apply_choice("c03_need_answers", rel_deltas={"eylul": -2, "arda": 3})
+            show eylul hurt at ms_right("eylul") with dissolve
             eylul "Yedi yıl sonra hâlâ kafanda çözülmemiş bir hesap mı var?"
             deniz "Hesap değil. Sadece o geceye dair taşlar yerine oturmuyor."
             eylul "Taşlar çoktan yerine oturdu, Deniz. Sen trene bindin, ben kaldım. Bütün hikâye bu sanıyordum."
 
         "“Buraya gelmemeliydim.”":
-            $ ms_apply_choice("c03_shouldnt_come", rel_deltas={"eylul": -8}, add_flags=["flag_defensive_start"])
+            $ ms_apply_choice("c03_shouldnt_come", rel_deltas={"eylul": -8})
+            show eylul hurt at ms_right("eylul") with dissolve
             eylul "Bence de. İkimiz için de daha kolay olurdu."
             narrator "Sözleri keskin ama gözleri hemen kaçmıyor. Sanki gitmemi istiyor ama gerçekten gidersem yine aynı şey olacakmış gibi duruyor."
             deniz "Eski alışkanlık işte. Konuşmadan önce kapıyı aramak."
@@ -232,8 +228,10 @@ label s03_eylul_reunion:
     deniz "Soracaktım. Ama cevabı duymaya hazır mıyım bilmedim."
 
     if rel_eylul >= 55:
+        show eylul at ms_right("eylul") with dissolve
         eylul "Bazen yağmur yağınca buradan geçiyorum. Eskisi kadar kalabalık değil. Ve hâlâ kahveyi şekersiz içiyorsun, değil mi? Ceketinin cebindeki karton bardak kokusundan belli."
     else:
+        show eylul hurt at ms_right("eylul") with dissolve
         eylul "Sadece eve dönmeden önce yağmurun dinmesini bekliyordum. Büyük bir anlamı yok."
 
     ## KOŞULLU İPUCU SEÇENEĞİ (Yalnızca Sahne 02'de Eski Bilet incelendiyse açılır!)
@@ -271,7 +269,6 @@ label s04_missing_record:
     $ ms_play_music(None)
 
     scene bg waiting_hall with slow_dissolve
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
     show arda at ms_right("arda") with dissolve
 
@@ -297,7 +294,7 @@ label s04_missing_record:
     arda "Kusura bakmayın, böldüm galiba. Ben Arda, gece teknik bakım. Siz de son treni mi bekliyorsunuz?"
 
     if ms_knows("fact_no_official_0017"):
-        $ rel_arda = ms_clamp_rel(rel_arda + 5)
+        $ ms_apply_choice("c04_auto_timetable_arda", rel_deltas={"arda": 5})
         deniz "Çizelgede son tren 23:55 yazıyor. Ama demin dışarıdan tren sesi geldi."
         arda "Bakın, tam da bundan bahsediyorum. Çizelge boş, saat 00:17'de takılı, kayıtlar birbirini tutmuyor — sonra ben abartıyormuşum."
     else:
@@ -305,7 +302,7 @@ label s04_missing_record:
         arda "Sefer saatleriyle bakım raporu arasında garip bir boşluk var. Özellikle gece 00:17 civarı."
 
     if ms_knows("fact_clock_stopped"):
-        $ rel_arda = ms_clamp_rel(rel_arda + 3)
+        $ ms_apply_choice("c04_auto_clock_arda", rel_deltas={"arda": 3})
         deniz "Kapının üstündeki saat de 00:17'de takılı. İçeriden tıkırtı geliyor ama ilerlemiyor."
 
     hide arda with dissolve
@@ -329,16 +326,16 @@ label s04_missing_record:
         "Bu gece gerçeğin peşinden hangi yoldan gideceksin? (Büyük Rota Seçimi — Bölümün akışını değiştirir.)"
 
         "Eski Bekleme Salonu'na, Eylül'ün yanına git. {size=-6}{color=#A6CBE0}(Peron 2 — Duygusal Yüzleşme){/color}{/size}":
-            $ ms_apply_choice("c04_route_eylul", rel_deltas={"eylul": 5}, add_flags=["route_chosen_eylul"], set_route="eylul")
+            $ ms_apply_choice("c04_route_eylul", rel_deltas={"eylul": 5}, set_route="eylul")
             mono "Kayıtlar ve saatler bekleyebilir. Yedi yıldır konuşmadığım insan şurada otururken başka kapıya yürüyemem."
             jump s05a_old_waiting_hall
 
         "Kemal'i Arşiv Odası'na kadar takip et. {size=-6}{color=#F4D08A}(Peron 1 — Belgeler ve Saklanan Gerçek){/color}{/size}":
-            $ ms_apply_choice("c04_route_kemal", rel_deltas={"kemal": 2}, add_flags=["route_chosen_kemal"], set_route="kemal")
+            $ ms_apply_choice("c04_route_kemal", rel_deltas={"kemal": 2}, set_route="kemal")
             mono "Kemal bir şeyi saklıyor. Yedi yıl önceki gecenin defteri kapanmadan ne olduğunu anlamalıyım."
             jump s05b_archive_room
 
         "Arda ile birlikte Kontrol Odası'na çık. {size=-6}{color=#9BD3DA}(Peron 3 — Teknik Kanıtlar ve Kayıtsız Sefer){/color}{/size}":
-            $ ms_apply_choice("c04_route_arda", rel_deltas={"arda": 8}, add_flags=["route_chosen_arda"], set_route="arda")
+            $ ms_apply_choice("c04_route_arda", rel_deltas={"arda": 8}, set_route="arda")
             mono "İnsanların hafızası yanılabilir. Ama sistem kayıtları neden yalan söylesin? Yukarı çıkıp kendi gözümle göreceğim."
             jump s05c_control_room

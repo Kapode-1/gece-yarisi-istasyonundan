@@ -75,14 +75,15 @@ style ms_serif_title:
 screen say(who, what):
     style_prefix "say"
 
-    ## Hafif gotik sinema vinyeti (tüm sahneleri çerçeveler)
-    add "images/ui/vignette_gothic.png"
+    ## Hafif gotik sinema vinyeti (960x540 VRAM optimize -> 2x ölçekli)
+    add "fx vignette"
 
-    ## Üst İnce Sinematik HUD
+    ## Üst İnce Sinematik HUD (PC + Mobil/Tablet Dokunmatik Uyumlu)
+    $ is_mobile_hud = renpy.variant("small") or renpy.variant("touch")
     frame:
         background Solid("#0B0712C2")
         xfill True
-        ysize (94 if renpy.variant("small") else 76)
+        ysize (94 if is_mobile_hud else 76)
         padding (32, 10)
         yalign 0.0
 
@@ -94,26 +95,39 @@ screen say(who, what):
                 spacing 2
                 yalign 0.5
                 text current_scene_tag:
+                    substitute False
                     font gui.mono_font
-                    size (24 if renpy.variant("small") else 18)
+                    size (24 if is_mobile_hud else 18)
                     color MS_GOLD
                 text current_scene_title:
+                    substitute False
                     font gui.serif_font
-                    size (32 if renpy.variant("small") else 24)
+                    size (32 if is_mobile_hud else 24)
                     color "#F2EEF8"
 
             hbox:
                 xalign 1.0
                 yalign 0.5
-                spacing (16 if renpy.variant("small") else 12)
+                spacing (14 if is_mobile_hud else 12)
+
+                textbutton "← Geri Al":
+                    action Rollback()
+                    background Frame("images/ui/btn_hud_idle.png", 18, 18)
+                    hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
+                    padding (18, 10)
+                    text_font gui.mono_font
+                    text_size (25 if is_mobile_hud else 20)
+                    text_idle_color "#D7D2E6"
+                    text_hover_color MS_GOLD
+                    text_insensitive_color "#5F5A72"
 
                 textbutton ("Bilet & Notlar (" + str(len(clues)) + ")"):
                     action ShowMenu("clues_screen")
                     background Frame("images/ui/btn_hud_idle.png", 18, 18)
                     hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
-                    padding (22, 10)
+                    padding (20, 10)
                     text_font gui.mono_font
-                    text_size (26 if renpy.variant("small") else 20)
+                    text_size (25 if is_mobile_hud else 20)
                     text_idle_color MS_GOLD
                     text_hover_color "#FFE8B8"
 
@@ -123,7 +137,7 @@ screen say(who, what):
                     hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
                     padding (18, 10)
                     text_font gui.mono_font
-                    text_size (26 if renpy.variant("small") else 20)
+                    text_size (25 if is_mobile_hud else 20)
                     text_idle_color "#D7D2E6"
                     text_hover_color MS_GOLD
 
@@ -133,7 +147,7 @@ screen say(who, what):
                     hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
                     padding (18, 10)
                     text_font gui.mono_font
-                    text_size (26 if renpy.variant("small") else 20)
+                    text_size (25 if is_mobile_hud else 20)
                     text_idle_color (MS_GOLD if _preferences.afm_enable else "#D7D2E6")
                     text_hover_color "#FFE8B8"
 
@@ -143,7 +157,7 @@ screen say(who, what):
                     hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
                     padding (18, 10)
                     text_font gui.mono_font
-                    text_size (26 if renpy.variant("small") else 20)
+                    text_size (25 if is_mobile_hud else 20)
                     text_idle_color "#D7D2E6"
                     text_hover_color MS_GOLD
 
@@ -453,7 +467,7 @@ screen inspect_detail_overlay():
                             vbox:
                                 spacing 6
                                 add active_inspect_hotspot["prop_image"] zoom (0.54 if renpy.variant("small") else 0.60)
-                                text "🔍 Tam Ekran Büyüt":
+                                text "◈ Tam Ekran Büyüt":
                                     xalign 0.5
                                     font gui.mono_font
                                     size 15
@@ -468,7 +482,7 @@ screen inspect_detail_overlay():
                         vbox:
                             spacing 6
                             add active_inspect_hotspot["prop_image"] xalign 0.5 zoom (0.62 if renpy.variant("small") else 0.68)
-                            text "🔍 Belgeyi / Görseli Tam Ekran Okumak İçin Tıkla":
+                            text "◈ Belgeyi / Görseli Tam Ekran Okumak İçin Tıkla":
                                 xalign 0.5
                                 font gui.mono_font
                                 size 16
@@ -621,7 +635,7 @@ screen clues_screen():
                                         vbox:
                                             spacing 6
                                             add cl["prop_image"] zoom 0.34 xalign 0.5 yalign 0.5
-                                            text "🔍 Büyüt":
+                                            text "◈ Büyüt":
                                                 xalign 0.5
                                                 font gui.mono_font
                                                 size 14
@@ -680,8 +694,7 @@ screen main_menu():
     add "bg rainy_city"
     add "fx moonlight_beams"
     add "fx midnight_rain"
-    add "fx golden_motes"
-    add "images/ui/vignette_gothic.png"
+    add "fx vignette"
     add Solid("#0B071288")
 
     ## Sol sinematik tipografi ve filigranlı gotik menü bloğu
@@ -696,7 +709,7 @@ screen main_menu():
             spacing 14
             xfill True
 
-            text "YAMORA ORIGINAL GAMES · BÖLÜM 01 & 02":
+            text "YAMORA ORIGINAL GAMES · SEZON 1 (BÖLÜM 01–03)":
                 font gui.mono_font
                 size (24 if renpy.variant("small") else 20)
                 color MS_GOLD
@@ -707,9 +720,9 @@ screen main_menu():
                 color "#F7F2FA"
                 line_spacing -6
 
-            text "00:17 SON SEFER  ·  00:18 YIRTIK SAYFA":
+            text "00:17 SON SEFER  ·  00:18 YIRTIK SAYFA  ·  00:19 PERON 3'ÜN ÖTESİ":
                 font gui.mono_font
-                size (26 if renpy.variant("small") else 20)
+                size (22 if renpy.variant("small") else 18)
                 color MS_SILVER_CYAN
 
             add "images/ui/divider_gothic.png" xalign 0.0 zoom 0.68
@@ -1146,29 +1159,62 @@ screen file_slots(title):
                         text_selected_color MS_GOLD
 
             grid 3 2:
-                spacing 22
+                spacing 20
                 xfill True
                 for i in range(1, 7):
-                    button:
-                        action FileAction(i)
+                    $ slot_used = FileLoadable(i)
+                    frame:
                         xfill True
-                        ysize 272
+                        ysize 318
                         background Frame("images/ui/btn_hud_idle.png", 18, 18)
-                        hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
-                        padding (18, 16)
+                        padding (14, 14)
                         vbox:
-                            spacing 10
+                            spacing 8
                             xfill True
-                            fixed:
-                                xalign 0.5
-                                xysize (320, 180)
-                                add Solid("#120C1E")
-                                add FileScreenshot(i) xalign 0.5 yalign 0.5
-                            text FileTime(i, format=_("{#file_time}%d.%m.%Y %H:%M"), empty=_("Boş Kayıt Yuvası")):
-                                font gui.mono_font
-                                size 20
-                                color MS_GOLD
-                                xalign 0.5
+                            yfill True
+
+                            button:
+                                action FileAction(i)
+                                xfill True
+                                background None
+                                hover_background Solid("#2A1E4466")
+                                padding (4, 4)
+                                vbox:
+                                    spacing 6
+                                    xfill True
+                                    fixed:
+                                        xalign 0.5
+                                        xysize (300, 168)
+                                        add Solid("#120C1E")
+                                        add FileScreenshot(i) xalign 0.5 yalign 0.5 fit "contain"
+                                    text (FileSaveName(i) if slot_used else "Boş Kayıt Yuvası"):
+                                        substitute False
+                                        font gui.serif_font
+                                        size (22 if renpy.variant("small") else 20)
+                                        color ("#F5EFE6" if slot_used else "#7B7491")
+                                        xalign 0.5
+                                        text_align 0.5
+
+                            hbox:
+                                xfill True
+                                yalign 1.0
+                                text FileTime(i, format=_("{#file_time}%d.%m.%Y %H:%M"), empty=_("—")):
+                                    font gui.mono_font
+                                    size (18 if renpy.variant("small") else 16)
+                                    color MS_GOLD
+                                    yalign 0.5
+                                if slot_used:
+                                    textbutton "Sil ×":
+                                        xalign 1.0
+                                        yalign 0.5
+                                        action FileDelete(i)
+                                        background Solid("#331724")
+                                        hover_background Solid("#592238")
+                                        padding (12, 4)
+                                        text_font gui.mono_font
+                                        text_size (18 if renpy.variant("small") else 15)
+                                        text_idle_color "#F5B7C4"
+                                        text_hover_color "#FFFFFF"
 
 
 ## Ayarlar Ekranı (PC Ekran Modu + Ses Seviyesi + Metin & Oto Hızı)
@@ -1571,9 +1617,95 @@ screen about():
     tag menu
     use game_menu(_("Hakkında"), scroll="viewport"):
         vbox:
-            spacing 18
+            spacing 20
             xfill True
             text "[gui.about!t]" size 28 line_spacing 8
+
+            add "images/ui/divider_gothic.png" xalign 0.0 zoom 0.72
+
+            hbox:
+                spacing 16
+                textbutton "Ses & Lisans Künyesi (12 Kaynak) →":
+                    action ShowMenu("licenses_screen")
+                    background Frame("images/ui/btn_primary_idle.png", 24, 24)
+                    hover_background Frame("images/ui/btn_primary_hover.png", 24, 24)
+                    padding (32, 14)
+                    text_font gui.mono_font
+                    text_size (25 if renpy.variant("small") else 20)
+                    text_color "#100A18"
+
+
+## Oyun İçi Ses & Lisans Künyesi Ekranı (CC BY / CC BY-SA / CC0 / Public Domain)
+screen licenses_screen():
+    tag menu
+    use game_menu(_("Lisanslar & Künye"), scroll="viewport"):
+        vbox:
+            spacing 16
+            xfill True
+
+            text "SES DOSYALARI LİSANS & ATIF KÜNYESİ (12 KAYNAK)":
+                font gui.mono_font
+                size (24 if renpy.variant("small") else 20)
+                color MS_GOLD
+
+            text "Bu yapımda kullanılan tüm müzik, ortam ve efekt kayıtları Wikimedia Commons üzerinden açık lisanslarla (Public Domain, CC0, CC BY ve CC BY-SA) sağlanmıştır. CC BY-SA lisanslı ses dosyaları üzerinde yapılan kırpma ve seviye düzenlemeleri aynı lisans altında paylaşılır.":
+                substitute False
+                size (25 if renpy.variant("small") else 21)
+                color "#DCD6EB"
+                line_spacing 5
+
+            for item in AUDIO_LICENSES_CATALOG:
+                frame:
+                    xfill True
+                    background Frame("images/ui/btn_hud_idle.png", 18, 18)
+                    padding (24, 16)
+                    vbox:
+                        spacing 6
+                        xfill True
+                        hbox:
+                            xfill True
+                            text (item["file"] + "  ·  " + item["category"]):
+                                substitute False
+                                font gui.mono_font
+                                size (21 if renpy.variant("small") else 17)
+                                color MS_GOLD
+                            text item["license"]:
+                                substitute False
+                                xalign 1.0
+                                font gui.mono_font
+                                size (20 if renpy.variant("small") else 16)
+                                color MS_SILVER_CYAN
+                        text (item["title"] + " — Yazar: " + item["author"]):
+                            substitute False
+                            font gui.serif_font
+                            size (26 if renpy.variant("small") else 22)
+                            color "#F5EFE6"
+                        text ("Değişiklik: " + item["modifications"]):
+                            substitute False
+                            size (22 if renpy.variant("small") else 18)
+                            color "#D4CEE4"
+                        text ("Kaynak: " + item["source_url"]):
+                            substitute False
+                            font gui.mono_font
+                            size (16 if renpy.variant("small") else 14)
+                            color "#9E97B4"
+                        text ("Lisans: " + item["license_url"]):
+                            substitute False
+                            font gui.mono_font
+                            size (16 if renpy.variant("small") else 14)
+                            color "#8A84A2"
+
+            hbox:
+                xalign 1.0
+                textbutton "← Hakkında'ya Dön":
+                    action ShowMenu("about")
+                    background Frame("images/ui/btn_hud_idle.png", 18, 18)
+                    hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
+                    padding (26, 12)
+                    text_font gui.mono_font
+                    text_size 20
+                    text_idle_color "#EAE5F5"
+                    text_hover_color MS_GOLD
 
 
 ## Onay Penceresi (Yeni Oyun / Çıkış / Üzerine Yazma)
@@ -2061,10 +2193,21 @@ screen clock_transition_cutscene(time_header, caption, start_deg=96.0, end_deg=1
 ## ============================================================================
 ## 9. ETKİLEŞİMLİ GİZEM BULMACASI — 4 HANELİ PİRİNÇ KİLİT KADRANI (0 KOTA)
 ## ============================================================================
-screen puzzle_dial_lock(title, riddle_text, target_code, hint_text):
+screen puzzle_dial_lock(title, riddle_text, target_code, hint_text, hint_2=None, hint_3=None):
     modal True
     zorder 85
     add Solid("#07040CE0")
+
+    $ active_hint_label = "Gözlem Notu (1/3): "
+    $ active_hint_body = hint_text
+    if hint_3 is not None and puzzle_attempts >= 4:
+        $ active_hint_label = "Açık İpucu (3/3): "
+        $ active_hint_body = hint_3
+    elif hint_2 is not None and puzzle_attempts >= 2:
+        $ active_hint_label = "Yönlendirme (2/3): "
+        $ active_hint_body = hint_2
+    elif hint_2 is None:
+        $ active_hint_label = "İpucu: "
 
     frame:
         xalign 0.5
@@ -2136,7 +2279,7 @@ screen puzzle_dial_lock(title, riddle_text, target_code, hint_text):
                 xfill True
                 background Solid("#131C2AD8")
                 padding (22, 14)
-                text ("İpucu: " + hint_text):
+                text (active_hint_label + active_hint_body):
                     substitute False
                     xalign 0.5
                     text_align 0.5
@@ -2153,22 +2296,35 @@ screen puzzle_dial_lock(title, riddle_text, target_code, hint_text):
                     color ("#9AE6B4" if "AÇILDI" in puzzle_feedback else "#F6AD55")
 
             hbox:
-                xalign 1.0
-                spacing 16
-                textbutton "Sıfırla":
-                    action Function(ms_puzzle_reset)
+                xfill True
+                textbutton "Bilet & Notlar":
+                    xalign 0.0
+                    action ShowMenu("clues_screen")
                     background Frame("images/ui/btn_hud_idle.png", 18, 18)
                     hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
-                    padding (26, 14)
+                    padding (24, 14)
                     text_font gui.mono_font
                     text_size 20
-                    text_idle_color "#D7D2E6"
+                    text_idle_color MS_SILVER_CYAN
                     text_hover_color MS_GOLD
-                textbutton "Kilidi Dene →":
-                    action If(("%d%d%d%d" % (puzzle_d0, puzzle_d1, puzzle_d2, puzzle_d3)) == target_code, true=[Function(ms_play_sfx, "door_open"), Return(True)], false=Function(ms_puzzle_check, target_code))
-                    background Frame("images/ui/btn_primary_idle.png", 24, 24)
-                    hover_background Frame("images/ui/btn_primary_hover.png", 24, 24)
-                    padding (36, 14)
-                    text_font gui.mono_font
-                    text_size 22
-                    text_color "#100A18"
+
+                hbox:
+                    xalign 1.0
+                    spacing 16
+                    textbutton "Kadranı Sıfırla":
+                        action Function(ms_puzzle_clear_digits)
+                        background Frame("images/ui/btn_hud_idle.png", 18, 18)
+                        hover_background Frame("images/ui/btn_hud_hover.png", 18, 18)
+                        padding (26, 14)
+                        text_font gui.mono_font
+                        text_size 20
+                        text_idle_color "#D7D2E6"
+                        text_hover_color MS_GOLD
+                    textbutton "Kilidi Dene →":
+                        action If(("%d%d%d%d" % (puzzle_d0, puzzle_d1, puzzle_d2, puzzle_d3)) == target_code, true=[Function(ms_play_sfx, "door_open"), Return(True)], false=Function(ms_puzzle_check, target_code))
+                        background Frame("images/ui/btn_primary_idle.png", 24, 24)
+                        hover_background Frame("images/ui/btn_primary_hover.png", 24, 24)
+                        padding (36, 14)
+                        text_font gui.mono_font
+                        text_size 22
+                        text_color "#100A18"

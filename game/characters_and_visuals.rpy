@@ -123,12 +123,15 @@ define narrator = Character(
 ## KARAKTER PORTRELERİ & KONUM TRANSFORMLARI
 ## ============================================================================
 
-image deniz = "images/characters/deniz.png"
-image eylul = "images/characters/eylul.png"
-image kemal = "images/characters/kemal.png"
-image arda  = "images/characters/arda.png"
-image nevin = "images/characters/nevin.png"
-image rasim = "images/characters/rasim.png"
+image deniz        = "images/characters/deniz.png"
+image eylul        = "images/characters/eylul.png"
+image eylul hurt   = "images/characters/eylul_hurt.png"
+image kemal        = "images/characters/kemal.png"
+image kemal guilty = "images/characters/kemal_guilty.png"
+image arda         = "images/characters/arda.png"
+image nevin        = "images/characters/nevin.png"
+image nevin stern  = "images/characters/nevin_stern.png"
+image rasim        = "images/characters/rasim.png"
 
 transform ms_left(char_tag):
     anchor (0.5, 1.0)
@@ -296,16 +299,16 @@ image fx wind_gusts = SnowBlossom(
     fast=True,
 )
 
-image fx moonlight_beams  = At("images/fx/fx_moonlight_beams.png", ms_fx_sunbeams_sweep)
-image fx morning_sunbeams = At("images/fx/fx_morning_sunbeams.png", ms_fx_sunbeams_sweep)
-image fx dusk_amber       = At("images/fx/fx_dusk_amber.png", ms_fx_amber_breath)
-image fx dawn_glow        = At("images/fx/fx_dawn_glow.png", ms_fx_sunbeams_sweep)
-image fx cyan_mist        = At("images/fx/fx_cyan_mist.png", ms_fx_mist_drift)
-image fx amber_aura       = At("images/fx/fx_amber_aura.png", ms_fx_amber_breath)
-image fx train_headlights = At("images/fx/fx_train_headlights.png", ms_fx_headlight_pulse)
+image fx moonlight_beams  = At(Transform("images/fx/fx_moonlight_beams.png", zoom=2.0), ms_fx_sunbeams_sweep)
+image fx morning_sunbeams = At(Transform("images/fx/fx_morning_sunbeams.png", zoom=2.0), ms_fx_sunbeams_sweep)
+image fx dusk_amber       = At(Transform("images/fx/fx_dusk_amber.png", zoom=2.0), ms_fx_amber_breath)
+image fx dawn_glow        = At(Transform("images/fx/fx_dawn_glow.png", zoom=2.0), ms_fx_sunbeams_sweep)
+image fx cyan_mist        = At(Transform("images/fx/fx_cyan_mist.png", zoom=2.0), ms_fx_mist_drift)
+image fx amber_aura       = At(Transform("images/fx/fx_amber_aura.png", zoom=2.0), ms_fx_amber_breath)
+image fx train_headlights = At(Transform("images/fx/fx_train_headlights.png", zoom=2.0), ms_fx_headlight_pulse)
 image fx clockwork_gears  = At("images/props/prop_c2_gear_wheel.png", ms_fx_gear_bg_spin)
-image fx flashback_frame  = At("images/fx/fx_flashback_frame.png", ms_fx_flashback_pulse)
-image fx vignette         = "images/ui/vignette_gothic.png"
+image fx flashback_frame  = At(Transform("images/fx/fx_flashback_frame.png", zoom=2.0), ms_fx_flashback_pulse)
+image fx vignette         = Transform("images/ui/vignette_gothic.png", zoom=2.0)
 
 ## Canlı 00:17 Takılı Saat İbreleri (ATL — her saniye 17. dakikada titreyip geri atar)
 transform ms_clock_hour_0017(sc=0.76):

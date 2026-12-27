@@ -11,7 +11,6 @@ label c2_s05a_clockmaker_shop:
 
     scene bg c2_clockmaker_shop with mist_fade
     show fx amber_aura
-    show fx golden_motes
 
     narrator "Rıhtım Sokak No: 17'nin dar ahşap kapısını ittiğimizde üstteki küçük pirinç çıngırak yumuşak bir ses çıkarıyor."
     narrator "İçerisi eski kâğıt, makine yağı ve sıcak çay kokuyor. Duvar boyunca onlarca küçük saat düzenli, sakin bir ritimle işliyor."
@@ -20,7 +19,7 @@ label c2_s05a_clockmaker_shop:
     narrator "Meşe tezgâhın başında, yuvarlak pirinç gözlüklü, saçlarına zarifçe ak düşmüş bir kadın başını kaldırmadan küçük bir cep saatini kapatıyor."
 
     show eylul at ms_left("eylul") with dissolve
-    show nevin at ms_right("nevin") with dissolve
+    show nevin stern at ms_right("nevin") with dissolve
 
     nevin "Kapıdaki tabelayı çevirmeyi unutmuşum. Saat dokuzdan sonra tamir almıyorum, çocuklar."
     eylul "Saat bırakmaya gelmedik, Nevin Hanım."
@@ -37,10 +36,10 @@ label c2_s05a_clockmaker_shop:
 
     deniz "Eski tren garından geliyoruz. Kapı üstündeki büyük saat hakkında konuşmak istedik."
 
-    show nevin at ms_react_shock("right")
+    show nevin stern at ms_react_shock("right")
     narrator "Nevin'in parmakları masadaki cımbızın üstünde bir saniyeliğine donuyor."
     narrator "Çok kısa bir duraksama — ama tezgâhtaki sarı lambanın altında gözden kaçmıyor."
-    show nevin at ms_right("nevin")
+    show nevin stern at ms_right("nevin")
 
     nevin "O istasyonun saatini babam kurdu."
     nevin "Ben tamir etmeye gitmem. Bırakın 00:17'de dursun."
@@ -61,7 +60,7 @@ label c2_s05a_clockmaker_shop:
     )
 
     show deniz at ms_left("deniz") with dissolve
-    show nevin at ms_right("nevin") with dissolve
+    show nevin stern at ms_right("nevin") with dissolve
 
     $ ms_add_fact("fact_c2_nevin_alive")
     $ ms_add_fact("fact_c2_rifat_gear")
@@ -85,9 +84,8 @@ label c2_s05a_clockmaker_shop:
 
     scene bg c2_clockmaker_shop with flashback_in
     show fx amber_aura
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
-    show nevin at ms_right("nevin") with dissolve
+    show nevin stern at ms_right("nevin") with dissolve
 
     nevin "Sabah ilk otobüsle gittim. İnsanlar açıklayamadığı gidişlere 'kayıp' yazıyor."
 
@@ -102,6 +100,11 @@ label c2_s05a_clockmaker_shop:
     hide eylul with dissolve
     show deniz at ms_left("deniz") with dissolve
 
+    if ms_has_flag("flag_c2_together"):
+        eylul "Sabah 'yanımda gel' demiştin — o yüzden bu kapıyı birlikte çalıyoruz, Deniz."
+    elif ms_has_flag("flag_c2_driven"):
+        eylul "Yine o saatin peşinden koştun ama en azından bu kez yaşayan bir insana geldik."
+
     mono "Yedi yıl önce Eylül'le yaşadığımız şeyin on yıl daha eski aynası."
     mono "Bir baba ile kızı, aynı kilitli geçidin iki yanında."
 
@@ -110,6 +113,7 @@ label c2_s05a_clockmaker_shop:
 
         "“Babanız sizi hapsetmek için değil, size bir şey yetiştirmek için o geçidi tutmaya çalışmış olabilir.”":
             $ ms_apply_choice("c2_05a_gentle_truth", rel_deltas={"nevin": 12, "eylul": 4}, add_flags=["flag_c2_nevin_softened"])
+            show nevin at ms_right("nevin") with dissolve
             narrator "Nevin gözlüğünü çıkarıp masaya bırakıyor. Gözlerinin kenarındaki yorgunluk ilk kez yumuşuyor."
             nevin "On yedi yıl boyunca bana kırgın olduğu için kapıyı kilitledi sandım."
             nevin "Ama... bunu söylerken sesin boş konuşmuyor, genç adam."
@@ -186,19 +190,18 @@ label c2_s07a_possibility_nevin:
     nevin "Bu el yazısı... Yirmi yıl oldu görmeyeli."
     nevin "Mührü bile kırılmamış. Zarf hâlâ kapalı."
 
-    mono "İstasyon Rıfat Usta'yı geri getirmiyor. On yedi yılı da silmiyor."
-    mono "Ama sahibine ulaşmamış tek bir cümleyi yıllar sonra doğru avuca bırakıyor."
+    mono "On yedi yıl geri gelmiyor — ama sahibine ulaşmamış tek bir cümle yıllar sonra doğru avuca düştü."
 
     menu:
         "Nevin elinde titreyen beyaz zarfla sana bakıyor."
 
         "“Acele etme, Nevin Hanım. Zarf artık sizin; hazır olduğunuzda açın.”":
-            $ ms_apply_choice("c2_07a_respect_space", rel_deltas={"nevin": 10, "eylul": 6}, add_flags=["flag_c2_nevin_peace"])
+            $ ms_apply_choice("c2_07a_respect_space", rel_deltas={"nevin": 10, "eylul": 6})
             nevin "Teşekkür ederim, Deniz. İkinize de."
             nevin "Bazen insanın bir kapıyı kapatabilmesi için sadece başka birinin yanında durması yetiyormuş."
 
         "“İçinde ne yazdığını okuduğunuzda, belki bu istasyonun saati de ilk kez ilerler.”":
-            $ ms_apply_choice("c2_07a_mention_clock", rel_deltas={"nevin": 4}, add_flags=["flag_c2_clock_hope"])
+            $ ms_apply_choice("c2_07a_mention_clock", rel_deltas={"nevin": 4})
             nevin "Saat ilerlese de ilerlemese de..."
             nevin "Benim içimdeki saat az önce kırk dakikadan fazla ileri gitti."
 

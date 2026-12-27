@@ -12,7 +12,6 @@ label c3_s05a_clock_tower:
     scene bg c3_clock_tower with mist_fade
     show fx amber_aura
     show fx clockwork_gears
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
     show nevin at ms_right("nevin") with dissolve
 
@@ -22,6 +21,10 @@ label c3_s05a_clock_tower:
     narrator "Nevin küçük ahşap çantasını tezgâhın üstüne açıyor. İçinden pirinç kumpas, ince yağdanlık ve sapı parlamış eski bir eğe çıkıyor."
 
     nevin "Babamın eli bu aletlere alışıktı. Ben çocukken buraya çıktığımda çarkların gürültüsünden korkardım."
+    if ms_has_flag("flag_c2_nevin_softened"):
+        nevin "Dün gece atölyede 'babanız sizi hapsetmek için tutmadı' dediğin an, bu merdiveni çıkabileceğimi anladım."
+    elif ms_has_flag("flag_c2_nevin_guarded"):
+        nevin "Dün gece kapımda beni sıkıştırdığında kızmıştım ama... yine de bu kuleye birlikte çıkmamız gerekiyormuş."
     deniz "Şimdi korkuyor musunuz?"
     nevin "Hayır. Sadece... babamın neden bu kadar sessiz bir adam olduğunu ilk kez anlıyorum. Büyük makinelerin başında bağırmak işe yaramıyor."
 
@@ -58,7 +61,7 @@ label c3_s05a_clock_tower:
     $ ms_add_fact("fact_c3_founding_1966")
 
     deniz "Kasanın iç duvarındaki kazımayı gördünüz mü? '1966 · 00:17 · R.U.'"
-    nevin "Babam bu saati ben daha iki yaşındayken kurmuş."
+    nevin "Babam bu saati ben daha doğmadan birkaç yıl önce, gencecik bir ustayken kurmuş."
     nevin "Bunca yıl 00:17'yi yalnızca benim kaçtığım gece sandım. Meğer babamın ömrünün en güzel işiymiş."
 
     if ms_knows("fact_c3_coastal_spur"):
@@ -71,11 +74,11 @@ label c3_s05a_clock_tower:
         "Saat 00:17'yi vurmaya saniyeler kala mekanizma ilk kez serbestçe dönüyor."
 
         "“Babanızın yarım bıraktığı işi kendi ellerinizle tamamladınız, Nevin Hanım.”":
-            $ ms_apply_choice("c3_05a_praise_nevin", rel_deltas={"nevin": 10, "kemal": 4}, add_flags=["flag_c3_nevin_legacy"])
+            $ ms_apply_choice("c3_05a_praise_nevin", rel_deltas={"nevin": 10, "kemal": 4})
             nevin "Birlikte tamamladık, Deniz. Tek başıma bu kapıdan bile giremezdim."
 
         "“Şimdi aşağı inelim. Eylül ve Arda'yı bu anı yalnız izlerken bırakmayalım.”":
-            $ ms_apply_choice("c3_05a_call_friends", rel_deltas={"eylul": 6, "nevin": 4}, add_flags=["flag_c3_team_reunion"])
+            $ ms_apply_choice("c3_05a_call_friends", rel_deltas={"eylul": 6, "nevin": 4})
             nevin "Haklısın. Bu gece kimse bir peronda tek başına beklemeyecek."
 
     $ ms_play_sfx("clock_tick")
@@ -94,7 +97,6 @@ label c3_s07a_future_pier:
 
     scene bg c3_coastal_pier with flash_cyan
     show fx cyan_mist
-    show fx golden_motes
 
     narrator "00:18'in çanı göğü doldurduktan sonra üçüncü hattın ıslak taş yürüyüş yolundan şehrin ucuna kadar yürüyoruz."
     narrator "Sis yavaşça aralandığında önümüzde unutulmaz bir manzara açılıyor: iki paralel demir ray, eski taş iskelenin tam ucunda, sakin karanlık denizin kenarında son buluyor."
@@ -123,14 +125,14 @@ label c3_s07a_future_pier:
     show deniz at ms_right("deniz") with dissolve
 
     narrator "Rasim Usta fenerini indirip Nevin'le birkaç adım geride konuşurken, iskelenin ucundaki deniz sisi bir anlığına gümüş bir ışığa bürünüyor."
-    narrator "Ama bu kez geçmişten bir sahne görünmüyor. Sisin içinde ilk kez **henüz yaşanmamış bir gelecek ihtimali** beliriyor:"
+    narrator "Ama bu kez geçmişten bir sahne görünmüyor. Sisin içinde ilk kez {b}henüz yaşanmamış bir gelecek ihtimali{/b} beliriyor:"
 
     narrator "Yağmurlu ama aydınlık bir başka sonbahar sabahı. Küçük bir mutfak masasında iki fincan kahve, masanın kenarında açık bir defter. Ne her şey mükemmel ne de dertler bitmiş — ama ikimiz de kapıyı çarpıp gitmek yerine aynı masada oturup konuşuyoruz."
 
     eylul "Bu... yedi yıl öncesi değil."
     deniz "Değil. Bu henüz hiç yaşamadığımız bir gün."
 
-    mono "İstasyon geçmişte yapamadığımızı düzeltemedi. Ama ilk kez korkmadan bakabileceğimiz bir yarın gösterdi."
+    mono "Yedi yıl öncesini geri vermedi — ama ilk kez korkmadan bakabileceğimiz bir yarın gösterdi."
 
     eylul "Masal gibi değil. Yorgunuz, saçlarımız ıslak... ama oradayız."
     deniz "Bana masal lazım değil, Eylül. Gerçek bir sabah yeter."
@@ -139,11 +141,11 @@ label c3_s07a_future_pier:
         "Sisin içindeki o sade gelecek ihtimali dağılırken Eylül'e ne söyleyeceksin?"
 
         "“Bu kez beklemek ya da kaçmak yok. Sabah olduğunda gerçek biletimizi birlikte alalım.”":
-            $ ms_apply_choice("c3_07a_real_morning", rel_deltas={"eylul": 10, "rasim": 6}, add_flags=["flag_c3_future_together"])
+            $ ms_apply_choice("c3_07a_real_morning", rel_deltas={"eylul": 10, "rasim": 6})
             eylul "Olur, Deniz. Bu kez hangi perondan kalkarsa kalksın, aynı vagonun içinde."
 
         "“Önce bu istasyonda kapanması gereken son defteri kapatalım; sonra dışarıdaki sabaha yürüyelim.”":
-            $ ms_apply_choice("c3_07a_close_station_first", rel_deltas={"eylul": 5, "nevin": 6, "rasim": 6}, add_flags=["flag_c3_honor_all"])
+            $ ms_apply_choice("c3_07a_close_station_first", rel_deltas={"eylul": 5, "nevin": 6, "rasim": 10})
             eylul "Tamam. Herkesin hikâyesi yerini bulduğunda çıkmak daha güzel olacak."
 
     $ ms_play_sfx("footsteps")

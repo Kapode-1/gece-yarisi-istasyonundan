@@ -11,7 +11,6 @@ label s05b_archive_room:
 
     scene bg archive_room with mist_fade
     show fx amber_aura
-    show fx golden_motes
     show deniz at ms_left("deniz") with dissolve
     show kemal at ms_right("kemal") with dissolve
 
@@ -32,19 +31,21 @@ label s05b_archive_room:
 
     deniz "Masadaki defterle şu yanındaki dosyaya bir dakika bakabilir miyim? Sadece tarih ve saate."
 
+    show kemal guilty at ms_react_sigh("right")
     narrator "Kemal bir an masanın üstündeki pirinç kilitli klasörü kapatacak gibi elini uzatıyor, sonra duruyor. Omuzları düşüyor ve yana çekiliyor."
-    show kemal at ms_react_sigh("right")
-    show kemal at ms_right("kemal")
+    show kemal guilty at ms_right("kemal")
 
-    ## MİNİ BULMACA #1: Arşiv Klasörü Pirinç Kilidi (0017)
+    ## MİNİ BULMACA #1: Arşiv Klasörü Pirinç Kilidi (0017 — Aşamalı İpuçlu)
     hide deniz with dissolve
     hide kemal with dissolve
     $ ms_puzzle_reset()
     call screen puzzle_dial_lock(
         "Arşiv Klasörü Pirinç Kilidi",
-        "Yedi yıl önceki gece sefer defteri pirinç bir şifreli kelepçeyle kapalı. İstasyonun durmuş saatinin dört hanesini kadranlara yerleştir.",
+        "Yedi yıl önceki gece sefer defteri pirinç bir şifreli kelepçeyle kapalı. İstasyonun takılı kaldığı saatin dört hanesini kadranlara yerleştir.",
         "0017",
-        "Kapı üstündeki analog saat ve yedi yıl önceki son seferin saati: 00:17."
+        "Giriş holünde başını kaldırdığında gördüğün, gece yarısını geçen o sabit dakikayı düşün.",
+        "Bilet & Notlar'daki 'Duran Saat' veya 'Eski Bilet' kaydına bak; gece yarısı saati iki sıfırla başlar.",
+        "İlk iki hane gece yarısı (00), son iki hane ise yelkovanın takılı kaldığı on yedinci dakika."
     )
 
     ## ETKİLEŞİMLİ İNCELEME: Sefer Defteri vs Resmî Bakım Raporu
@@ -54,7 +55,7 @@ label s05b_archive_room:
     )
 
     show deniz at ms_left("deniz") with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show kemal guilty at ms_right("kemal") with dissolve
 
     if ms_knows("fact_log_tampered"):
         deniz "Sefer defterinde güney geçidi arızası 00:17 yazıyor. Ama sizin imzaladığınız sabah raporunda aynı arıza 00:45'e çekilmiş."
@@ -140,7 +141,7 @@ label s07b_possibility_kemal:
 
     narrator "Kehribar parıltı bir göz kırpmasında sönüyor. Peron 1 yeniden boş, yağmur damlaları ıslak raylara vuruyor."
 
-    kemal "Gördün mü... O anonsu gerçekten vermiş olsam bile, burası zamanı geri sarmıyor. O gece yine yaşandı."
+    kemal "Gördün mü... Anonsu o gece vermiş olsam bile olan oldu, zaman geri dönmüyor."
     deniz "Ama artık neyi sakladığınızı biliyorsunuz. Ve ben de biliyorum."
 
     narrator "Kemal ceketinin iç cebinden dörde katlanmış, kenarları sararmış bir kâğıt çıkarıyor. Eli hafifçe titriyor ama bu kez geri çekmiyor."
