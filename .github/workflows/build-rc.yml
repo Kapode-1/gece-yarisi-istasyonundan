@@ -47,21 +47,22 @@ jobs:
           echo "Target Release Tag: $RELEASE_TAG"
           echo "Pinned Source Ref:  $SOURCE_REF"
 
-      - name: Checkout pinned game source code (isolated from workflow branch)
+      - name: Checkout repository history into isolated src/ directory
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.source_ref }}
           path: src
           fetch-depth: 0
 
-      - name: Verify pinned commit & immutability
+      - name: Pin src/ to exact source_ref & verify immutability
         shell: bash
         run: |
           set -euo pipefail
           cd src
+          git checkout --detach "$SOURCE_REF"
           RESOLVED_SHA="$(git rev-parse HEAD)"
           SHORT_SHA="$(git rev-parse --short HEAD)"
-          echo "Resolved commit: $RESOLVED_SHA ($SHORT_SHA)"
+          echo "Pinned source_ref: $SOURCE_REF"
+          echo "Resolved commit:   $RESOLVED_SHA ($SHORT_SHA)"
           echo "RESOLVED_SHA=$RESOLVED_SHA" >> "$GITHUB_ENV"
           echo "SHORT_SHA=$SHORT_SHA" >> "$GITHUB_ENV"
 
