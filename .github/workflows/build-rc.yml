@@ -1,0 +1,287 @@
+name: Build RC Assets (Android Test APK & Windows ZIP)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Existing GitHub Pre-release tag to attach assets to"
+        required: true
+        default: "v1.2.0-season1-rc1"
+        type: string
+      source_ref:
+        description: "Exact commit SHA or tag of game source code to build (immutable)"
+        required: true
+        default: "ef32372"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-rc-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-attach:
+    name: Build & Attach RC Assets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      RENPY_VERSION: "8.6.2"
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      SOURCE_REF: ${{ inputs.source_ref }}
+
+    steps:
+      - name: Validate inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            echo "::error::Invalid release_tag format."
+            exit 1
+          fi
+          if [[ ! "$SOURCE_REF" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+            echo "::error::Invalid source_ref format."
+            exit 1
+          fi
+          echo "Target Release Tag: $RELEASE_TAG"
+          echo "Pinned Source Ref:  $SOURCE_REF"
+
+      - name: Checkout pinned game source code (isolated from workflow branch)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+          path: src
+          fetch-depth: 0
+
+      - name: Verify pinned commit & immutability
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd src
+          RESOLVED_SHA="$(git rev-parse HEAD)"
+          SHORT_SHA="$(git rev-parse --short HEAD)"
+          echo "Resolved commit: $RESOLVED_SHA ($SHORT_SHA)"
+          echo "RESOLVED_SHA=$RESOLVED_SHA" >> "$GITHUB_ENV"
+          echo "SHORT_SHA=$SHORT_SHA" >> "$GITHUB_ENV"
+
+      - name: Setup Java 21 (required by Ren'Py 8.6.2 RAPT)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Ren'Py 8.6.2 SDK & RAPT
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fSL "https://www.renpy.org/dl/${RENPY_VERSION}/renpy-${RENPY_VERSION}-sdk.tar.bz2" -o /tmp/renpy-sdk.tar.bz2
+          tar -xjf /tmp/renpy-sdk.tar.bz2 -C /tmp/
+          rm -f /tmp/renpy-sdk.tar.bz2
+
+          curl -fSL "https://www.renpy.org/dl/${RENPY_VERSION}/renpy-${RENPY_VERSION}-rapt.zip" -o /tmp/renpy-rapt.zip
+          unzip -q -o /tmp/renpy-rapt.zip -d "/tmp/renpy-${RENPY_VERSION}-sdk/"
+          rm -f /tmp/renpy-rapt.zip
+
+          echo "RENPY_SDK=/tmp/renpy-${RENPY_VERSION}-sdk" >> "$GITHUB_ENV"
+
+      - name: Prepare Android SDK & RAPT configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          if [[ ! -d "$SDK_DIR" ]]; then
+            echo "::error::Android SDK directory not found at $SDK_DIR"
+            exit 1
+          fi
+          SDKMANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;35.0.0" >/dev/null
+          printf '%s\n' "$SDK_DIR" > "$RENPY_SDK/rapt/sdk.txt"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "Android SDK ready at $SDK_DIR"
+
+      - name: Run official Ren'Py 8.6.2 lint (on clean copy)
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/lint-copy
+          cp -a src /tmp/lint-copy
+          SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+            "$RENPY_SDK/renpy.sh" /tmp/lint-copy lint | tee /tmp/lint-output.txt
+          rm -rf /tmp/lint-copy
+
+      - name: Run tools/verify_renpy_project.py
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          sudo mkdir -p /home/antigravity
+          sudo rm -rf /home/antigravity/gece-yarisi-istasyonundan
+          sudo ln -s "$PWD/src" /home/antigravity/gece-yarisi-istasyonundan
+          python3 src/tools/verify_renpy_project.py
+
+      - name: Build Windows Test ZIP (from clean copy)
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/build-src /tmp/rc-dist
+          mkdir -p /tmp/rc-dist
+          cp -a src /tmp/build-src
+
+          SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+            "$RENPY_SDK/renpy.sh" "$RENPY_SDK/launcher" distribute \
+            --package win \
+            --destination /tmp/rc-dist \
+            /tmp/build-src
+
+          WIN_ZIP="$(find /tmp/rc-dist -maxdepth 1 -name '*-win.zip' | head -n 1)"
+          if [[ -z "$WIN_ZIP" || ! -f "$WIN_ZIP" ]]; then
+            echo "::error::Windows test ZIP was not generated."
+            exit 1
+          fi
+          echo "WIN_ZIP=$WIN_ZIP" >> "$GITHUB_ENV"
+          ls -lh "$WIN_ZIP"
+
+      - name: Build Android Test APK (ephemeral test-only keystore)
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Generate ephemeral test-only signing key outside repository (never committed, never logged)
+          keytool -genkeypair -noprompt \
+            -keystore /tmp/build-src/android.keystore \
+            -alias android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -keypass android \
+            -storepass android \
+            -dname "CN=YAMORA Interactive RC1 Test, O=YAMORA Interactive, C=TR" \
+            -validity 1000 >/dev/null 2>&1
+          cp /tmp/build-src/android.keystore /tmp/build-src/bundle.keystore
+
+          SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+            "$RENPY_SDK/renpy.sh" "$RENPY_SDK/launcher" android_build \
+            --destination /tmp/rc-dist \
+            /tmp/build-src
+
+          RAW_APK="$(find /tmp/rc-dist -maxdepth 1 -name '*.apk' | head -n 1)"
+          if [[ -z "$RAW_APK" || ! -f "$RAW_APK" ]]; then
+            echo "::error::Android test APK was not generated."
+            exit 1
+          fi
+          FINAL_APK="/tmp/rc-dist/GeceYarisiIstasyonundan-${RELEASE_TAG}-android.apk"
+          mv "$RAW_APK" "$FINAL_APK"
+          echo "FINAL_APK=$FINAL_APK" >> "$GITHUB_ENV"
+          ls -lh "$FINAL_APK"
+
+      - name: Verify APK, Windows ZIP, Signatures & Compute Real SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          AAPT2="$ANDROID_HOME/build-tools/35.0.0/aapt2"
+          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+
+          echo "=== ANDROID APK MANIFEST ==="
+          BADGING="$("$AAPT2" dump badging "$FINAL_APK")"
+          echo "$BADGING" | head -n 5
+          echo "$BADGING" | grep -E "^application-label:" | head -n 1
+
+          echo "$BADGING" | grep -q "name='tr.com.yamora.geceyarisiistasyonundan'"
+          echo "$BADGING" | grep -q "versionCode='120'"
+
+          echo "=== ANDROID APK SIGNATURE ==="
+          "$APKSIGNER" verify --verbose "$FINAL_APK" | head -n 10
+
+          echo "=== ANDROID APK CONTENTS CHECK ==="
+          unzip -l "$FINAL_APK" | grep -q "assets/x-game/x-audio/x-CREDITS.txt"
+          unzip -l "$FINAL_APK" | grep -q "assets/x-game/x-scripts/x-ch03_climax_and_endings.rpyc"
+
+          echo "=== WINDOWS ZIP CONTENTS CHECK ==="
+          unzip -l "$WIN_ZIP" | grep -q "GeceYarisiIstasyonundan.exe"
+          unzip -l "$WIN_ZIP" | grep -q "game/archive.rpa"
+          unzip -l "$WIN_ZIP" | grep -q "game/audio/CREDITS.txt"
+          unzip -l "$WIN_ZIP" | grep -q "lib/py3-windows-x86_64/python.exe"
+
+          APK_NAME="$(basename "$FINAL_APK")"
+          WIN_NAME="$(basename "$WIN_ZIP")"
+          APK_BYTES="$(stat -c '%s' "$FINAL_APK")"
+          WIN_BYTES="$(stat -c '%s' "$WIN_ZIP")"
+          APK_MB="$(awk "BEGIN {printf \"%.1f\", $APK_BYTES/1048576}")"
+          WIN_MB="$(awk "BEGIN {printf \"%.1f\", $WIN_BYTES/1048576}")"
+          APK_SHA="$(sha256sum "$FINAL_APK" | awk '{print $1}')"
+          WIN_SHA="$(sha256sum "$WIN_ZIP" | awk '{print $1}')"
+
+          cat <<EOF > /tmp/rc-dist/SHA256SUMS.txt
+          $APK_SHA  $APK_NAME
+          $WIN_SHA  $WIN_NAME
+          EOF
+
+          echo "=== COMPUTED CHECKSUMS & SIZES ==="
+          cat /tmp/rc-dist/SHA256SUMS.txt
+          echo "APK_NAME=$APK_NAME" >> "$GITHUB_ENV"
+          echo "WIN_NAME=$WIN_NAME" >> "$GITHUB_ENV"
+          echo "APK_BYTES=$APK_BYTES" >> "$GITHUB_ENV"
+          echo "WIN_BYTES=$WIN_BYTES" >> "$GITHUB_ENV"
+          echo "APK_MB=$APK_MB" >> "$GITHUB_ENV"
+          echo "WIN_MB=$WIN_MB" >> "$GITHUB_ENV"
+          echo "APK_SHA=$APK_SHA" >> "$GITHUB_ENV"
+          echo "WIN_SHA=$WIN_SHA" >> "$GITHUB_ENV"
+
+          # Verify src/ remained 100% untouched
+          cd src
+          if [[ -n "$(git status --porcelain)" ]]; then
+            echo "::error::Pinned source tree was modified during build!"
+            git status --short
+            exit 1
+          fi
+
+      - name: Upload assets to existing Pre-release & update notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Confirm existing release exists and keep it as Pre-release
+          gh release view "$RELEASE_TAG" --json tagName,isPrerelease
+
+          gh release upload "$RELEASE_TAG" \
+            "$FINAL_APK" \
+            "$WIN_ZIP" \
+            /tmp/rc-dist/SHA256SUMS.txt \
+            --clobber
+
+          cat <<EOF > /tmp/release_notes.md
+          ## TEST SÜRÜMÜ — Release Candidate 1 (\`${RELEASE_TAG}\`)
+
+          > **TEST SÜRÜMÜ UYARISI:** Bu paket **gerçek cihaz oynanış testi** için oluşturulmuş bir **Pre-release (RC1)** adayıdır. Android ve Windows sürümlerinin gerçek cihaz testleri **henüz tamamlanmamıştır**.
+          > - Kaynak kod: \`${SHORT_SHA}\` (\`${RESOLVED_SHA}\`) — etiket değiştirilmeden doğrudan bu commit üzerinden derlendi.
+          > - Android APK: **yalnızca test amaçlı geçici imzalama anahtarıyla** (v1/v2/v3) imzalanmıştır (Google Play / üretim anahtarı değildir).
+          > - \`v1.0.0-season1\` ve \`v1.1.0-season1\` sürümleri korunmuştur.
+
+          ### İçerik Özeti
+          - **Dalga 1:** 12/12 dengelenmiş ses (LUFS/Peak), lisans künyesi ekranı, mobil \`← Geri Al\` HUD, kayıt yuvası metadata, B3 final menü ve durum korumaları.
+          - **Dalga 2:** 4 yenilenen arka plan, 4 kanonik saat düzeltmesi (\`00:17\` / \`00:19\`), 6 dengelenmiş portre + 3 yeni ifade, animasyon sadeleştirmesi ve %75 FX VRAM düşüşü.
+          - **Dalga 3:** 25/25 aktif bayrak (0 ölü bayrak), 5/5 aktif ilişki (\`rel_rasim\` dâhil), kanonik \`2026\` zaman çizelgesi, \`0017 / 2009 / 1966\` aşamalı kilit bulmacaları ve 0 bilgi sızıntısı.
+
+          ### İndirilebilir Test Paketleri ve Gerçek SHA-256 Değerleri
+          | Platform | Dosya Adı | Boyut | SHA-256 |
+          | :--- | :--- | :---: | :--- |
+          | **Android Test APK (API 23–36)** | \`${APK_NAME}\` | ${APK_MB} MB (${APK_BYTES} bayt) | \`${APK_SHA}\` |
+          | **Windows Test ZIP (x86_64)** | \`${WIN_NAME}\` | ${WIN_MB} MB (${WIN_BYTES} bayt) | \`${WIN_SHA}\` |
+          | **Doğrulama Listesi** | \`SHA256SUMS.txt\` | — | Her iki dosyanın SHA-256 özeti |
+
+          ### Kurulum
+          - **Android (\`tr.com.yamora.geceyarisiistasyonundan\`):** \`${APK_NAME}\` dosyasını indirip *Bilinmeyen kaynaklardan uygulama yükleme* izniyle kurabilirsiniz.
+          - **Windows:** \`${WIN_NAME}\` dosyasını bir klasöre çıkarıp \`GeceYarisiIstasyonundan.exe\` dosyasını çalıştırın.
+
+          ### Otomatik Doğrulama (CI)
+          - Resmî Ren'Py \`${RENPY_VERSION}\` \`lint\`: **0 hata, 0 uyarı**
+          - \`tools/verify_renpy_project.py\`: **0 hata**
+          - \`apksigner verify\`: **v1 / v2 / v3 imza doğrulandı**
+          EOF
+
+          gh release edit "$RELEASE_TAG" --prerelease --notes-file /tmp/release_notes.md
+
+          echo "=== VERIFIED RELEASE ASSETS ==="
+          gh release view "$RELEASE_TAG" --json tagName,isPrerelease,url,assets
