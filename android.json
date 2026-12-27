@@ -1,0 +1,22 @@
+{
+    "expansion": false,
+    "google_play_key": null,
+    "google_play_salt": null,
+    "heap_size": "3",
+    "icon_name": "Gece Yarısı İstasyonundan",
+    "include_pil": false,
+    "include_sqlite": false,
+    "layout": null,
+    "name": "Gece Yarısı İstasyonundan — Bölüm 01",
+    "numeric_version": 100,
+    "orientation": "sensorLandscape",
+    "package": "tr.com.yamora.geceyarisiistasyonundan",
+    "permissions": [
+        "VIBRATE"
+    ],
+    "source": false,
+    "store": "none",
+    "update_always": true,
+    "update_icons": true,
+    "version": "0.1.0"
+}

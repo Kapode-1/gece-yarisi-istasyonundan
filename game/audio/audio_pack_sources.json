@@ -1,0 +1,118 @@
+{
+  "version": "1.0.0-season1",
+  "target_format": "ogg_vorbis_44100_stereo_q4",
+  "target_lufs": -16.0,
+  "true_peak_db": -3.0,
+  "inbox_dir": "audio_inbox",
+  "output_dir": "game/audio",
+  "cues": [
+    {
+      "id": "rain_loop",
+      "file": "rain_loop.ogg",
+      "channel": "ambient",
+      "loop": true,
+      "recommended_duration_sec": "30-90",
+      "cc0_search": "soft night rain stone window loop CC0",
+      "notes": "Kesintisiz yumuşak gece yağmuru; gök gürültüsü veya sert parazit yok."
+    },
+    {
+      "id": "station_ambience",
+      "file": "station_ambience.ogg",
+      "channel": "ambient",
+      "loop": true,
+      "recommended_duration_sec": "45-120",
+      "cc0_search": "empty train station hall room tone quiet ambience CC0",
+      "notes": "Boş taş istasyon holünün sakin, alçak uğultusu."
+    },
+    {
+      "id": "morning_harbor",
+      "file": "morning_harbor.ogg",
+      "channel": "ambient",
+      "loop": true,
+      "recommended_duration_sec": "45-120",
+      "cc0_search": "calm morning harbor gentle wind distant seagulls CC0",
+      "notes": "Yağmur sonrası sakin sabah rıhtımı ve uzak martılar."
+    },
+    {
+      "id": "sea_waves",
+      "file": "sea_waves.ogg",
+      "channel": "ambient",
+      "loop": true,
+      "recommended_duration_sec": "45-120",
+      "cc0_search": "calm night sea waves against stone pier CC0",
+      "notes": "Kıyı Feneri İskelesi gece/şafak dingin dalga sesi."
+    },
+    {
+      "id": "ambient_theme",
+      "file": "ambient_theme.ogg",
+      "channel": "music",
+      "loop": true,
+      "recommended_duration_sec": "90-240",
+      "cc0_search": "minimal melancholic solo piano ambient pad CC0",
+      "notes": "Sessizliğe yer bırakan melankolik, yalın piyano/ambient tema."
+    },
+    {
+      "id": "dawn_piano",
+      "file": "dawn_piano.ogg",
+      "channel": "music",
+      "loop": true,
+      "recommended_duration_sec": "90-240",
+      "cc0_search": "warm hopeful sunrise solo piano minimal CC0",
+      "notes": "Sezon 1 Finali için sıcak, kabullenici gün doğumu piyano teması."
+    },
+    {
+      "id": "distant_train",
+      "file": "distant_train.ogg",
+      "channel": "sound",
+      "loop": false,
+      "recommended_duration_sec": "5-8",
+      "cc0_search": "distant night train horn rail rumble wet tracks CC0",
+      "notes": "Islak raylar üzerinden uzaktan gelen boğuk tren sesi."
+    },
+    {
+      "id": "clock_tick",
+      "file": "clock_tick.ogg",
+      "channel": "sound",
+      "loop": false,
+      "recommended_duration_sec": "2-4",
+      "cc0_search": "vintage large analog station clock tick mechanical CC0",
+      "notes": "Ağır, tok analog istasyon saati tıkırtısı (3-4 vuruş)."
+    },
+    {
+      "id": "footsteps",
+      "file": "footsteps.ogg",
+      "channel": "sound",
+      "loop": false,
+      "recommended_duration_sec": "2-4",
+      "cc0_search": "slow footsteps wet stone platform hall CC0",
+      "notes": "Taş zemin üzerinde ölçülü birkaç adım sesi."
+    },
+    {
+      "id": "door_open",
+      "file": "door_open.ogg",
+      "channel": "sound",
+      "loop": false,
+      "recommended_duration_sec": "1.5-3",
+      "cc0_search": "heavy old wooden station door open creak latch CC0",
+      "notes": "Eski ahşap gar/atölye/kule kapısı açılma sesi."
+    },
+    {
+      "id": "station_announcement",
+      "file": "station_announcement.ogg",
+      "channel": "sound",
+      "loop": false,
+      "recommended_duration_sec": "3-5",
+      "cc0_search": "vintage railway station chime PA static three note CC0",
+      "notes": "Analog tavan hoparlörü cızırtısı ve üç notalı istasyon çanı."
+    },
+    {
+      "id": "brass_chime",
+      "file": "brass_chime.ogg",
+      "channel": "sound",
+      "loop": false,
+      "recommended_duration_sec": "4-6",
+      "cc0_search": "old clock tower deep single brass bell chime echo CC0",
+      "notes": "Saat kulesinden gelen ağır, yankılı tek pirinç çan vuruşu."
+    }
+  ]
+}

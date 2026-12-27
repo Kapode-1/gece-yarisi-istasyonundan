@@ -1,0 +1,19 @@
+# Gece Yarısı İstasyonundan — Ses Dosyaları Lisans & Atıf Şablonu (CC0 / CC-BY)
+#
+# game/audio/ klasörüne eklediğiniz ücretsiz (CC0 / CC-BY) ses dosyalarının
+# kaynaklarını ve lisanslarını bu dosyaya kaydedebilirsiniz.
+#
+# Format: <dosya_adi.ogg> | <Kaynak / Yazar> | <Lisans> | <URL>
+
+rain_loop.ogg             | (Henüz eklenmedi) | CC0 |
+station_ambience.ogg      | (Henüz eklenmedi) | CC0 |
+morning_harbor.ogg        | (Henüz eklenmedi) | CC0 |
+sea_waves.ogg             | (Henüz eklenmedi) | CC0 |
+ambient_theme.ogg         | (Henüz eklenmedi) | CC0 |
+dawn_piano.ogg            | (Henüz eklenmedi) | CC0 |
+distant_train.ogg         | (Henüz eklenmedi) | CC0 |
+clock_tick.ogg            | (Henüz eklenmedi) | CC0 |
+footsteps.ogg             | (Henüz eklenmedi) | CC0 |
+door_open.ogg             | (Henüz eklenmedi) | CC0 |
+station_announcement.ogg  | (Henüz eklenmedi) | CC0 |
+brass_chime.ogg           | (Henüz eklenmedi) | CC0 |

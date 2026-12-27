@@ -1,0 +1,22 @@
+# Ren'Py compiled & runtime files
+game/cache/
+game/saves/
+game/tl/None/
+*.rpyc
+*.rpyb
+*.rpymc
+*.bak
+log.txt
+traceback.txt
+errors.txt
+
+# Ren'Py build outputs
+*-dists/
+.android.json
+
+# Local audio staging & Python cache
+audio_inbox/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

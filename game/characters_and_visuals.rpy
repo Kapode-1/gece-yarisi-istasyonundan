@@ -1,0 +1,354 @@
+## ============================================================================
+## GECE YARISI İSTASYONUNDAN — KARAKTERLER, SAHNELER & CANLI ATL ATMOSFERLERİ
+## ============================================================================
+
+init -2 python:
+    import math
+
+    ## Aktif konuşmacıyı takip eden geri çağırım (Pasif karakter karartılmadan geriye çekilir)
+    active_speaker_tag = None
+
+    _BREATH_PHASE = {
+        "deniz": 0.0,
+        "eylul": 1.3,
+        "kemal": 2.4,
+        "arda": 0.7,
+        "nevin": 3.1,
+        "rasim": 4.2,
+    }
+
+    def ms_speaker_cb(tag):
+        def _cb(event, interact=True, **kwargs):
+            if event == "begin":
+                store.active_speaker_tag = tag
+        return _cb
+
+    class SpeakerFocusMatrix(object):
+        """Konuşan karakteri net tutar, dinleyeni hafifçe gölgeler ve 0-kota doğal nefes hareketi ekler."""
+        def __init__(self, char_tag):
+            self.char_tag = char_tag
+            self.phase = _BREATH_PHASE.get(char_tag, 0.0)
+
+        def __call__(self, trans, st, at):
+            sp = getattr(store, "active_speaker_tag", None)
+            breath = math.sin(st * 1.35 + self.phase)
+            if sp is None:
+                trans.matrixcolor = BrightnessMatrix(-0.04) * SaturationMatrix(0.95)
+                trans.zoom = 1.00 + breath * 0.0025
+                trans.yoffset = 6 + int(round(breath * 2.5))
+            elif sp == self.char_tag:
+                trans.matrixcolor = BrightnessMatrix(0.03) * SaturationMatrix(1.04)
+                trans.zoom = 1.026 + breath * 0.0035
+                trans.yoffset = int(round(breath * 3.0))
+            else:
+                trans.matrixcolor = BrightnessMatrix(-0.18) * SaturationMatrix(0.84)
+                trans.zoom = 0.97 + breath * 0.002
+                trans.yoffset = 14 + int(round(breath * 2.0))
+            return 0.05
+
+
+## ============================================================================
+## KARAKTER TANIMLARI (Sözlü Diyalog / İç Monolog / Anlatı görsel ayrımı)
+## ============================================================================
+
+define deniz = Character(
+    "Deniz",
+    color="#F4D08A",
+    what_color="#F2EEF8",
+    what_font="fonts/BodySans.ttf",
+    callback=ms_speaker_cb("deniz"),
+)
+
+define eylul = Character(
+    "Eylül",
+    color="#A6CBE0",
+    what_color="#F2EEF8",
+    what_font="fonts/BodySans.ttf",
+    callback=ms_speaker_cb("eylul"),
+)
+
+define kemal = Character(
+    "Kemal",
+    color="#E6BA7A",
+    what_color="#F2EEF8",
+    what_font="fonts/BodySans.ttf",
+    callback=ms_speaker_cb("kemal"),
+)
+
+define arda = Character(
+    "Arda",
+    color="#9BD3DA",
+    what_color="#F2EEF8",
+    what_font="fonts/BodySans.ttf",
+    callback=ms_speaker_cb("arda"),
+)
+
+define nevin = Character(
+    "Nevin",
+    color="#DFB09E",
+    what_color="#F2EEF8",
+    what_font="fonts/BodySans.ttf",
+    callback=ms_speaker_cb("nevin"),
+)
+
+define rasim = Character(
+    "Rasim Usta",
+    color="#D8C294",
+    what_color="#F2EEF8",
+    what_font="fonts/BodySans.ttf",
+    callback=ms_speaker_cb("rasim"),
+)
+
+## İç Monolog (Konuşmacı adı yok, soluk gümüş-lila, italik; PC & Mobil ölçekli)
+define mono = Character(
+    None,
+    what_color="#C6C1D8",
+    what_font="fonts/DisplaySerif-Italic.ttf",
+    what_size=gui.text_size + 2,
+    what_prefix="│  ",
+    callback=ms_speaker_cb(None),
+)
+
+## Anlatı (Sahne betimleri — sinematik serif, sözlü diyalogdan net biçimde ayrı)
+define narrator = Character(
+    None,
+    what_color="#E4DFEC",
+    what_font="fonts/DisplaySerif.ttf",
+    what_size=gui.text_size + 2,
+    callback=ms_speaker_cb(None),
+)
+
+
+## ============================================================================
+## KARAKTER PORTRELERİ & KONUM TRANSFORMLARI
+## ============================================================================
+
+image deniz = "images/characters/deniz.png"
+image eylul = "images/characters/eylul.png"
+image kemal = "images/characters/kemal.png"
+image arda  = "images/characters/arda.png"
+image nevin = "images/characters/nevin.png"
+image rasim = "images/characters/rasim.png"
+
+transform ms_left(char_tag):
+    anchor (0.5, 1.0)
+    pos (0.27, 1.02)
+    function SpeakerFocusMatrix(char_tag)
+
+transform ms_right(char_tag):
+    xzoom -1.0
+    anchor (0.5, 1.0)
+    pos (0.73, 1.02)
+    function SpeakerFocusMatrix(char_tag)
+
+transform ms_center(char_tag):
+    anchor (0.5, 1.0)
+    pos (0.50, 1.02)
+    function SpeakerFocusMatrix(char_tag)
+
+
+## ============================================================================
+## GOTİK-ETERYAL SAHNE ARKA PLANLARI (B1: 9 + B2: 5 + B3: 4 = 18 HD SAHNE)
+## ============================================================================
+
+image bg rainy_city           = "images/bg/bg_rainy_city.webp"
+image bg station_gate         = "images/bg/bg_station_gate.webp"
+image bg waiting_hall         = "images/bg/bg_waiting_hall.webp"
+image bg archive_room         = "images/bg/bg_archive_room.webp"
+image bg control_room         = "images/bg/bg_control_room.webp"
+image bg platform_1           = "images/bg/bg_platform_1.webp"
+image bg platform_2           = "images/bg/bg_platform_2.webp"
+image bg platform_3           = "images/bg/bg_platform_3.webp"
+image bg last_train           = "images/bg/bg_last_train.webp"
+
+## Bölüm 02 Yeni Mekânlar & Kodla Aydınlatılmış Sabah Varyantları
+image bg c2_morning_city      = "images/bg/bg_c2_morning_city.webp"
+image bg c2_daylight_gate     = "images/bg/bg_c2_daylight_gate.webp"
+image bg c2_clockmaker_shop   = "images/bg/bg_c2_clockmaker_shop.webp"
+image bg c2_relay_vault       = "images/bg/bg_c2_relay_vault.webp"
+image bg c2_carriage_interior = "images/bg/bg_c2_carriage_interior.webp"
+
+## Bölüm 03 Sezon 1 Final Mekânları & Kodla Şafak Derecelendirmesi
+image bg c3_clock_tower       = "images/bg/bg_c3_clock_tower.webp"
+image bg c3_signal_box        = "images/bg/bg_c3_signal_box.webp"
+image bg c3_coastal_pier      = "images/bg/bg_c3_coastal_pier.webp"
+image bg c3_dawn_station      = "images/bg/bg_c3_dawn_station.webp"
+
+
+## ============================================================================
+## CANLI MOTOR İÇİ ATMOSFER PARÇACIKLARI (SIFIR EK RESİM KOTASI)
+## ============================================================================
+
+image fx golden_motes = SnowBlossom(
+    "images/ui/particle_mote.png",
+    count=26,
+    border=80,
+    xspeed=(-14, 14),
+    yspeed=(-28, -10),
+    start=6,
+    fast=True,
+)
+
+image fx crimson_petals = SnowBlossom(
+    "images/ui/particle_petal.png",
+    count=12,
+    border=100,
+    xspeed=(-35, 18),
+    yspeed=(24, 52),
+    start=8,
+    fast=True,
+)
+
+image fx midnight_rain = SnowBlossom(
+    "images/ui/particle_rain.png",
+    count=55,
+    border=80,
+    xspeed=(-85, -55),
+    yspeed=(520, 740),
+    start=4,
+    fast=True,
+)
+
+## Kodla Üretilen Hacimsel Işık, Sis, Sabah/Şafak & Saat Çarkı Katmanları
+transform ms_fx_moonlight:
+    blend "add"
+    alpha 0.48
+    block:
+        easein 3.8 alpha 0.78
+        easeout 3.8 alpha 0.45
+        repeat
+
+transform ms_fx_mist_drift:
+    xalign 0.5
+    yalign 1.0
+    alpha 0.58
+    block:
+        parallel:
+            ease 6.0 xoffset 26
+            ease 6.0 xoffset -26
+        parallel:
+            ease 4.5 alpha 0.84
+            ease 4.5 alpha 0.54
+        repeat
+
+transform ms_fx_amber_breath:
+    blend "add"
+    alpha 0.42
+    block:
+        ease 3.2 alpha 0.74
+        ease 3.2 alpha 0.40
+        repeat
+
+transform ms_fx_headlight_pulse:
+    blend "add"
+    alpha 0.55
+    block:
+        ease 2.4 alpha 0.90
+        ease 2.4 alpha 0.52
+        repeat
+
+transform ms_fx_gear_bg_spin:
+    anchor (0.5, 0.5)
+    pos (0.50, 0.42)
+    alpha 0.22
+    blend "add"
+    zoom 1.45
+    rotate 0.0
+    block:
+        ease 1.1 rotate 12.0
+        ease 0.14 rotate 9.2
+        pause 0.35
+        ease 1.1 rotate 21.0
+        ease 0.14 rotate 18.0
+        pause 0.35
+        linear 0.01 rotate 0.0
+        repeat
+
+image fx moonlight_beams  = At("images/fx/fx_moonlight_beams.png", ms_fx_moonlight)
+image fx morning_sunbeams = At("images/fx/fx_morning_sunbeams.png", ms_fx_moonlight)
+image fx dusk_amber       = At("images/fx/fx_dusk_amber.png", ms_fx_amber_breath)
+image fx dawn_glow        = At("images/fx/fx_dawn_glow.png", ms_fx_amber_breath)
+image fx cyan_mist        = At("images/fx/fx_cyan_mist.png", ms_fx_mist_drift)
+image fx amber_aura       = At("images/fx/fx_amber_aura.png", ms_fx_amber_breath)
+image fx train_headlights = At("images/fx/fx_train_headlights.png", ms_fx_headlight_pulse)
+image fx clockwork_gears  = At("images/props/prop_c2_gear_wheel.png", ms_fx_gear_bg_spin)
+image fx vignette         = "images/ui/vignette_gothic.png"
+
+## Canlı 00:17 Takılı Saat İbreleri (ATL — her saniye 17. dakikada titreyip geri atar)
+transform ms_clock_hour_0017(sc=0.76):
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zoom sc
+    rotate 8.5
+
+transform ms_clock_minute_stuck(sc=0.76):
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zoom sc
+    rotate 102.0
+    block:
+        pause 0.72
+        ease 0.07 rotate 103.6
+        pause 0.10
+        ease 0.09 rotate 102.0
+        repeat
+
+## Canlı 00:17 -> 00:18 -> 00:19 Serbest Kalan Saat İbresi (Bölüm 03 Doruk Animasyonu)
+transform ms_clock_minute_release_0018(sc=0.92):
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zoom sc
+    rotate 102.0
+    pause 0.65
+    ease 0.08 rotate 103.8
+    ease 0.08 rotate 102.4
+    pause 0.45
+    ease 0.38 rotate 108.0
+    pause 1.15
+    ease 0.55 rotate 114.0
+
+## Canlı Takılan 17. Diş Pirinç Çarkı (Bölüm 02) & Serbest Dönen Çark (Bölüm 03)
+transform ms_gear_stuck_17(sc=0.58):
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zoom sc
+    rotate 0.0
+    block:
+        pause 0.65
+        ease 0.16 rotate 6.5
+        ease 0.08 rotate 3.5
+        pause 0.18
+        ease 0.12 rotate 0.0
+        repeat
+
+transform ms_gear_freed_spin(sc=0.58):
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zoom sc
+    rotate 0.0
+    linear 12.0 rotate 360.0
+    repeat
+
+## Sinematik 0-Kota Kamera Hareketleri (Hareketli Vagon & Yavaş Nefes)
+transform ms_cam_train_sway:
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zoom 1.03
+    block:
+        ease 2.6 xoffset 8 yoffset 4
+        ease 2.6 xoffset -8 yoffset -3
+        ease 2.4 xoffset 5 yoffset -4
+        ease 2.4 xoffset -5 yoffset 3
+        repeat
+
+transform ms_cam_gentle_zoom:
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zoom 1.0
+    ease 14.0 zoom 1.035
+
+## Sinematik Geçişler
+define slow_dissolve = Dissolve(0.75)
+define mist_fade = Fade(0.55, 0.2, 0.65, color="#0D0917")
+define flash_cyan = Fade(0.15, 0.1, 0.45, color="#8BBFC4")
+define flash_amber = Fade(0.15, 0.1, 0.45, color="#D9A35F")
