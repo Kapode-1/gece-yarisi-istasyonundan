@@ -21,6 +21,7 @@ label ch03_start:
     if ch02_ending is None:
         $ ch02_ending = "c2_sahibine_ulasan_zarf"
     $ ms_stop_all_audio(fadeout=0.6)
+    camera at ms_cam3d_reset
     scene black with mist_fade
 
     centered "{font=fonts/LabelMono.ttf}{size=22}{color=#F4D08A}BÖLÜM 03 · SEZON 1 FİNALİ{/color}{/size}{/font}\n\n{font=fonts/DisplaySerif.ttf}{size=64}00:19 — PERON 3'ÜN ÖTESİ{/size}{/font}\n\n{font=fonts/DisplaySerif-Italic.ttf}{size=30}{color=#A6CBE0}“Raylar bir yerde biter; sonrası trenin değil, yürümeye cesaret edenin yoludur.”{/color}{/size}{/font}"
@@ -36,7 +37,11 @@ label c3_s01_half_past_seventeen:
     $ ms_play_ambient("station_ambience")
     $ ms_play_music("ambient_theme")
 
-    scene bg station_gate with mist_fade
+    camera at ms_cam3d_reset
+    scene bg station_gate at ms_z_bg(-180, 1.24) with mist_fade
+    show fx gate_clock_live
+    show fg station_gate
+    camera at ms_cam3d_parallax_gentle
     show fx moonlight_beams
 
     narrator "Ertesi gece yağmur ince bir sise dönmüş. Eski garın yüksek kemerleri gümüş ay ışığıyla sessizce parlıyor."
@@ -100,7 +105,11 @@ label c3_s02_clock_tower_landing:
     $ ms_set_scene_meta("c3_s02_clock_tower_landing", "23:10 / KULE EŞİĞİ", "Kule Eşiği")
     $ ms_play_music("mystery_tension")
 
-    scene bg c3_clock_tower with mist_fade
+    camera at ms_cam3d_reset
+    scene bg c3_clock_tower at ms_z_bg(-180, 1.24) with mist_fade
+    show fx tower_pendulum_stuck
+    show fg clock_tower
+    camera at ms_cam3d_parallax_gentle
     show fx amber_aura
 
     narrator "Taş merdiven bittiğinde kendimizi devasa, yarı saydam bir saat kadranının hemen arkasında buluyoruz."
@@ -109,10 +118,12 @@ label c3_s02_clock_tower_landing:
     narrator "Sağdaki çalışma tezgâhının üstünde sıcak bir pirinç lamba yanık bırakılmış. Çevrede altmış yıllık üç belirgin iz hemen gözüme çarpıyor."
 
     ## ETKİLEŞİMLİ İNCELEME #1 (Gizemli Arama — Nesne Adlarını Ele Vermez)
+    camera at ms_cam3d_reset
     call screen inspect_scene_screen(
         "c3_s02_clock_tower_landing",
         "Aşağıda herkesle buluşmadan önce saat kulesinin taş duvarını ve tezgâhını dikkatlice tara — altmış yıllık üç iz seni bekliyor."
     )
+    camera at ms_cam3d_parallax_gentle
 
     show deniz neutral at ms_left("deniz") with dissolve
     show arda excited at ms_right("arda") with dissolve
@@ -155,7 +166,10 @@ label c3_s03_the_five_at_midnight:
     $ ms_set_scene_meta("c3_s03_the_five_at_midnight", "23:40 / ANA SALON", "Gece Yarısına Yirmi Kala")
     $ ms_play_music("warm_memory")
 
-    scene bg waiting_hall with slow_dissolve
+    camera at ms_cam3d_reset
+    scene bg waiting_hall at ms_z_bg(-170, 1.23) with slow_dissolve
+    show fg waiting_hall
+    camera at ms_cam3d_parallax_gentle
     show fx amber_aura
 
     narrator "Ana bekleme salonunun uzun ahşap banklarının yanında ilk kez beş kişi bir aradayız: Eylül, Kemal, Arda, Nevin ve ben."
@@ -258,7 +272,10 @@ label c3_s04_last_departure_choice:
     $ ms_set_scene_meta("c3_s04_last_departure_choice", "23:58 / ÜÇ PERON EŞİĞİ", "Son Makas")
     $ ms_play_music("mystery_tension")
 
-    scene bg last_train at ms_cam_gentle_zoom with slow_dissolve
+    camera at ms_cam3d_reset
+    scene bg last_train at ms_z_bg(-170, 1.23) with slow_dissolve
+    show fg last_train
+    camera at ms_cam3d_parallax_gentle
     show fx train_headlights
     show deniz neutral at ms_left("deniz") with dissolve
     show nevin neutral at ms_right("nevin") with dissolve

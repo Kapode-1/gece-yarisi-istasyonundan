@@ -243,12 +243,35 @@ def render_qa_03(out_dir: Path):
     canvas.convert("RGB").save(out_dir / "qa_03_expressions_props_ui.jpg", quality=92)
 
 
+def render_qa_04(out_dir: Path):
+    L = GAME / "images" / "layers"
+    def bgp(n):
+        for e in ("webp", "jpg", "png"):
+            for q in GAME.rglob(f"bg_{n}.{e}"): return q
+    tiles = [("c2_carriage_interior", "l_carriage_mask.webp"), ("c3_clock_tower", "l_clock_tower_fg.webp"),
+             ("c3_coastal_pier", "l_coastal_pier_fg.webp"), ("station_gate", "l_station_gate_fg.webp"),
+             ("control_room", "l_control_room_fg.webp"), ("platform_3", "l_platform_3_train.webp")]
+    W, H = 640, 360
+    canvas = Image.new("RGB", (W * 3, H * 2), (10, 10, 14))
+    for i, (bg, fg) in enumerate(tiles):
+        p = bgp(bg)
+        im = Image.open(p).convert("RGBA").resize((W, H)) if p else Image.new("RGBA", (W, H), (30, 30, 40, 255))
+        if bg == "c2_carriage_interior":
+            strip = Image.open(L / "l_window_journey_strip.webp").convert("RGBA").resize((W * 2, H))
+            base = Image.new("RGBA", (W, H), (0, 0, 0, 255)); base.alpha_composite(strip.crop((200, 0, 200 + W, H)))
+            im = base
+        im.alpha_composite(Image.open(L / fg).convert("RGBA").resize((W, H)))
+        canvas.paste(im.convert("RGB"), ((i % 3) * W, (i // 3) * H))
+    canvas.save(out_dir / "qa_04_25d_layers_showcase.jpg", quality=92)
+
+
 def main():
     out_dir = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else (ROOT / "artifacts_qa")
     out_dir.mkdir(parents=True, exist_ok=True)
     render_qa_01(out_dir)
     render_qa_02(out_dir)
     render_qa_03(out_dir)
+    render_qa_04(out_dir)
     print(f"QA previews written to {out_dir}")
 
 

@@ -967,7 +967,27 @@ def run_story_state_runtime_tests(graph_meta):
     return b1, b2, b3
 
 
+def check_25d_rules():
+    import re as _re
+    base = Path(__file__).resolve().parent.parent / "game"
+    if list(base.rglob("*.webm")): fail("2.5D: .webm dosyası bulundu")
+    vis = (base / "characters_and_visuals.rpy").read_text(encoding="utf-8")
+    defined = set(_re.findall(r"^image fg (\w+)", vis, _re.M))
+    for f in sorted((base / "scripts").glob("*.rpy")):
+        lines = f.read_text(encoding="utf-8").split("\n")
+        for i, l in enumerate(lines):
+            if "Movie(" in l: fail(f"2.5D: Movie() kullanımı {f.name}:{i+1}")
+            m = _re.match(r"\s*show fg (\w+)", l)
+            if m and m.group(1) not in defined: fail(f"2.5D: tanımsız fg {m.group(1)} {f.name}:{i+1}")
+            if _re.match(r"\s*scene ", l):
+                prev = [x.strip() for x in lines[max(0, i-2):i] if x.strip() and not x.strip().startswith("#")]
+                if not prev or prev[-1] != "camera at ms_cam3d_reset" and not (len(prev) > 1 and prev[-2] == "camera at ms_cam3d_reset"):
+                    fail(f"2.5D: kamera sıfırlama eksik {f.name}:{i+1}")
+    ok(f"2.5D kuralları: .webm/Movie yok, {len(defined)} fg tanımlı, scene öncesi kamera sıfırlama tamam.")
+
+
 def main():
+    check_25d_rules()
     check_rpy_python_and_config()
     check_assets_and_fonts()
     start_targets = check_screens_rpy_rules()

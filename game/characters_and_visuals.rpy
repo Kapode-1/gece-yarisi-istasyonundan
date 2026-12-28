@@ -543,3 +543,464 @@ define mist_fade = Fade(0.55, 0.2, 0.65, color="#0D0917")
 define flash_cyan = Fade(0.15, 0.1, 0.45, color="#8BBFC4")
 define flash_amber = Fade(0.15, 0.1, 0.45, color="#D9A35F")
 define flashback_in = Fade(0.35, 0.15, 0.45, color="#D9C8A9")
+
+
+## ============================================================================
+## 2.5D DERİNLİK SİSTEMİ (REN'PY 8.6.2 GL2 PERSPECTIVE CAMERA + ZPOS KATMANLARI)
+## Sıfır video dosyası · Sıfır yapay 3D model · Android VRAM optimize (1280x720)
+## ============================================================================
+
+## 1. ZORUNLU KAMERA SIFIRLAMA (Her sahne geçişinde ve ekran/menü öncesi çağrılır)
+transform ms_cam3d_reset:
+    perspective False
+    anchor (0.0, 0.0)
+    pos (0.0, 0.0)
+    xpos 0
+    ypos 0
+    zpos 0
+    xoffset 0
+    yoffset 0
+    zoom 1.0
+    rotate 0
+
+## 2. 2.5D SAHNE KAMERALARI (Kademe 1 & Kademe 2)
+transform ms_cam3d_parallax_gentle:
+    perspective True
+    anchor (0.0, 0.0)
+    pos (0.0, 0.0)
+    xpos 0
+    ypos 0
+    zpos 0
+    block:
+        ease 6.8 xoffset 12 yoffset 3 zpos -14
+        ease 6.8 xoffset -12 yoffset -3 zpos 0
+        repeat
+
+transform ms_cam3d_rainy_walk:
+    perspective True
+    anchor (0.0, 0.0)
+    pos (0.0, 0.0)
+    xpos 0
+    ypos 0
+    zpos 0
+    parallel:
+        ease 15.0 zpos -95
+    parallel:
+        block:
+            ease 3.8 xoffset 10 yoffset 4
+            ease 3.8 xoffset -10 yoffset -3
+            repeat
+
+transform ms_cam3d_platform2_glide:
+    perspective True
+    anchor (0.0, 0.0)
+    pos (0.0, 0.0)
+    xpos 0
+    ypos 0
+    zpos 0
+    xoffset -22
+    parallel:
+        ease 12.0 xoffset 22 zpos -36
+    parallel:
+        block:
+            ease 5.0 yoffset 4
+            ease 5.0 yoffset -4
+            repeat
+
+transform ms_cam3d_train_approach:
+    perspective True
+    anchor (0.0, 0.0)
+    pos (0.0, 0.0)
+    xpos 0
+    ypos 0
+    zpos 0
+    parallel:
+        ease 6.5 zpos -44
+    parallel:
+        pause 1.8
+        linear 0.06 xoffset -8 yoffset 4
+        linear 0.06 xoffset 7 yoffset -4
+        linear 0.06 xoffset -5 yoffset 3
+        linear 0.06 xoffset 4 yoffset -2
+        linear 0.08 xoffset 0 yoffset 0
+
+transform ms_cam3d_train_sway:
+    perspective True
+    anchor (0.0, 0.0)
+    pos (0.0, 0.0)
+    xpos 0
+    ypos 0
+    zpos -12
+    block:
+        ease 2.4 xoffset 12 yoffset 5 zpos -22
+        ease 2.4 xoffset -12 yoffset -4 zpos -10
+        ease 2.2 xoffset 8 yoffset -4 zpos -18
+        ease 2.2 xoffset -8 yoffset 4 zpos -12
+        repeat
+
+transform ms_cam3d_tower_release:
+    perspective True
+    anchor (0.0, 0.0)
+    pos (0.0, 0.0)
+    xpos 0
+    ypos 0
+    zpos 0
+    ease 9.0 zpos -54 yoffset -10
+    block:
+        ease 6.0 xoffset 10 yoffset -6
+        ease 6.0 xoffset -10 yoffset -12
+        repeat
+
+transform ms_cam3d_pier_horizon:
+    perspective True
+    anchor (0.0, 0.0)
+    pos (0.0, 0.0)
+    xpos 0
+    ypos 0
+    zpos 0
+    block:
+        ease 7.5 xoffset 16 yoffset 3 zpos -24
+        ease 7.5 xoffset -16 yoffset -2 zpos -4
+        repeat
+
+transform ms_cam3d_dawn_sweep:
+    perspective True
+    anchor (0.0, 0.0)
+    pos (0.0, 0.0)
+    xpos 0
+    ypos 0
+    zpos 0
+    ease 12.0 zpos -48 yoffset -8
+
+transform ms_cam3d_tremor:
+    perspective True
+    anchor (0.0, 0.0)
+    pos (0.0, 0.0)
+    xpos 0
+    ypos 0
+    zpos -8
+    linear 0.05 xoffset -11 yoffset 5
+    linear 0.05 xoffset 10 yoffset -5
+    linear 0.05 xoffset -7 yoffset 4
+    linear 0.05 xoffset 6 yoffset -3
+    linear 0.06 xoffset 0 yoffset 0
+
+## 3. Z-DERİNLİK KONUMLANDIRMA YARDIMCILARI (Kenar taşmasını önleyen ölçek telafili)
+transform ms_z_bg(z=-180, sc=1.24):
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zpos z
+    zoom sc
+
+transform ms_z_mid(z=-95, sc=1.14):
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zpos z
+    zoom sc
+
+transform ms_z_fg(z=72, sc=1.40):
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zpos z
+    zoom sc
+
+## 4. 18 SAHNE ÖN PLAN 2.5D KATMANLARI (1280x720 RGBA WebP — Düşük Android VRAM)
+image fg rainy_city           = At("images/layers/l_rainy_city_fg.webp", ms_z_fg(76, 1.38))
+image fg station_gate         = At("images/layers/l_station_gate_fg.webp", ms_z_fg(72, 1.40))
+image fg platform_1           = At("images/layers/l_platform_1_fg.webp", ms_z_fg(78, 1.38))
+image fg platform_2           = At("images/layers/l_platform_2_fg.webp", ms_z_fg(82, 1.36))
+image fg platform_3           = At("images/layers/l_platform_3_fg.webp", ms_z_fg(78, 1.38))
+image fg last_train           = At("images/layers/l_last_train_fg.webp", ms_z_fg(74, 1.39))
+image fg carriage_mask        = At("images/layers/l_carriage_mask.webp", ms_z_fg(18, 1.50))
+image fg clock_tower          = At("images/layers/l_clock_tower_fg.webp", ms_z_fg(78, 1.38))
+image fg coastal_pier         = At("images/layers/l_coastal_pier_fg.webp", ms_z_fg(80, 1.37))
+image fg dawn_station         = At("images/layers/l_dawn_station_fg.webp", ms_z_fg(74, 1.39))
+image fg waiting_hall         = At("images/layers/l_waiting_hall_fg.webp", ms_z_fg(68, 1.41))
+image fg archive_room         = At("images/layers/l_archive_room_fg.webp", ms_z_fg(66, 1.42))
+image fg control_room         = At("images/layers/l_control_room_fg.webp", ms_z_fg(66, 1.42))
+image fg morning_city         = At("images/layers/l_morning_city_fg.webp", ms_z_fg(70, 1.40))
+image fg daylight_gate        = At("images/layers/l_daylight_gate_fg.webp", ms_z_fg(66, 1.42))
+image fg clockmaker_shop      = At("images/layers/l_clockmaker_shop_fg.webp", ms_z_fg(66, 1.42))
+image fg relay_vault          = At("images/layers/l_relay_vault_fg.webp", ms_z_fg(70, 1.40))
+image fg signal_box           = At("images/layers/l_signal_box_fg.webp", ms_z_fg(68, 1.41))
+
+## 5. KADEME 1 & 2 CANLI SAHNE İÇİ ATL AKSİYON ÖĞELERİ
+
+## B1 S01 — Uzak köprüden geçen tren ışığı yansıması
+transform ms_distant_train_pass:
+    blend "add"
+    anchor (0.5, 0.5)
+    pos (0.18, 0.62)
+    zpos -150
+    alpha 0.0
+    easein 0.8 alpha 0.72 xpos 0.44
+    easeout 1.4 alpha 0.0 xpos 0.82
+
+image fx distant_train_light = At("images/layers/l_distant_train_glow.png", ms_distant_train_pass)
+
+## B1 S02, B2 S02, B3 S09 — Kapı üstü canlı duvar saati yelkovanları
+transform ms_live_clock_stuck(px, py, sc=0.68, z=-168):
+    anchor (0.5, 0.5)
+    pos (px, py)
+    zpos z
+    zoom sc
+    rotate 102.0
+    block:
+        pause 0.75
+        ease 0.07 rotate 103.8
+        pause 0.10
+        ease 0.09 rotate 102.0
+        repeat
+
+transform ms_live_clock_dawn_0019(px=818, py=466, sc=0.52, z=-168):
+    anchor (0.5, 0.5)
+    pos (px, py)
+    zpos z
+    zoom sc
+    rotate 108.0
+    ease 2.4 rotate 120.0
+    linear 45.0 rotate 210.0
+    repeat
+
+image fx gate_clock_live     = At("images/layers/l_clock_hand_min.png", ms_live_clock_stuck(1046, 266, 0.72, -168))
+image fx daylight_clock_live = At("images/layers/l_clock_hand_min.png", ms_live_clock_stuck(955, 294, 0.44, -168))
+image fx dawn_clock_live     = At("images/layers/l_clock_hand_min.png", ms_live_clock_dawn_0019(818, 466, 0.52, -168))
+
+## B1 S03 Flashback — Hareketli tren penceresinden geride kalan Peron 1
+transform ms_flashback_depart_bg:
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zpos -160
+    zoom 1.32
+    xoffset 0
+    linear 10.0 xoffset -220
+
+image fx flashback_window = At("images/layers/l_flashback_window_frame.webp", ms_z_fg(55, 1.44))
+
+## B1 07C & 09C — Peron 3'e yaklaşan lokomotif & yana kayarak açılan vagon kapısı
+transform ms_p3_train_approach:
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zpos -170
+    zoom 1.32
+    alpha 0.0
+    parallel:
+        easein 1.4 alpha 1.0
+    parallel:
+        easeout 4.8 zpos -25 zoom 1.50
+
+transform ms_p3_door_open:
+    anchor (0.5, 0.5)
+    pos (520, 560)
+    zpos -10
+    alpha 0.0
+    easein 0.35 alpha 0.92
+    pause 0.25
+    easeout 1.15 xoffset 84 alpha 0.0
+
+image fx p3_train_approach = At("images/layers/l_platform_3_train.webp", ms_p3_train_approach)
+image fx p3_door_slide     = At("images/layers/l_platform_3_door.png", ms_p3_door_open)
+
+## B1 S08, B2 09C — Gişe makinesinden tepsiye düşen bilet(ler)
+transform ms_ticket_drop_1:
+    anchor (0.5, 0.5)
+    pos (0.34, 0.42)
+    zpos 24
+    rotate -10
+    alpha 0.0
+    parallel:
+        easein 0.25 alpha 1.0
+    parallel:
+        easeout 0.65 ypos 0.64 rotate -3
+    pause 2.2
+    easeout 0.7 alpha 0.0
+
+transform ms_ticket_drop_2:
+    anchor (0.5, 0.5)
+    pos (0.44, 0.40)
+    zpos 28
+    rotate 8
+    alpha 0.0
+    pause 0.35
+    parallel:
+        easein 0.25 alpha 1.0
+    parallel:
+        easeout 0.65 ypos 0.66 rotate 4
+    pause 2.2
+    easeout 0.7 alpha 0.0
+
+image fx ticket_drop_single = At("images/layers/l_ticket_card_0017.png", ms_ticket_drop_1)
+image fx ticket_drop_second = At("images/layers/l_ticket_card_0017.png", ms_ticket_drop_2)
+
+## B3 05C — Hareketli vagon pencerelerinin arkasından akan 2.5D gece panoraması
+transform ms_window_journey_scroll:
+    anchor (0.0, 0.5)
+    pos (620, 440)
+    zpos -170
+    zoom 1.48
+    xoffset 0
+    block:
+        linear 22.0 xoffset -1680
+        xoffset 0
+        repeat
+
+image fx carriage_window_journey = At("images/layers/l_window_journey_strip.webp", ms_window_journey_scroll)
+
+## B3 S02/05A/06 — Saat Kulesi canlı sarkaç, ikiz zincirleme çarklar & dev cam ibre
+transform ms_tower_pendulum_stuck:
+    anchor (0.5, 0.03)
+    pos (958, 390)
+    zpos -135
+    zoom 1.15
+    alpha 0.78
+    rotate 4.0
+    block:
+        pause 0.7
+        ease 0.12 rotate 6.5
+        ease 0.12 rotate 4.0
+        repeat
+
+transform ms_tower_pendulum_free:
+    anchor (0.5, 0.03)
+    pos (958, 390)
+    zpos -135
+    zoom 1.15
+    alpha 0.85
+    rotate -14.0
+    block:
+        ease 1.35 rotate 14.0
+        ease 1.35 rotate -14.0
+        repeat
+
+transform ms_tower_gear_secondary_free:
+    anchor (0.5, 0.5)
+    pos (0.28, 0.62)
+    zpos -90
+    alpha 0.30
+    blend "add"
+    zoom 0.92
+    rotate 0.0
+    linear 18.0 rotate -360.0
+    repeat
+
+transform ms_tower_hand_advance:
+    anchor (0.5, 0.5)
+    pos (958, 420)
+    zpos -165
+    zoom 3.4
+    alpha 0.52
+    rotate 102.0
+    pause 0.5
+    ease 2.2 rotate 108.0
+    linear 36.0 rotate 168.0
+
+image fx tower_pendulum_stuck = At("images/layers/l_pendulum_brass.png", ms_tower_pendulum_stuck)
+image fx tower_pendulum_free  = At("images/layers/l_pendulum_brass.png", ms_tower_pendulum_free)
+image fx tower_gear_chain     = At("images/props/prop_c2_gear_wheel.png", ms_tower_gear_secondary_free)
+image fx tower_hand_0018      = At("images/layers/l_clock_hand_min.png", ms_tower_hand_advance)
+
+## B3 07/08/09C — Kıyı Feneri dönen ışık huzmesi & geceden altın şafağa gökyüzü açılışı
+transform ms_lighthouse_sweep:
+    blend "add"
+    anchor (0.03, 0.5)
+    pos (1216, 286)
+    zpos -150
+    zoom 1.35
+    alpha 0.72
+    rotate -8.0
+    block:
+        parallel:
+            ease 5.5 rotate 172.0
+            ease 5.5 rotate -8.0
+        parallel:
+            ease 2.75 alpha 0.28
+            ease 2.75 alpha 0.78
+            ease 2.75 alpha 0.28
+            ease 2.75 alpha 0.72
+        repeat
+
+transform ms_dawn_sky_wash:
+    blend "add"
+    alpha 0.0
+    ease 9.0 alpha 0.38
+
+image fx lighthouse_beam = At("images/layers/l_lighthouse_beam.png", ms_lighthouse_sweep)
+image fx dawn_sky_wash   = At(Solid("#F4B878"), ms_dawn_sky_wash)
+
+## Kademe 2 — Canlı CRT osiloskop, duvar sarkaçları, lamba halesi & 1966 makas kolu çekilişi
+transform ms_crt_pulse(px, py, sc=0.42, z=-60):
+    blend "add"
+    anchor (0.5, 0.5)
+    pos (px, py)
+    zpos z
+    zoom sc
+    alpha 0.72
+    block:
+        ease 1.1 alpha 0.96 xoffset 8
+        ease 1.1 alpha 0.60 xoffset -8
+        repeat
+
+transform ms_lamp_flicker(px, py, sc=1.0, z=-45):
+    blend "add"
+    anchor (0.5, 0.5)
+    pos (px, py)
+    zpos z
+    zoom sc
+    alpha 0.45
+    block:
+        ease 1.8 alpha 0.68 zoom (sc * 1.05)
+        ease 2.1 alpha 0.40 zoom sc
+        ease 0.9 alpha 0.62
+        repeat
+
+transform ms_shop_pendulum(px, py, sc=0.38, ph=0.0):
+    anchor (0.5, 0.03)
+    pos (px, py)
+    zpos -110
+    zoom sc
+    alpha 0.85
+    pause ph
+    rotate -11.0
+    block:
+        ease 1.15 rotate 11.0
+        ease 1.15 rotate -11.0
+        repeat
+
+transform ms_lantern_sway(px, py, sc=1.15):
+    blend "add"
+    anchor (0.5, 0.1)
+    pos (px, py)
+    zpos -40
+    zoom sc
+    alpha 0.55
+    rotate -4.0
+    block:
+        ease 2.8 rotate 4.0 alpha 0.72
+        ease 2.8 rotate -4.0 alpha 0.48
+        repeat
+
+transform ms_lever_3_pull_anim:
+    anchor (0.5, 0.94)
+    pos (0.46, 0.86)
+    zpos 32
+    zoom 1.18
+    alpha 0.0
+    rotate -22.0
+    easein 0.25 alpha 0.96
+    pause 0.20
+    easein 0.55 rotate 24.0
+    pause 0.90
+    easeout 0.45 alpha 0.0
+
+image fx crt_wave_left    = At("images/layers/l_crt_wave.png", ms_crt_pulse(1042, 695, 0.36, -60))
+image fx crt_wave_right   = At("images/layers/l_crt_wave.png", ms_crt_pulse(1408, 745, 0.44, -60))
+image fx crt_wave_vault   = At("images/layers/l_crt_wave.png", ms_crt_pulse(1080, 620, 0.38, -60))
+image fx archive_lamp     = At("images/layers/l_lamp_halo_warm.png", ms_lamp_flicker(760, 610, 1.35, -45))
+image fx shop_lamp        = At("images/layers/l_lamp_halo_warm.png", ms_lamp_flicker(1085, 450, 1.25, -45))
+image fx bakery_glow      = At("images/layers/l_lamp_halo_warm.png", ms_lamp_flicker(340, 620, 1.50, -80))
+image fx shop_pendulum_a  = At("images/layers/l_pendulum_brass.png", ms_shop_pendulum(1585, 310, 0.34, 0.0))
+image fx shop_pendulum_b  = At("images/layers/l_pendulum_brass.png", ms_shop_pendulum(1745, 290, 0.36, 0.45))
+image fx vault_lantern    = At("images/layers/l_lamp_halo_warm.png", ms_lantern_sway(960, 220, 1.45))
+image fx signal_lantern   = At("images/layers/l_lamp_halo_warm.png", ms_lantern_sway(1555, 630, 1.25))
+image fx lever_3_pull     = At("images/layers/l_switch_lever_3.png", ms_lever_3_pull_anim)
+

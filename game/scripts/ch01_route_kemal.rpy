@@ -10,8 +10,13 @@ label s05b_archive_room:
     $ ms_play_ambient("station_ambience")
     $ ms_play_music("mystery_tension")
 
-    scene bg archive_room with mist_fade
+    camera at ms_cam3d_reset
+    scene bg archive_room at ms_z_bg(-160, 1.22) with mist_fade
     show fx amber_aura
+    show fx archive_lamp
+    show fx golden_motes
+    show fg archive_room
+    camera at ms_cam3d_parallax_gentle
     show deniz tense at ms_enter_left("deniz")
     show kemal neutral at ms_enter_right("kemal")
 
@@ -43,6 +48,7 @@ label s05b_archive_room:
     ## MİNİ BULMACA #1: Arşiv Klasörü Pirinç Kilidi (0017 — Aşamalı İpuçlu)
     hide deniz with dissolve
     hide kemal with dissolve
+    camera at ms_cam3d_reset
     $ ms_puzzle_reset()
     call screen puzzle_dial_lock(
         "Arşiv Klasörü Pirinç Kilidi",
@@ -58,6 +64,7 @@ label s05b_archive_room:
         "s05b_archive_room",
         "Kilit açıldı! Masadaki belgeleri dikkatlice inceleyip iki zaman damgası arasındaki çelişkiyi bul."
     )
+    camera at ms_cam3d_parallax_gentle
 
     show deniz tense at ms_left("deniz") with dissolve
     show kemal guilty at ms_right("kemal") with dissolve
@@ -127,9 +134,12 @@ label s07b_possibility_kemal:
     $ ms_play_music("ambient_theme")
     $ ms_play_sfx("clock_tick")
 
-    scene bg platform_1 with flash_amber
+    camera at ms_cam3d_reset
+    scene bg platform_1 at ms_z_bg(-190, 1.25) with flash_amber
     show fx amber_aura
     show fx golden_motes
+    show fg platform_1
+    camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_left("deniz") with dissolve
     show kemal guilty at ms_right("kemal") with dissolve
 

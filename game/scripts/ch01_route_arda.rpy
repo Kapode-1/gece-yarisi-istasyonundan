@@ -10,7 +10,13 @@ label s05c_control_room:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("mystery_tension")
 
-    scene bg control_room with mist_fade
+    camera at ms_cam3d_reset
+    scene bg control_room at ms_z_bg(-160, 1.22) with mist_fade
+    show fx midnight_rain
+    show fx crt_wave_left
+    show fx crt_wave_right
+    show fg control_room
+    camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_enter_left("deniz")
     show arda excited at ms_enter_right("arda")
 
@@ -31,6 +37,7 @@ label s05c_control_room:
     ## ETKİLEŞİMLİ İNCELEME: Anons Konsolu ve 00:14 Sensör Dökümü
     hide deniz with dissolve
     hide arda with dissolve
+    camera at ms_cam3d_reset
     call screen inspect_scene_screen(
         "s05c_control_room",
         "Anons konsolundaki soluk camgöbeği monitörü ve çevresindeki panoları incele — saat damgaları ile yayın satırı arasındaki uyumsuzluğu yakala."
@@ -45,6 +52,7 @@ label s05c_control_room:
         "Frekans bandı yedi yıl öncesinin izinde (7), zaman fazı 00:14'ün son hanesinde (4), kazanç ise orta-yüksek seviyede (6) netleşir.",
         "Değerleri sırasıyla Frekans: 7 kHz · Zaman Fazı: 4 ms · Tambur Kazancı: 6 dB konumuna getirip Sinyali Kilitle'ye bas."
     )
+    camera at ms_cam3d_parallax_gentle
 
     show deniz tense at ms_left("deniz") with dissolve
     show arda excited at ms_right("arda") with dissolve
@@ -117,9 +125,13 @@ label s07c_possibility_arda:
     $ ms_play_music("mystery_tension")
     $ ms_play_sfx("distant_train")
 
-    scene bg platform_3 at ms_cam_tremor with mist_fade
+    camera at ms_cam3d_reset
+    scene bg platform_3 at ms_z_bg(-200, 1.26) with mist_fade
+    show fx p3_train_approach
     show fx train_headlights
     show fx midnight_rain
+    show fg platform_3
+    camera at ms_cam3d_train_approach
     show deniz tense at ms_left("deniz") with dissolve
     show arda shocked at ms_right("arda") with dissolve
 

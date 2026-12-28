@@ -10,9 +10,12 @@ label s01_rainy_city:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music(None)
 
-    scene bg rainy_city at ms_cam_pan_slow(24) with mist_fade
+    camera at ms_cam3d_reset
+    scene bg rainy_city at ms_z_bg(-180, 1.26) with mist_fade
+    show fg rainy_city
     show fx midnight_rain
     show fx wind_gusts
+    camera at ms_cam3d_rainy_walk
 
     narrator "Yağmur, istasyona inen taş kaldırımda ince bir çizgi gibi akıyor. Sokak fenerleri yarı kapalı dükkân kepenklerinde sıcak, altın lekeler bırakıyor."
 
@@ -27,8 +30,10 @@ label s01_rainy_city:
     narrator "Telefonun ekranı bileğimdeki saati doğruluyor: 00:14. Kaldırımın kenarında duruyorum. Yağmur yakamdan içeri sızmaya başlıyor."
 
     $ ms_play_sfx("distant_train")
-    show bg rainy_city at ms_cam_tremor
+    show fx distant_train_light
+    camera at ms_cam3d_tremor
     narrator "Tam geri dönecekken, şehrin alt tarafından, ıslak rayların üstünden boğuk ve uzun bir tren düdüğü yükseliyor."
+    camera at ms_cam3d_parallax_gentle
 
     mono "Bir dakika. Son tren çoktan kalkmış olmalıydı."
 
@@ -74,6 +79,7 @@ label s02_station_gate:
     $ ms_set_scene_meta("s02_station_gate", "00:17 / GİRİŞ HOLÜ", "İstasyonun Kapısı")
     $ ms_play_ambient("station_ambience")
     $ ms_play_sfx("clock_tick")
+    camera at ms_cam3d_reset
 
     ## CANLI SAAT ARA SAHNESİ: Kapıdan girerken saat 00:16'dan 00:17'ye kayıp kilitlenir
     call screen clock_transition_cutscene(
@@ -84,8 +90,12 @@ label s02_station_gate:
         dial_img="images/props/prop_clock_dial.png"
     )
 
-    scene bg station_gate with mist_fade
+    camera at ms_cam3d_reset
+    scene bg station_gate at ms_z_bg(-180, 1.24) with mist_fade
+    show fx gate_clock_live
     show fx moonlight_beams
+    show fg station_gate
+    camera at ms_cam3d_parallax_gentle
 
     narrator "İçerisi dışarıdaki yağmurdan kopmuş gibi sessiz. Yüksek gotik kemerlerden süzülen gümüş ay ışığı ile duvar fenerlerinin sıcak altın parıltısı taş zeminde buluşuyor."
 
@@ -107,10 +117,12 @@ label s02_station_gate:
     ## GERÇEK İNCELEME ETKİLEŞİMİ (Gizemli Arama Modu)
     hide deniz with dissolve
     hide kemal with dissolve
+    camera at ms_cam3d_reset
     call screen inspect_scene_screen(
         "s02_station_gate",
         "Konuşmayı derinleştirmeden önce giriş holünü dikkatlice tara — üç gizli iz gölgelerin arasında seni bekliyor."
     )
+    camera at ms_cam3d_parallax_gentle
 
     show deniz neutral at ms_left("deniz") with dissolve
     show kemal neutral at ms_right("kemal") with dissolve
@@ -166,15 +178,19 @@ label s02_station_gate:
 
 
 ## ============================================================================
-## SAHNE 03 — EYLÜL (İLK BÜYÜK DUYGUSAL KARŞILAŞMA + GEÇMİŞ FLASHBACK)
+## SAHNE 03 — EYLÜL (İLK BÜYÜK DUYGUSAL KARŞILAŞMA + HAREKETLİ FLASHBACK)
 ## ============================================================================
 label s03_eylul_reunion:
     $ ms_set_scene_meta("s03_eylul_reunion", "00:17 / ANA SALON", "Eylül")
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("ambient_theme")
 
-    scene bg waiting_hall with mist_fade
+    camera at ms_cam3d_reset
+    scene bg waiting_hall at ms_z_bg(-170, 1.23) with mist_fade
+    show fx midnight_rain
     show fx moonlight_beams
+    show fg waiting_hall
+    camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_enter_left("deniz")
     show eylul neutral at ms_enter_right("eylul")
 
@@ -189,14 +205,21 @@ label s03_eylul_reunion:
 
     narrator "Pencereden düşen gümüş ay ışığında yüzü yedi yıl öncesinden biraz daha durgun görünüyor. Saçının şakağına düşen tutamını alışkanlıkla kulağının arkasına itiyor."
 
-    ## KISA GEÇMİŞ FLASHBACK'İ — YEDİ YIL ÖNCE (00:17)
-    scene bg platform_1 with flashback_in
-    show fx flashback_frame
+    ## KISA GEÇMİŞ FLASHBACK'İ — HAREKETLİ TREN PENCERESİNDEN GERİDE KALAN PERON 1
+    camera at ms_cam3d_reset
+    scene bg platform_1 at ms_flashback_depart_bg with flashback_in
     show fx midnight_rain
-    narrator "{font=fonts/LabelMono.ttf}{size=20}{color=#F4D08A}ANILAR · YEDİ YIL ÖNCE · 00:16{/color}{/size}{/font}\nIslak peronda tek başımaydım. Elimde iki yerine tek bir bilet, gözüm güney geçidinin karanlık kemerinde. Tren düdüğü çaldığında kimse gelmemişti — ya da ben öyle sanmıştım."
+    show fx flashback_window
+    show fx flashback_frame
+    camera at ms_cam3d_train_sway
+    narrator "{font=fonts/LabelMono.ttf}{size=20}{color=#F4D08A}ANILAR · YEDİ YIL ÖNCE · 00:16{/color}{/size}{/font}\nIslak peron pencerenin dışından geriye doğru kayıp uzaklaşıyordu. Elimde iki yerine tek bir bilet, gözüm güney geçidinin karanlık kemerinde. Tren düdüğü çaldığında kimse gelmemişti — ya da ben öyle sanmıştım."
 
-    scene bg waiting_hall with flashback_in
+    camera at ms_cam3d_reset
+    scene bg waiting_hall at ms_z_bg(-170, 1.23) with flashback_in
+    show fx midnight_rain
     show fx moonlight_beams
+    show fg waiting_hall
+    camera at ms_cam3d_parallax_gentle
     show deniz soft at ms_left("deniz") with dissolve
     show eylul neutral at ms_right("eylul") with dissolve
 
@@ -287,7 +310,11 @@ label s04_missing_record:
     $ ms_play_ambient("station_ambience")
     $ ms_play_music("mystery_tension")
 
-    scene bg waiting_hall with slow_dissolve
+    camera at ms_cam3d_reset
+    scene bg waiting_hall at ms_z_bg(-170, 1.23) with slow_dissolve
+    show fx midnight_rain
+    show fg waiting_hall
+    camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_left("deniz") with dissolve
     show arda excited at ms_enter_right("arda")
 

@@ -10,7 +10,12 @@ label c3_s05b_signal_box:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("mystery_tension")
 
-    scene bg c3_signal_box with mist_fade
+    camera at ms_cam3d_reset
+    scene bg c3_signal_box at ms_z_bg(-170, 1.23) with mist_fade
+    show fx midnight_rain
+    show fx signal_lantern
+    show fg signal_box
+    camera at ms_cam3d_parallax_gentle
     show fx amber_aura
 
     narrator "Peron 3'ün ot bürümüş taş kenarından birkaç yüz metre yürüdüğümüzde sarmaşıklarla kaplı eski taş makas kulübesi beliriyor."
@@ -50,6 +55,7 @@ label c3_s05b_signal_box:
     hide deniz with dissolve
     hide rasim with dissolve
     $ ms_puzzle_reset()
+    camera at ms_cam3d_reset
     call screen puzzle_dial_lock(
         "Mimar Halit Bey'in Kuruluş Ozalit Sandığı",
         "Rasim Usta'nın altmış yıldır sakladığı mimari plan sandığı istasyonun açılış yılıyla kilitli. Dört haneli kuruluş yılını kadranlara yerleştir.",
@@ -58,12 +64,15 @@ label c3_s05b_signal_box:
         "Bilet & Notlar'daki 'Kuruluş Plaketi' kaydına bak; şimdiki yıldan (2026) tam altmış yıl geriye git.",
         "İstasyon bin dokuz yüz altmış altı yılında açıldı — bu dört rakamı sırayla hizala."
     )
+    camera at ms_cam3d_parallax_gentle
 
     ## ETKİLEŞİMLİ İNCELEME: Mimar Halit Bey'in 1966 Mavi Ozalit Planı
+    camera at ms_cam3d_reset
     call screen inspect_scene_screen(
         "c3_s05b_signal_box",
         "Sandık açıldı! Masaya yayılan mavi ozalit planı ve 1966 demir makas kollarını incele."
     )
+    camera at ms_cam3d_parallax_gentle
 
     show deniz soft at ms_left("deniz") with dissolve
     show rasim warm at ms_right("rasim") with dissolve
@@ -108,6 +117,7 @@ label c3_s05b_signal_box:
     hide deniz with dissolve
     hide rasim with dissolve
     $ ms_lever_reset()
+    camera at ms_cam3d_reset
     call screen puzzle_switch_levers(
         "1966 Kıyı Feneri İskelesi — Makas Kilidini Aç",
         "Ana şehir hatlarını kapalı tutup yalnızca Peron 3 (Güney Makası) ile Kıyı Feneri İskelesi yolunu serbest bırak.",
@@ -116,6 +126,7 @@ label c3_s05b_signal_box:
         "Şehir içi ana hatlar (Peron 01 ve Peron 02) kapalı kalmalı; yalnızca Peron 3 ve Kıyı Feneri kolları aşağı (AÇIK) çekilmeli.",
         "Kol 01 ve Kol 02'yi KAPALI bırak; Kol 03 (Güney Makası) ile Kol 04'ü (Kıyı Feneri) AÇIK konuma alıp Makasları Kilitle'ye bas."
     )
+    camera at ms_cam3d_parallax_gentle
 
     $ ms_play_sfx("brass_chime")
     show bg c3_signal_box at ms_cam_tremor
@@ -132,7 +143,12 @@ label c3_s07b_founding_echo:
     $ ms_play_ambient("sea_waves")
     $ ms_play_music("warm_memory")
 
-    scene bg c3_coastal_pier with flash_amber
+    camera at ms_cam3d_reset
+    scene bg c3_coastal_pier at ms_z_bg(-200, 1.26) with flash_amber
+    show fx lighthouse_beam
+    show fx cyan_mist
+    show fg coastal_pier
+    camera at ms_cam3d_pier_horizon
     show fx amber_aura
     show fx golden_motes
     show kemal neutral at ms_left("kemal") with dissolve

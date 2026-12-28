@@ -10,7 +10,10 @@ label s06_announcement:
     $ ms_set_scene_meta("s06_announcement", "00:17 / ANA HOL", "Anons")
     $ ms_play_sfx("station_announcement")
 
-    scene bg waiting_hall with mist_fade
+    camera at ms_cam3d_reset
+    scene bg waiting_hall at ms_z_bg(-170, 1.23) with mist_fade
+    show fg waiting_hall
+    camera at ms_cam3d_parallax_gentle
 
     narrator "İstasyonun yüksek tavanındaki eski metal hoparlörlerden önce kuru bir cızırtı, ardından yıllar öncesinin analog bant kayıtlarını andıran sakin bir ses yayılıyor."
 
@@ -67,13 +70,17 @@ label s08_last_ticket:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("ambient_theme")
 
-    scene bg last_train at ms_cam_gentle_zoom with mist_fade
+    camera at ms_cam3d_reset
+    scene bg last_train at ms_z_bg(-190, 1.25) with mist_fade
     show fx train_headlights
     show fx midnight_rain
     show fx golden_motes
+    show fg last_train
+    camera at ms_cam3d_parallax_gentle
 
     narrator "Üç peronun birleştiği ana geçide geri döndüğümde yağmur cam tavanın üstünde hafiflemiş. Kapı üstündeki saat hâlâ 00:17."
 
+    show fx ticket_drop_single
     narrator "Gişe tezgâhının üstünde eski bilet makinesi sessizce bekliyor. Şeridin ucunda henüz kesilmemiş, boş bir karton bilet duruyor."
 
     if ms_knows("fact_eylul_came"):
@@ -141,9 +148,12 @@ label s09_ending_eylul:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("warm_memory")
 
-    scene bg platform_2 with mist_fade
+    camera at ms_cam3d_reset
+    scene bg platform_2 at ms_z_bg(-200, 1.26) with mist_fade
     show fx cyan_mist
+    show fg platform_2
     show fx crimson_petals
+    camera at ms_cam3d_parallax_gentle
     show deniz soft at ms_left("deniz") with dissolve
     show eylul warm at ms_right("eylul") with dissolve
 
@@ -178,8 +188,11 @@ label s09_ending_eylul:
     eylul "Şekersiz. Ve bu kez geç kalırsam üst geçitten değil, doğrudan arayıp haber vereceğim."
 
     $ ms_play_sfx("door_open")
-    scene bg rainy_city at ms_cam_pan_slow(20) with slow_dissolve
+    camera at ms_cam3d_reset
+    scene bg rainy_city at ms_z_bg(-180, 1.26) with slow_dissolve
     show fx moonlight_beams
+    show fg rainy_city
+    camera at ms_cam3d_parallax_gentle
 
     narrator "İstasyonun ağır ahşap kapısını itip dışarı çıkıyoruz. Yağmur ince bir çiselemeye dönmüş; gece havası serin ama temiz."
     narrator "Caddenin karşısındaki eski belediye binasının ışıklı saati hafif bir tıkla rakam değiştiriyor: 00:18."
@@ -193,6 +206,7 @@ label s09_ending_eylul:
 
     mono "Eylül'le hikâyemiz yeniden başlıyor olabilir. Ama bu istasyonun saati hâlâ duruyor — ve nedenini henüz bilmiyorum."
 
+    camera at ms_cam3d_reset
     call screen chapter_end_card("eylul_yolu")
     if _return == "continue_ch02":
         jump ch02_start
@@ -210,8 +224,12 @@ label s09_ending_record:
     $ ms_play_ambient("station_ambience")
     $ ms_play_music("mystery_tension")
 
-    scene bg archive_room with mist_fade
+    camera at ms_cam3d_reset
+    scene bg archive_room at ms_z_bg(-160, 1.22) with mist_fade
     show fx amber_aura
+    show fx archive_lamp
+    show fg archive_room
+    camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_left("deniz") with dissolve
     show kemal guilty at ms_right("kemal") with dissolve
 
@@ -261,6 +279,7 @@ label s09_ending_record:
 
     mono "Yedi yıllık suskunluk artık belgelendi. Eylül'e gösterecek gerçeğim var — ama bu istasyonun sakladığı kayıtlar benim hikâyemden çok daha eskiye uzanıyor."
 
+    camera at ms_cam3d_reset
     call screen chapter_end_card("kayip_kayit")
     if _return == "continue_ch02":
         jump ch02_start
@@ -278,13 +297,17 @@ label s09_ending_untraveled:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("ambient_theme")
 
-    scene bg platform_3 with mist_fade
+    camera at ms_cam3d_reset
+    scene bg platform_3 at ms_z_bg(-200, 1.26) with mist_fade
     show fx train_headlights
+    show fg platform_3
+    camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_left("deniz") with dissolve
     show arda excited at ms_right("arda") with dissolve
 
     narrator "Ana geçitten ayrılıp gece karanlığındaki Peron 3'e doğru iniyorum. Uzakta, duran trenin iki farı ıslak rayların üstünde altın ve camgöbeği iki uzun çizgi çekiyor."
 
+    show fx ticket_drop_single
     narrator "Tam peronun girişindeki eski gişe makinesinin yanından geçerken dişliler kısa bir tıkırtıyla dönüyor ve tek bir karton bilet tepsiye düşüyor."
 
     narrator "Bileti elime alıyorum. Mürekkebi hâlâ nemli: Kalkış saati 00:17. Peron 03. Varış yeri ise tamamen boş."
@@ -301,6 +324,7 @@ label s09_ending_untraveled:
     deniz "Varış yeri boş. Çünkü bu tren geçmişe gitmiyor."
 
     $ ms_play_sfx("door_open")
+    show fx p3_door_slide
     narrator "Önümüzdeki vagonun tek bir kapısı yumuşak bir hava sesiyle yana kayıp açılıyor. İçeride ürkütücü bir karanlık yok — yalnızca sıcak altın fenerlerle aydınlatılmış boş ahşap koltuklar ve camlarda süzülen yağmur izleri."
     narrator "Açık kapıdan içeriye doğru hafif bir rüzgâr esiyor. Bu şehrin yağmur kokusu değil; henüz yürümediğim bir caddenin serin gece havası."
     narrator "Vagonun en ucundaki pencerenin önünde tek bir küçük valiz ya da çanta yok — ama masanın üstünde henüz açılmamış beyaz bir zarf duruyor."
@@ -324,9 +348,10 @@ label s09_ending_untraveled:
     mono "Eylül bu istasyonda, gerçek dünyada hâlâ beni bekliyor. Ve önümde, gitmediğim bütün ihtimallere açılan tek bir eşik duruyor."
 
     $ ms_play_sfx("distant_train")
-    show bg platform_3 at ms_cam_tremor
+    camera at ms_cam3d_tremor
     narrator "Uzak raylardan alçak bir uğultu yükseliyor. Deniz vagonun eşiğinde duruyor — ne tamamen içeride ne tamamen dışarıda."
 
+    camera at ms_cam3d_reset
     call screen chapter_end_card("gitmedigin_yer")
     if _return == "continue_ch02":
         jump ch02_start

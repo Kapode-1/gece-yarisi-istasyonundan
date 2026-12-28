@@ -21,6 +21,7 @@ label ch02_start:
     if ch01_ending is None:
         $ ch01_ending = reached_ending if reached_ending else "eylul_yolu"
     $ ms_stop_all_audio(fadeout=0.6)
+    camera at ms_cam3d_reset
     scene black with mist_fade
 
     centered "{font=fonts/LabelMono.ttf}{size=22}{color=#F4D08A}BÖLÜM 02{/color}{/size}{/font}\n\n{font=fonts/DisplaySerif.ttf}{size=64}00:18 — YIRTIK SAYFA{/size}{/font}\n\n{font=fonts/DisplaySerif-Italic.ttf}{size=30}{color=#A6CBE0}“Bir sayfa defterden yırtılınca yaşanmamış olmaz; sadece okunacağı geceyi bekler.”{/color}{/size}{/font}"
@@ -36,7 +37,12 @@ label c2_s01_morning_after:
     $ ms_play_ambient("morning_harbor")
     $ ms_play_music("warm_memory")
 
-    scene bg c2_morning_city at ms_cam_pan_slow(22) with mist_fade
+    camera at ms_cam3d_reset
+    scene bg c2_morning_city at ms_z_bg(-180, 1.25) with mist_fade
+    show fx morning_sunbeams
+    show fx bakery_glow
+    show fg morning_city
+    camera at ms_cam3d_parallax_gentle
     show fx morning_sunbeams
 
     narrator "Sabah yağmur dinmiş. Islak taş kaldırımlardan hafif bir serinlik yükseliyor."
@@ -150,7 +156,12 @@ label c2_s02_daylight_station:
     $ ms_play_ambient("station_ambience")
     $ ms_play_music(None)
 
-    scene bg c2_daylight_gate with mist_fade
+    camera at ms_cam3d_reset
+    scene bg c2_daylight_gate at ms_z_bg(-180, 1.24) with mist_fade
+    show fx daylight_clock_live
+    show fx morning_sunbeams
+    show fg daylight_gate
+    camera at ms_cam3d_parallax_gentle
     show fx morning_sunbeams
 
     narrator "Yüksek gotik pencerelerden soluk sabah ışığı süzülüp taş zemine düşüyor."
@@ -189,10 +200,12 @@ label c2_s02_daylight_station:
     ## ETKİLEŞİMLİ İNCELEME #1 (Gizemli Arama — Nesne Adlarını Ele Vermez)
     hide deniz with dissolve
     hide kemal with dissolve
+    camera at ms_cam3d_reset
     call screen inspect_scene_screen(
         "c2_s02_daylight_station",
         "Kemal'le derinleşmeden önce gündüz ışığında giriş holünü ve gişe çevresini dikkatlice tara — üç iz sabah ışığında seçilmeyi bekliyor."
     )
+    camera at ms_cam3d_parallax_gentle
 
     show deniz neutral at ms_left("deniz") with dissolve
     show kemal neutral at ms_right("kemal") with dissolve
@@ -237,7 +250,10 @@ label c2_s03_the_torn_edge:
     $ ms_set_scene_meta("c2_s03_the_torn_edge", "18:10 / ANA SALON", "Yırtık Kenar")
     $ ms_play_music("ambient_theme")
 
-    scene bg waiting_hall with slow_dissolve
+    camera at ms_cam3d_reset
+    scene bg waiting_hall at ms_z_bg(-170, 1.23) with slow_dissolve
+    show fg waiting_hall
+    camera at ms_cam3d_parallax_gentle
     show fx dusk_amber
 
     narrator "Öğleden sonrayı üç ayrı koldan geçiriyoruz: Arda kontrol odasında eski manyetik yedekleri söküyor, Eylül rıhtım esnafına Rıfat Usta'nın atölyesini soruyor, ben de gişedeki ciltleri tarıyorum."
@@ -318,7 +334,10 @@ label c2_s04_three_leads:
     $ ms_set_scene_meta("c2_s04_three_leads", "19:40 / ALACAKARANLIK HOLÜ", "Üç İz")
     $ ms_play_music("mystery_tension")
 
-    scene bg waiting_hall with slow_dissolve
+    camera at ms_cam3d_reset
+    scene bg waiting_hall at ms_z_bg(-170, 1.23) with slow_dissolve
+    show fg waiting_hall
+    camera at ms_cam3d_parallax_gentle
     show fx dusk_amber
     show deniz neutral at ms_left("deniz") with dissolve
     show arda excited at ms_right("arda") with dissolve

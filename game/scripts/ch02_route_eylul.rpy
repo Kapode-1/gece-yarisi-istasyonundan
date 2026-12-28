@@ -10,7 +10,14 @@ label c2_s05a_clockmaker_shop:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("warm_memory")
 
-    scene bg c2_clockmaker_shop with mist_fade
+    camera at ms_cam3d_reset
+    scene bg c2_clockmaker_shop at ms_z_bg(-160, 1.22) with mist_fade
+    show fx shop_pendulum_a
+    show fx shop_pendulum_b
+    show fx shop_lamp
+    show fx midnight_rain
+    show fg clockmaker_shop
+    camera at ms_cam3d_parallax_gentle
     show fx amber_aura
 
     narrator "Rıhtım Sokak No: 17'nin dar ahşap kapısını ittiğimizde üstteki küçük pirinç çıngırak yumuşak bir ses çıkarıyor."
@@ -55,13 +62,16 @@ label c2_s05a_clockmaker_shop:
     ## ETKİLEŞİMLİ İNCELEME: Canlı Takılan 17. Diş Pirinç Çarkı
     hide deniz with dissolve
     hide nevin with dissolve
+    camera at ms_cam3d_reset
     call screen inspect_scene_screen(
         "c2_s05a_clockmaker_shop",
         "Atölye tezgâhını dikkatlice tara — sarı lambanın altında garın saatine ait eski bir parça ve Rıfat Usta'nın notları duruyor."
     )
+    camera at ms_cam3d_parallax_gentle
 
     ## YENİ MİNİ BULMACA (B2 ROTA A): 60 Dişli Pirinç Çark & Kumpas Hizalama
     $ ms_gear_reset(4, 0)
+    camera at ms_cam3d_reset
     call screen puzzle_gear_align(
         "Rıfat Usta'nın 60 Dişli Gar Çarkı",
         "Nevin'in tezgâhındaki 60 dişli pirinç çarkın hangi dişinin elle zorlanıp büküldüğünü mercek altına getir ve gar saatine uygun kumpas kalıbını seç.",
@@ -71,6 +81,7 @@ label c2_s05a_clockmaker_shop:
         "Çarkı, kapı üstündeki saatin on yedi yıldır takılı kaldığı dakika dişine çevir; kalıp ise büyük duvar/gar saati ölçüsünde olmalı.",
         "Aktif dişi #17 / 60 konumuna getir ve '142 mm Gar Saati Kumpası' seçeneğini işaretleyip Mekanizmayı Hizala'ya bas."
     )
+    camera at ms_cam3d_parallax_gentle
 
     show deniz soft at ms_left("deniz") with dissolve
     show nevin stern at ms_right("nevin") with dissolve
@@ -90,11 +101,13 @@ label c2_s05a_clockmaker_shop:
     nevin "Kayıp falan olmadım."
 
     ## GEÇMİŞ FLASHBACK'İ — ON YEDİ YIL ÖNCE (PERON 03)
+    camera at ms_cam3d_reset
     scene bg platform_3 with flashback_in
     show fx flashback_frame
     show fx midnight_rain
     narrator "{font=fonts/LabelMono.ttf}{size=20}{color=#F4D08A}ANILAR · ON YEDİ YIL ÖNCE · 00:17{/color}{/size}{/font}\n“O gece babama haber vermeden şehirden ayrılmaya karar verdim. Güney geçidi kilitliydi; yan kapıdan Peron 3'e çıktım. Trene binmedim — bavulumu bırakıp arka servis kapısından yürüdüm.”"
 
+    camera at ms_cam3d_reset
     scene bg c2_clockmaker_shop with flashback_in
     show fx amber_aura
     show deniz soft at ms_left("deniz") with dissolve
@@ -165,7 +178,11 @@ label c2_s07a_possibility_nevin:
     $ ms_play_ambient("station_ambience")
     $ ms_play_music("warm_memory")
 
-    scene bg platform_2 with flash_cyan
+    camera at ms_cam3d_reset
+    scene bg platform_2 at ms_z_bg(-200, 1.26) with flash_cyan
+    show fx cyan_mist
+    show fg platform_2
+    camera at ms_cam3d_platform2_glide
     show fx moonlight_beams
     show fx cyan_mist
     show fx golden_motes

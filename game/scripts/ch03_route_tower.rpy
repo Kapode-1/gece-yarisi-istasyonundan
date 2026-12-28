@@ -10,7 +10,11 @@ label c3_s05a_clock_tower:
     $ ms_play_ambient("station_ambience")
     $ ms_play_music("mystery_tension")
 
-    scene bg c3_clock_tower with mist_fade
+    camera at ms_cam3d_reset
+    scene bg c3_clock_tower at ms_z_bg(-180, 1.24) with mist_fade
+    show fx tower_pendulum_stuck
+    show fg clock_tower
+    camera at ms_cam3d_parallax_gentle
     show fx amber_aura
     show fx clockwork_gears
     show deniz neutral at ms_enter_left("deniz")
@@ -49,6 +53,7 @@ label c3_s05a_clock_tower:
     hide deniz with dissolve
     hide nevin with dissolve
     $ ms_gear_reset(9, 0)
+    camera at ms_cam3d_reset
     call screen puzzle_gear_align(
         "Saat Kulesi — 17. Diş ve Eşapman Pimi",
         "Nevin eğik 17. dişi düzeltirken kule çarkını tam mercek hizasına getir ve eşapman pimini serbest 00:18 konumuna al.",
@@ -58,16 +63,19 @@ label c3_s05a_clock_tower:
         "Çarkı takılı olan on yedinci dişe getir; ardından mekanizmayı 00:18'e serbest bırakacak eşapman konumunu seç.",
         "Aktif dişi #17 / 60 yap ve 'Eşapman Pimi — 00:18 Serbest' seçeneğini işaretleyip Mekanizmayı Hizala'ya bas."
     )
+    camera at ms_cam3d_parallax_gentle
 
     hide fx clockwork_gears
     show fx clockwork_freed
     narrator "Nevin eğilmiş 17. pirinç dişi milim milim hizaya getiriyor. Metalden ince, temiz bir gıcırtı geliyor — ardından bütün kulede hafif bir rahatlama hissi."
 
     ## ETKİLEŞİMLİ İNCELEME: Onarılan 17. Diş & Serbest Dönen Pirinç Çark
+    camera at ms_cam3d_reset
     call screen inspect_scene_screen(
         "c3_s05a_clock_tower",
         "Nevin'in onardığı 17. dişi ve kasanın içindeki 1966 kazımasını yakından inceleyebilirsin."
     )
+    camera at ms_cam3d_parallax_gentle
 
     show deniz soft at ms_left("deniz") with dissolve
     show nevin neutral at ms_right("nevin") with dissolve
@@ -114,7 +122,12 @@ label c3_s07a_future_pier:
     $ ms_play_ambient("sea_waves")
     $ ms_play_music("warm_memory")
 
-    scene bg c3_coastal_pier with flash_cyan
+    camera at ms_cam3d_reset
+    scene bg c3_coastal_pier at ms_z_bg(-200, 1.26) with flash_cyan
+    show fx lighthouse_beam
+    show fx cyan_mist
+    show fg coastal_pier
+    camera at ms_cam3d_pier_horizon
     show fx cyan_mist
 
     narrator "00:18'in çanı göğü doldurduktan sonra üçüncü hattın ıslak taş yürüyüş yolundan şehrin ucuna kadar yürüyoruz."

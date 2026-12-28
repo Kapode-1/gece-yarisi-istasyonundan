@@ -5,6 +5,7 @@
 
 label start:
     $ ms_stop_all_audio(fadeout=0.6)
+    camera at ms_cam3d_reset
     scene black with mist_fade
 
     ## Açılış bölüm kartı

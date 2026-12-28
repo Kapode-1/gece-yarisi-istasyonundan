@@ -10,7 +10,12 @@ label c3_s05c_boarding_platform3:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("warm_memory")
 
-    scene bg c2_carriage_interior at ms_cam_train_sway with mist_fade
+    camera at ms_cam3d_reset
+    scene black with mist_fade
+    show fx carriage_window_journey
+    show fg carriage_mask
+    show fx train_headlights
+    camera at ms_cam3d_train_sway
     show fx train_headlights
     show deniz soft at ms_enter_left("deniz")
     show eylul warm at ms_enter_right("eylul")
@@ -43,13 +48,16 @@ label c3_s05c_boarding_platform3:
     ## ETKİLEŞİMLİ İNCELEME: Peron 3 Kondüktör Seyir Defteri
     hide deniz with dissolve
     hide arda with dissolve
+    camera at ms_cam3d_reset
     call screen inspect_scene_screen(
         "c3_s05c_boarding_platform3",
         "Vagon masasında açık duran Peron 3 kondüktör seyir defterini ve buğulu pencereyi inceleyebilirsin."
     )
+    camera at ms_cam3d_train_sway
 
     ## YENİ MİNİ BULMACA (B3 ROTA C): Üç Kuşak Seyir Defteri Sentezi
     $ ms_match_reset()
+    camera at ms_cam3d_reset
     call screen puzzle_contradiction_match(
         "Peron 3 Seyir Defteri — Trenin Gerçek Amacı",
         "Defterdeki dört nottan, 'Peron 3 geçmişi silmek için var' korkusunu kırıp trenin gerçek amacını özetleyen İKİ kartı eşleştir.",
@@ -63,6 +71,7 @@ label c3_s05c_boarding_platform3:
         "Trenle ilgili yıllardır duyulan yanlış korkuyu doğrudan çürüten kondüktör ilkesini eşleştir.",
         "Satır 02 ('Geçmişi Geri Sarar' korkusu) ile Satır 04 ('Yalnızca Eşiği Gösterir' ilkesi) birbirinin tam karşıtıdır."
     )
+    camera at ms_cam3d_train_sway
 
     show deniz soft at ms_left("deniz") with dissolve
     show eylul warm at ms_right("eylul") with dissolve
@@ -108,7 +117,12 @@ label c3_s07c_coastal_terminus:
     $ ms_play_ambient("sea_waves")
     $ ms_play_music("warm_memory")
 
-    scene bg c3_coastal_pier with flash_cyan
+    camera at ms_cam3d_reset
+    scene bg c3_coastal_pier at ms_z_bg(-200, 1.26) with flash_cyan
+    show fx lighthouse_beam
+    show fx cyan_mist
+    show fg coastal_pier
+    camera at ms_cam3d_pier_horizon
     show fx cyan_mist
 
     narrator "Vagon, iki paralel rayın eski taş iskelede son bulduğu ahşap tamponun hemen önünde yumuşakça duruyor."

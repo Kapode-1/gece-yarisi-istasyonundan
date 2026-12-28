@@ -10,7 +10,12 @@ label c2_s05c_relay_vault:
     $ ms_play_ambient("station_ambience")
     $ ms_play_music("mystery_tension")
 
-    scene bg c2_relay_vault with mist_fade
+    camera at ms_cam3d_reset
+    scene bg c2_relay_vault at ms_z_bg(-170, 1.23) with mist_fade
+    show fx vault_lantern
+    show fx crt_wave_vault
+    show fg relay_vault
+    camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_enter_left("deniz")
     show arda excited at ms_enter_right("arda")
 
@@ -37,13 +42,16 @@ label c2_s05c_relay_vault:
     ## ETKİLEŞİMLİ İNCELEME: Bakır Anons Tamburu & 00:15/00:17 Manuel Kilit Analizi
     hide deniz with dissolve
     hide arda with dissolve
+    camera at ms_cam3d_reset
     call screen inspect_scene_screen(
         "c2_s05c_relay_vault",
         "Bakır anons tamburunu, pirinç kolu ve osiloskop ekranını incele — dalga çizgisiyle tambur sesini eşleştir."
     )
+    camera at ms_cam3d_parallax_gentle
 
     ## YENİ MİNİ BULMACA (B2 ROTA C): Bakır Tambur Ses Netleştirme
     $ ms_sig_reset(2, 4, 3)
+    camera at ms_cam3d_reset
     call screen puzzle_signal_tuner(
         "2009 Bakır Anons Tamburu — Ses İzini Netleştir",
         "Rıfat Usta'nın 2009 gecesi tambura kazınan kesik sesi ağır parazit altında. Osiloskop kanallarını %100'e kilitleyip kaydı berraklaştır.",
@@ -51,6 +59,7 @@ label c2_s05c_relay_vault:
         "Frekans orta bantta (5), faz yüksek seste (8), tambur kazancı ise 17'nin son hanesinde (7) gürültüyü temizler.",
         "Kanalları sırasıyla Frekans: 5 kHz · Zaman Fazı: 8 ms · Tambur Kazancı: 7 dB konumuna getirip Sinyali Kilitle'ye bas."
     )
+    camera at ms_cam3d_parallax_gentle
 
     show deniz tense at ms_left("deniz") with dissolve
     show arda excited at ms_right("arda") with dissolve
@@ -133,7 +142,11 @@ label c2_s07c_carriage_interior:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("ambient_theme")
 
-    scene bg c2_carriage_interior at ms_cam_train_sway with mist_fade
+    camera at ms_cam3d_reset
+    scene bg c2_carriage_interior at ms_z_bg(-160, 1.22) with mist_fade
+    show fx train_headlights
+    show fg carriage_mask
+    camera at ms_cam3d_train_sway
     show fx train_headlights
     show fx golden_motes
     show deniz neutral at ms_left("deniz") with dissolve

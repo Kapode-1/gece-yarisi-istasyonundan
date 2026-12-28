@@ -10,7 +10,10 @@ label c2_s06_second_chime:
     $ ms_set_scene_meta("c2_s06_second_chime", "00:17 / ANA HOL — İKİNCİ ÇAN", "İkinci Çan")
     $ ms_play_sfx("brass_chime")
 
-    scene bg waiting_hall with mist_fade
+    camera at ms_cam3d_reset
+    scene bg waiting_hall at ms_z_bg(-170, 1.23) with mist_fade
+    show fg waiting_hall
+    camera at ms_cam3d_parallax_gentle
     show fx moonlight_beams
 
     narrator "Gece tam 00:17'yi bulduğunda istasyonun yüksek taş kemerleri boyunca tek, derin bir pirinç çan sesi yankılanıyor."
@@ -73,7 +76,10 @@ label c2_s08_the_envelope:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("ambient_theme")
 
-    scene bg last_train at ms_cam_gentle_zoom with mist_fade
+    camera at ms_cam3d_reset
+    scene bg last_train at ms_z_bg(-170, 1.23) with mist_fade
+    show fg last_train
+    camera at ms_cam3d_parallax_gentle
     show fx train_headlights
     show fx midnight_rain
 
@@ -141,7 +147,14 @@ label c2_s09_ending_letter:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("warm_memory")
 
-    scene bg c2_clockmaker_shop with mist_fade
+    camera at ms_cam3d_reset
+    scene bg c2_clockmaker_shop at ms_z_bg(-160, 1.22) with mist_fade
+    show fx shop_pendulum_a
+    show fx shop_pendulum_b
+    show fx shop_lamp
+    show fx midnight_rain
+    show fg clockmaker_shop
+    camera at ms_cam3d_parallax_gentle
     show fx amber_aura
     show fx golden_motes
     show eylul warm at ms_left("eylul") with dissolve
@@ -162,7 +175,9 @@ label c2_s09_ending_letter:
 
     ## KODLA ÇİZİLMİŞ AÇILMIŞ VEDA MEKTUBU TAM EKRAN KARTI
     $ ms_play_sfx("page_turn")
+    camera at ms_cam3d_reset
     call screen letter_modal()
+    camera at ms_cam3d_parallax_gentle
 
     narrator "Odada bir süre kimse konuşmuyor. Yalnızca duvardaki sarkaçlı saatlerin dingin tik takları duyuluyor."
 
@@ -189,7 +204,12 @@ label c2_s09_ending_letter:
 
     $ ms_play_sfx("footsteps")
     $ ms_play_ambient("morning_harbor")
-    scene bg c2_daylight_gate with slow_dissolve
+    camera at ms_cam3d_reset
+    scene bg c2_daylight_gate at ms_z_bg(-180, 1.24) with slow_dissolve
+    show fx daylight_clock_live
+    show fx morning_sunbeams
+    show fg daylight_gate
+    camera at ms_cam3d_parallax_gentle
     show fx morning_sunbeams
     show fx golden_motes
     show deniz soft at ms_left("deniz") with dissolve
@@ -208,6 +228,7 @@ label c2_s09_ending_letter:
 
     mono "Sabah ışığı garın taşlarına vururken Eylül elimi tutuyor — yaşayan iki insanın omzundan on yedi yıllık bir yük indi."
 
+    camera at ms_cam3d_reset
     call screen ch02_end_card("c2_sahibine_ulasan_zarf")
     if _return == "continue_ch03":
         jump ch03_start
@@ -225,7 +246,12 @@ label c2_s09_ending_clock:
     $ ms_play_ambient("station_ambience")
     $ ms_play_music("mystery_tension")
 
-    scene bg archive_room with mist_fade
+    camera at ms_cam3d_reset
+    scene bg archive_room at ms_z_bg(-160, 1.22) with mist_fade
+    show fx archive_lamp
+    show fx golden_motes
+    show fg archive_room
+    camera at ms_cam3d_parallax_gentle
     show fx amber_aura
     show fx clockwork_gears
     show deniz soft at ms_left("deniz") with dissolve
@@ -270,6 +296,7 @@ label c2_s09_ending_clock:
     mono "Bir suskunluk zincirini kırdık."
     mono "Ama kapının ardında istasyonun kurulduğu ilk geceye kadar uzanan çok daha eski bir iz açıldı."
 
+    camera at ms_cam3d_reset
     call screen ch02_end_card("c2_kirilan_suskunluk")
     if _return == "continue_ch03":
         jump ch03_start
@@ -287,7 +314,11 @@ label c2_s09_ending_departure:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("ambient_theme")
 
-    scene bg c2_carriage_interior at ms_cam_train_sway with mist_fade
+    camera at ms_cam3d_reset
+    scene bg c2_carriage_interior at ms_z_bg(-160, 1.22) with mist_fade
+    show fx train_headlights
+    show fg carriage_mask
+    camera at ms_cam3d_train_sway
     show fx train_headlights
     show deniz neutral at ms_left("deniz") with dissolve
     show arda excited at ms_right("arda") with dissolve
@@ -324,6 +355,7 @@ label c2_s09_ending_departure:
     mono "Bölüm 01'de geçmişin yanılgısını kırdık. Bölüm 02'de on yedi yıllık yırtık sayfayı bulduk."
     mono "Şimdi sırada hiç kimsenin henüz haritasını çizmediği o üçüncü peron var."
 
+    camera at ms_cam3d_reset
     call screen ch02_end_card("c2_ikinci_bilet")
     if _return == "continue_ch03":
         jump ch03_start

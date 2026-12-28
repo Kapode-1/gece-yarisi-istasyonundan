@@ -9,7 +9,11 @@ label s05a_old_waiting_hall:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("warm_memory")
 
-    scene bg waiting_hall with mist_fade
+    camera at ms_cam3d_reset
+    scene bg waiting_hall at ms_z_bg(-170, 1.23) with mist_fade
+    show fx midnight_rain
+    show fg waiting_hall
+    camera at ms_cam3d_parallax_gentle
     show deniz soft at ms_enter_left("deniz")
     show eylul neutral at ms_enter_right("eylul")
 
@@ -52,6 +56,7 @@ label s05a_old_waiting_hall:
     ## ETKİLEŞİMLİ İNCELEME: Solmuş Fotoğraf ve 00:14 Damgası
     hide deniz with dissolve
     hide eylul with dissolve
+    camera at ms_cam3d_reset
     call screen inspect_scene_screen(
         "s05a_old_waiting_hall",
         "Eylül'ün banka bıraktığı solmuş fotoğrafı ve eski bekleme salonunun izlerini incele — zaman damgasına dikkat et."
@@ -72,6 +77,7 @@ label s05a_old_waiting_hall:
         "Eylül'ün istasyona gerçekten girdiğini kanıtlayan zaman damgası ile yıllardır taşıdığın yanlış varsayımı yan yana koy.",
         "Kart 02 (00:14 Turnike Damgası) ile Kart 03 ('Eylül O Gece Gelmedi' inancı) birbirini doğrudan çürütüyor."
     )
+    camera at ms_cam3d_parallax_gentle
 
     show deniz soft at ms_left("deniz") with dissolve
     show eylul hurt at ms_right("eylul") with dissolve
@@ -145,11 +151,14 @@ label s07a_possibility_eylul:
     $ ms_play_ambient("station_ambience")
     $ ms_play_music("warm_memory")
 
-    scene bg platform_2 with flash_cyan
+    camera at ms_cam3d_reset
+    scene bg platform_2 at ms_z_bg(-200, 1.26) with flash_cyan
     show fx moonlight_beams
     show fx cyan_mist
     show fx golden_motes
+    show fg platform_2
     show fx crimson_petals
+    camera at ms_cam3d_platform2_glide
     show deniz soft at ms_left("deniz") with dissolve
     show eylul neutral at ms_right("eylul") with dissolve
 

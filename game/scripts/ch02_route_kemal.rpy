@@ -10,7 +10,12 @@ label c2_s05b_lower_archive:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music("mystery_tension")
 
-    scene bg archive_room with mist_fade
+    camera at ms_cam3d_reset
+    scene bg archive_room at ms_z_bg(-160, 1.22) with mist_fade
+    show fx archive_lamp
+    show fx golden_motes
+    show fg archive_room
+    camera at ms_cam3d_parallax_gentle
     show fx amber_aura
     show deniz neutral at ms_enter_left("deniz")
     show kemal guilty at ms_enter_right("kemal")
@@ -46,6 +51,7 @@ label c2_s05b_lower_archive:
     hide deniz with dissolve
     hide kemal with dissolve
     $ ms_puzzle_reset()
+    camera at ms_cam3d_reset
     call screen puzzle_dial_lock(
         "R.U. 17 — Rıfat Usta'nın Emanet Kutusu",
         "Rıfat Usta'nın on yedi yıl önce istifa edip mühürlediği ahşap kutu dört haneli pirinç kilitle kapalı. Yırtık sayfanın ve istifasının dört haneli yılını kadranlara yerleştir.",
@@ -54,12 +60,15 @@ label c2_s05b_lower_archive:
         "Bilet & Notlar'daki 'Yırtık Sayfa' kaydına bak; 2026'dan 17 çıkarıldığında Rıfat Usta'nın istifa ettiği yıl ortaya çıkar.",
         "Dört haneli yıl iki binlerle başlar — iki bin dokuz yılının rakamlarını sırayla hizala."
     )
+    camera at ms_cam3d_parallax_gentle
 
     ## ETKİLEŞİMLİ İNCELEME: Yırtık Sayfanın Mavi Karbon Kopyası
+    camera at ms_cam3d_reset
     call screen inspect_scene_screen(
         "c2_s05b_lower_archive",
         "Kutu açıldı! Masadaki mavi karbon kopyayı ve çevresindeki arşiv izlerini inceleyip 17 yıl önce yırtılan sayfanın aslını oku."
     )
+    camera at ms_cam3d_parallax_gentle
 
     show deniz tense at ms_left("deniz") with dissolve
     show kemal guilty at ms_right("kemal") with dissolve
@@ -131,7 +140,12 @@ label c2_s07b_clockwork_room:
     $ ms_play_music("ambient_theme")
     $ ms_play_sfx("clock_tick")
 
-    scene bg platform_1 with flash_amber
+    camera at ms_cam3d_reset
+    scene bg platform_1 at ms_z_bg(-190, 1.25) with flash_amber
+    show fx amber_aura
+    show fx clockwork_gears
+    show fg platform_1
+    camera at ms_cam3d_parallax_gentle
     show fx amber_aura
     show fx clockwork_gears
     show fx golden_motes

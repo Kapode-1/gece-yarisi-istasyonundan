@@ -11,12 +11,20 @@ label c3_s06_zero_eighteen:
     $ ms_play_sfx("brass_chime")
 
     ## CANLI ATL KOD ANİMASYONU: 00:17 titrer -> 00:18'e kurtulur -> 00:19'a yürür!
+    camera at ms_cam3d_reset
     call screen clock_release_modal()
 
     $ ms_play_sfx("clock_tick")
 
     if ch03_route == "tower":
-        scene bg c3_clock_tower with flash_amber
+        camera at ms_cam3d_reset
+        scene bg c3_clock_tower at ms_z_bg(-180, 1.24) with flash_amber
+        show fx clockwork_freed
+        show fx tower_gear_chain
+        show fx tower_pendulum_free
+        show fx tower_hand_0018
+        show fg clock_tower
+        camera at ms_cam3d_tower_release
         show fx amber_aura
         show fx clockwork_freed
         show fx golden_motes
@@ -31,7 +39,12 @@ label c3_s06_zero_eighteen:
         jump c3_s07a_future_pier
 
     elif ch03_route == "signal":
-        scene bg c3_signal_box with flash_amber
+        camera at ms_cam3d_reset
+        scene bg c3_signal_box at ms_z_bg(-170, 1.23) with flash_amber
+        show fx midnight_rain
+        show fx signal_lantern
+        show fg signal_box
+        camera at ms_cam3d_parallax_gentle
         show fx amber_aura
         show fx golden_motes
         show rasim warm at ms_right("rasim") with dissolve
@@ -45,7 +58,12 @@ label c3_s06_zero_eighteen:
         jump c3_s07b_founding_echo
 
     else:
-        scene bg c2_carriage_interior at ms_cam_train_sway with flash_cyan
+        camera at ms_cam3d_reset
+        scene black with flash_cyan
+        show fx carriage_window_journey
+        show fg carriage_mask
+        show fx train_headlights
+        camera at ms_cam3d_train_sway
         show fx train_headlights
         show fx golden_motes
         show eylul warm at ms_right("eylul") with dissolve
@@ -65,7 +83,14 @@ label c3_s08_beyond_the_rails:
     $ ms_play_ambient("sea_waves")
     $ ms_play_music("dawn_piano")
 
-    scene bg c3_coastal_pier at ms_cam_pan_slow(20) with slow_dissolve
+    camera at ms_cam3d_reset
+    scene bg c3_coastal_pier at ms_z_bg(-200, 1.26) with slow_dissolve
+    show fx lighthouse_beam
+    show fx cyan_mist
+    show fx dawn_sky_wash
+    show fx dawn_glow
+    show fg coastal_pier
+    camera at ms_cam3d_pier_horizon
     show fx dawn_glow
     show fx wind_gusts
 
@@ -136,6 +161,7 @@ label c3_s09_ending_morning_train:
     $ ms_play_sfx("clock_tick")
 
     ## CANLI SAAT ARA SAHNESİ: 00:18 -> 00:19 ve arka plan altın şafağa dönüşür
+    camera at ms_cam3d_reset
     call screen clock_transition_cutscene(
         "00:18 → 00:19 · ŞAFAK GARI",
         "Pirinç yelkovan engelsizce 00:19'u aşıyor — yüksek taş kemerlerden ilk kez sıcak sabah güneşi içeri doluyor.",
@@ -143,8 +169,14 @@ label c3_s09_ending_morning_train:
         end_deg=114.0,
         dial_img="images/props/prop_clock_dial_0019.png"
     )
+    camera at ms_cam3d_pier_horizon
 
-    scene bg c3_dawn_station at ms_cam_gentle_zoom with slow_dissolve
+    camera at ms_cam3d_reset
+    scene bg c3_dawn_station at ms_z_bg(-180, 1.24) with slow_dissolve
+    show fx dawn_clock_live
+    show fx dawn_glow
+    show fg dawn_station
+    camera at ms_cam3d_dawn_sweep
     show fx dawn_glow
     show fx golden_motes
     show deniz soft at ms_left("deniz") with dissolve
@@ -190,6 +222,7 @@ label c3_s09_ending_morning_train:
 
     mono "Zaman bazen söylenmeyen bir cümlede durur. Ama doğru cümle söylendiğinde, hiçbir saat sonsuza kadar 00:17'de kalmaz."
 
+    camera at ms_cam3d_reset
     call screen ch03_end_card("c3_sabah_treni")
     return
 
@@ -204,7 +237,12 @@ label c3_s09_ending_clockmaker_legacy:
     $ ms_play_ambient("morning_harbor")
     $ ms_play_music("dawn_piano")
 
-    scene bg c3_dawn_station at ms_cam_gentle_zoom with slow_dissolve
+    camera at ms_cam3d_reset
+    scene bg c3_dawn_station at ms_z_bg(-180, 1.24) with slow_dissolve
+    show fx dawn_clock_live
+    show fx dawn_glow
+    show fg dawn_station
+    camera at ms_cam3d_dawn_sweep
     show fx dawn_glow
     show fx golden_motes
     show nevin neutral at ms_left("nevin") with dissolve
@@ -252,6 +290,7 @@ label c3_s09_ending_clockmaker_legacy:
 
     mono "Altmış yıllık saat kulesi sabah güneşinde parlıyor. Bazı yaralar iz bırakır — ama artık hiçbir sayfa eksik değil."
 
+    camera at ms_cam3d_reset
     call screen ch03_end_card("c3_saat_ustasinin_mirasi")
     return
 
@@ -266,7 +305,12 @@ label c3_s09_ending_open_horizon:
     $ ms_play_ambient("sea_waves")
     $ ms_play_music("dawn_piano")
 
-    scene bg c3_coastal_pier at ms_cam_gentle_zoom with slow_dissolve
+    camera at ms_cam3d_reset
+    scene bg c3_coastal_pier at ms_z_bg(-200, 1.26) with slow_dissolve
+    show fx dawn_sky_wash
+    show fx dawn_glow
+    show fg coastal_pier
+    camera at ms_cam3d_pier_horizon
     show fx dawn_glow
     show fx golden_motes
     show deniz soft at ms_left("deniz") with dissolve
@@ -310,5 +354,6 @@ label c3_s09_ending_open_horizon:
 
     mono "Bazı trenler bir yere gitmez, bir ihtimale gider. Ama en güzel yolculuk, trenden inip kendi ufkuna yürüdüğün sabah başlar."
 
+    camera at ms_cam3d_reset
     call screen ch03_end_card("c3_acik_ufuk")
     return
