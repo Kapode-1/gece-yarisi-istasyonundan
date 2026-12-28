@@ -17,7 +17,7 @@ import random
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageChops
 
-ROOT = Path("/home/antigravity/gece-yarisi-istasyonundan")
+ROOT = Path(__file__).resolve().parent.parent
 GAME = ROOT / "game"
 UI_DIR = GAME / "images" / "ui"
 PROPS_DIR = GAME / "images" / "props"
@@ -102,14 +102,17 @@ def build_ui_frames():
     gold_bright = (255, 232, 178, 245)
     cyan_soft = (166, 203, 224, 115)
 
-    # A. 9-slice Dialogue Panel (240x240, borders=52)
+    # A. 9-slice Dialogue Panel (240x240, borders=52) — refined glass opacity + clean alpha_composite halo
     w, h = 240, 240
-    im = make_vertical_gradient(w, h, (20, 13, 34, 234), (11, 7, 20, 244))
-    d = ImageDraw.Draw(im)
-    # Subtle inner violet halo along top
+    im = make_vertical_gradient(w, h, (18, 12, 32, 214), (10, 6, 19, 232))
+    halo_ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(halo_ov)
     for yy in range(2, 26):
-        alpha = int(42 * (1 - (yy - 2) / 24.0))
-        d.line([(8, yy), (w - 9, yy)], fill=(198, 183, 232, alpha))
+        alpha = int(46 * (1 - (yy - 2) / 24.0))
+        hd.line([(8, yy), (w - 9, yy)], fill=(198, 183, 232, alpha))
+    im = Image.alpha_composite(im, halo_ov)
+    orn = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(orn)
     # Outer & inner borders
     d.rectangle([2, 2, w - 3, h - 3], outline=gold, width=2)
     d.rectangle([9, 9, w - 10, h - 10], outline=gold_soft, width=1)
@@ -118,37 +121,44 @@ def build_ui_frames():
     draw_gothic_corner(d, w - 5, 4, -1, 1, gold, gold_soft)
     draw_gothic_corner(d, 4, h - 5, 1, -1, gold, gold_soft)
     draw_gothic_corner(d, w - 5, h - 5, -1, -1, gold, gold_soft)
-    # Center top star accent (works cleanly in 9-slice center stretch only if subtle; keep center tile clean!)
+    im = Image.alpha_composite(im, orn)
     im.save(UI_DIR / "panel_dialogue.png", "PNG")
 
     # B. 9-slice Card / Overlay Panel (240x240, borders=52)
-    card = make_vertical_gradient(w, h, (28, 19, 48, 244), (14, 9, 24, 248))
-    cd = ImageDraw.Draw(card)
+    card = make_vertical_gradient(w, h, (26, 18, 45, 242), (13, 8, 23, 248))
+    card_orn = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(card_orn)
     cd.rectangle([2, 2, w - 3, h - 3], outline=gold, width=2)
     cd.rectangle([10, 10, w - 11, h - 11], outline=cyan_soft, width=1)
     draw_gothic_corner(cd, 4, 4, 1, 1, gold_bright, cyan_soft)
     draw_gothic_corner(cd, w - 5, 4, -1, 1, gold_bright, cyan_soft)
     draw_gothic_corner(cd, 4, h - 5, 1, -1, gold_bright, cyan_soft)
     draw_gothic_corner(cd, w - 5, h - 5, -1, -1, gold_bright, cyan_soft)
+    card = Image.alpha_composite(card, card_orn)
     card.save(UI_DIR / "panel_card.png", "PNG")
 
-    # C. Choice Button Idle & Hover (240x96, 9-slice borders=36)
+    # C. Choice Button Idle & Hover (240x96, 9-slice borders=36) — clean alpha_composite glow
     for fname, top_c, bot_c, brd, glow in [
-        ("btn_choice_idle.png", (25, 17, 42, 236), (15, 10, 27, 242), (244, 208, 138, 145), False),
-        ("btn_choice_hover.png", (48, 33, 79, 246), (28, 19, 49, 248), (255, 232, 176, 245), True),
+        ("btn_choice_idle.png", (25, 17, 42, 234), (15, 10, 27, 242), (244, 208, 138, 155), False),
+        ("btn_choice_hover.png", (48, 33, 79, 244), (28, 19, 49, 248), (255, 232, 176, 248), True),
     ]:
         bw, bh = 240, 96
         bi = make_vertical_gradient(bw, bh, top_c, bot_c)
-        bd = ImageDraw.Draw(bi)
         if glow:
+            glow_ov = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+            gd = ImageDraw.Draw(glow_ov)
             for yy in range(3, 22):
-                a = int(65 * (1 - (yy - 3) / 19.0))
-                bd.line([(6, yy), (bw - 7, yy)], fill=(244, 208, 138, a))
+                a = int(68 * (1 - (yy - 3) / 19.0))
+                gd.line([(6, yy), (bw - 7, yy)], fill=(244, 208, 138, a))
+            bi = Image.alpha_composite(bi, glow_ov)
+        b_orn = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(b_orn)
         bd.rectangle([2, 2, bw - 3, bh - 3], outline=brd, width=2)
-        bd.rectangle([8, 8, bw - 9, bh - 9], outline=(brd[0], brd[1], brd[2], 75), width=1)
+        bd.rectangle([8, 8, bw - 9, bh - 9], outline=(brd[0], brd[1], brd[2], 90), width=1)
         # Pointed gothic left & right diamond accents
         draw_diamond(bd, 18, bh // 2, 6, 10, fill=brd)
-        draw_diamond(bd, bw - 18, bh // 2, 4, 7, fill=(brd[0], brd[1], brd[2], 140))
+        draw_diamond(bd, bw - 18, bh // 2, 4, 7, fill=(brd[0], brd[1], brd[2], 160))
+        bi = Image.alpha_composite(bi, b_orn)
         bi.save(UI_DIR / fname, "PNG")
 
     # D. Primary Gold Button Idle & Hover (200x72, 9-slice borders=24)
@@ -158,25 +168,29 @@ def build_ui_frames():
     ]:
         bw, bh = 200, 72
         bi = make_vertical_gradient(bw, bh, top_c, bot_c)
-        bd = ImageDraw.Draw(bi)
+        b_orn = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(b_orn)
         bd.rectangle([1, 1, bw - 2, bh - 2], outline=brd, width=2)
         bd.rectangle([6, 6, bw - 7, bh - 7], outline=(90, 62, 24, 120), width=1)
         draw_diamond(bd, 13, bh // 2, 3, 5, fill=(45, 30, 12, 180))
         draw_diamond(bd, bw - 13, bh // 2, 3, 5, fill=(45, 30, 12, 180))
+        bi = Image.alpha_composite(bi, b_orn)
         bi.save(UI_DIR / fname, "PNG")
 
     # E. HUD / Secondary Button Idle, Hover, Selected (160x56, 9-slice borders=18)
     for fname, top_c, bot_c, brd in [
-        ("btn_hud_idle.png", (30, 21, 50, 224), (19, 13, 34, 232), (244, 208, 138, 95)),
-        ("btn_hud_hover.png", (52, 36, 86, 242), (32, 22, 56, 246), (244, 208, 138, 220)),
-        ("btn_hud_selected.png", (62, 42, 102, 246), (38, 26, 66, 248), (244, 208, 138, 245)),
+        ("btn_hud_idle.png", (30, 21, 50, 224), (19, 13, 34, 232), (244, 208, 138, 105)),
+        ("btn_hud_hover.png", (52, 36, 86, 242), (32, 22, 56, 246), (244, 208, 138, 225)),
+        ("btn_hud_selected.png", (62, 42, 102, 246), (38, 26, 66, 248), (244, 208, 138, 248)),
     ]:
         bw, bh = 160, 56
         bi = make_vertical_gradient(bw, bh, top_c, bot_c)
-        bd = ImageDraw.Draw(bi)
+        b_orn = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(b_orn)
         bd.rectangle([1, 1, bw - 2, bh - 2], outline=brd, width=1)
         bd.line([(4, 4), (12, 4)], fill=brd, width=1)
         bd.line([(bw - 13, 4), (bw - 5, 4)], fill=brd, width=1)
+        bi = Image.alpha_composite(bi, b_orn)
         bi.save(UI_DIR / fname, "PNG")
 
     # F. Ornate Gothic Horizontal Divider (960x28)
@@ -196,7 +210,7 @@ def build_ui_frames():
     draw_diamond(dd, dw // 2 + 72, cy, 3, 2, fill=(244, 208, 138, 150))
     div.save(UI_DIR / "divider_gothic.png", "PNG")
 
-    # G. Subtle Cinema Vignette (1920x1080)
+    # G. Subtle Cinema Vignette (960x540 VRAM-optimized — displayed at zoom=2.0 in Ren'Py)
     vw, vh = 480, 270
     vig = Image.new("RGBA", (vw, vh), (0, 0, 0, 0))
     vpx = vig.load()
@@ -207,7 +221,7 @@ def build_ui_frames():
             r = math.sqrt(nx * nx * 0.85 + ny * ny * 1.15)
             a = int(max(0.0, min(1.0, (r - 0.62) / 0.68)) ** 1.8 * 140)
             vpx[x, y] = (8, 5, 14, a)
-    vig = vig.resize((1920, 1080), Image.BILINEAR)
+    vig = vig.resize((960, 540), Image.BILINEAR)
     vig.save(UI_DIR / "vignette_gothic.png", "PNG")
 
 
@@ -234,39 +248,42 @@ def build_prop_clock():
     d.ellipse([50, 50, S - 50, S - 50], fill=(20, 15, 31, 255), outline=(185, 142, 78, 240), width=4)
     d.ellipse([64, 64, S - 64, S - 64], fill=(15, 11, 26, 255), outline=(244, 208, 138, 120), width=2)
 
-    # Gothic rose-window inner tracery rings
-    d.ellipse([106, 106, S - 106, S - 106], outline=(244, 208, 138, 55), width=2)
+    # Gothic rose-window inner tracery ring (cleanly inside the Roman numeral track)
+    d.ellipse([142, 142, S - 142, S - 142], outline=(244, 208, 138, 55), width=2)
+    d.ellipse([90, 90, S - 90, S - 90], outline=(244, 208, 138, 42), width=1)
+    # 12 outer hour indices (strictly outside Roman numerals, r=174..194)
     for k in range(12):
         ang = math.radians(k * 30 - 90)
-        x1, y1 = cx + math.cos(ang) * 148, cy + math.sin(ang) * 148
-        x2, y2 = cx + math.cos(ang) * 190, cy + math.sin(ang) * 190
-        d.line([(x1, y1), (x2, y2)], fill=(244, 208, 138, 165), width=3 if k % 3 == 0 else 2)
-    # 60 minute ticks
+        r0 = 172 if k % 3 == 0 else 177
+        x1, y1 = cx + math.cos(ang) * r0, cy + math.sin(ang) * r0
+        x2, y2 = cx + math.cos(ang) * 195, cy + math.sin(ang) * 195
+        d.line([(x1, y1), (x2, y2)], fill=(244, 208, 138, 215), width=4 if k % 3 == 0 else 2)
+    # 60 minute ticks (outer track r=184..195)
     for m in range(60):
         ang = math.radians(m * 6 - 90)
         r0 = 180 if m % 5 == 0 else 186
-        r1 = 194
-        col = (255, 225, 160, 235) if m == 17 else ((244, 208, 138, 180) if m % 5 == 0 else (166, 203, 224, 95))
+        r1 = 195
+        col = (255, 225, 160, 245) if m == 17 else ((244, 208, 138, 185) if m % 5 == 0 else (166, 203, 224, 105))
         d.line([(cx + math.cos(ang) * r0, cy + math.sin(ang) * r0),
                 (cx + math.cos(ang) * r1, cy + math.sin(ang) * r1)], fill=col, width=4 if m == 17 else 2)
 
     # Highlight 17th minute glow!
     ang17 = math.radians(17 * 6 - 90)
     gx, gy = cx + math.cos(ang17) * 188, cy + math.sin(ang17) * 188
-    d.ellipse([gx - 7, gy - 7, gx + 7, gy + 7], fill=(244, 208, 138, 220))
+    d.ellipse([gx - 7, gy - 7, gx + 7, gy + 7], fill=(244, 208, 138, 235))
 
-    # Roman numerals
+    # Roman numerals centered cleanly at r=146 (completely clear of inner ring r=118 and outer ticks r=172)
     romans = ["XII", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"]
-    f_rom = font("DisplaySerif-Bold.ttf", 28)
+    f_rom = font("DisplaySerif-Bold.ttf", 25)
     for k, rom in enumerate(romans):
         ang = math.radians(k * 30 - 90)
-        tx = cx + math.cos(ang) * 155
-        ty = cy + math.sin(ang) * 155
-        d.text((tx, ty), rom, fill=(242, 232, 208, 235), font=f_rom, anchor="mm")
+        tx = cx + math.cos(ang) * 146
+        ty = cy + math.sin(ang) * 146
+        d.text((tx, ty), rom, fill=(242, 232, 208, 242), font=f_rom, anchor="mm")
 
-    # Subtle dial inscription (placed cleanly clear of the 12:08 / 00:17 hands)
-    d.text((cx, cy + 56), "GAR SAATİ", fill=(244, 208, 138, 145), font=font("LabelMono.ttf", 14), anchor="mm")
-    d.text((cx, cy + 84), "00:17", fill=(166, 203, 224, 215), font=font("LabelMono.ttf", 21), anchor="mm")
+    # Subtle dial inscription (placed cleanly inside inner ring, clear of hands)
+    d.text((cx, cy + 48), "GAR SAATİ", fill=(244, 208, 138, 165), font=font("LabelMono.ttf", 13), anchor="mm")
+    d.text((cx, cy + 74), "00:17", fill=(166, 203, 224, 235), font=font("LabelMono.ttf", 20), anchor="mm")
 
     # Center brass rosette
     draw_four_star(d, cx, cy, 24, 10, fill=(244, 208, 138, 70))

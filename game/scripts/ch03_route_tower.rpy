@@ -7,13 +7,14 @@
 label c3_s05a_clock_tower:
     $ ms_set_scene_meta("c3_s05a_clock_tower", "00:08 / SAAT KULESİ", "Saat Kulesi")
     $ ms_play_sfx("door_open")
-    $ ms_play_music("ambient_theme")
+    $ ms_play_ambient("station_ambience")
+    $ ms_play_music("mystery_tension")
 
     scene bg c3_clock_tower with mist_fade
     show fx amber_aura
     show fx clockwork_gears
-    show deniz at ms_left("deniz") with dissolve
-    show nevin at ms_right("nevin") with dissolve
+    show deniz neutral at ms_enter_left("deniz")
+    show nevin neutral at ms_enter_right("nevin")
 
     narrator "Saat kulesinin üst katında rüzgâr taş duvarların dışından uğulduyor."
     narrator "Dev cam kadranın arkasından şehrin ışıkları buğulu bir mavilikle içeri vuruyor; kocaman pirinç sarkaç hareketsiz ama gergin duruyor."
@@ -31,37 +32,53 @@ label c3_s05a_clock_tower:
     narrator "Kemal de merdivenden çıkıp elinde küçük bir fenerle mekanizmanın sol yanına geçiyor."
 
     hide deniz with dissolve
-    show kemal at ms_left("kemal") with dissolve
+    show kemal neutral at ms_left("kemal") with dissolve
 
     kemal "Feneri şuraya tutayım mı, Nevin Hanım? On yedinci diş tam eşapman kolunun altında kalıyor."
     nevin "Tam oraya, Kemal Bey. Elin titremesin."
     kemal "On yedi yıl sonra ilk kez elim hiç titremiyor."
 
     hide kemal with dissolve
-    show deniz at ms_left("deniz") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
 
     nevin "Penseyi uzatır mısın, Deniz?"
     deniz "Bunu gerçekten on yedi yıl sonra mı düzeltiyoruz?"
     nevin "Hayır. On yedi yıl sonra ilk kez zorlamadan bırakıyoruz."
 
+    ## YENİ MİNİ BULMACA (B3 ROTA A): Kule Çarkı & Eşapman Pimi Serbest Bırakma
+    hide deniz with dissolve
+    hide nevin with dissolve
+    $ ms_gear_reset(9, 0)
+    call screen puzzle_gear_align(
+        "Saat Kulesi — 17. Diş ve Eşapman Pimi",
+        "Nevin eğik 17. dişi düzeltirken kule çarkını tam mercek hizasına getir ve eşapman pimini serbest 00:18 konumuna al.",
+        17,
+        2,
+        ["Kilitli Konum (00:17 Takılı)", "Bakım Freni (Durdur)", "Eşapman Pimi — 00:18 Serbest"],
+        "Çarkı takılı olan on yedinci dişe getir; ardından mekanizmayı 00:18'e serbest bırakacak eşapman konumunu seç.",
+        "Aktif dişi #17 / 60 yap ve 'Eşapman Pimi — 00:18 Serbest' seçeneğini işaretleyip Mekanizmayı Hizala'ya bas."
+    )
+
+    hide fx clockwork_gears
+    show fx clockwork_freed
     narrator "Nevin eğilmiş 17. pirinç dişi milim milim hizaya getiriyor. Metalden ince, temiz bir gıcırtı geliyor — ardından bütün kulede hafif bir rahatlama hissi."
 
     ## ETKİLEŞİMLİ İNCELEME: Onarılan 17. Diş & Serbest Dönen Pirinç Çark
-    hide deniz with dissolve
-    hide nevin with dissolve
     call screen inspect_scene_screen(
         "c3_s05a_clock_tower",
         "Nevin'in onardığı 17. dişi ve kasanın içindeki 1966 kazımasını yakından inceleyebilirsin."
     )
 
-    show deniz at ms_left("deniz") with dissolve
-    show nevin at ms_right("nevin") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
+    show nevin neutral at ms_right("nevin") with dissolve
 
     $ ms_add_fact("fact_c3_clock_freed")
     $ ms_add_fact("fact_c3_founding_1966")
 
     deniz "Kasanın iç duvarındaki kazımayı gördünüz mü? '1966 · 00:17 · R.U.'"
+    show nevin neutral at ms_react_sigh("right")
     nevin "Babam bu saati ben daha doğmadan birkaç yıl önce, gencecik bir ustayken kurmuş."
+    show nevin neutral at ms_right("nevin")
     nevin "Bunca yıl 00:17'yi yalnızca benim kaçtığım gece sandım. Meğer babamın ömrünün en güzel işiymiş."
 
     if ms_knows("fact_c3_coastal_spur"):
@@ -75,7 +92,9 @@ label c3_s05a_clock_tower:
 
         "“Babanızın yarım bıraktığı işi kendi ellerinizle tamamladınız, Nevin Hanım.”":
             $ ms_apply_choice("c3_05a_praise_nevin", rel_deltas={"nevin": 10, "kemal": 4})
+            show nevin neutral at ms_react_nod("right")
             nevin "Birlikte tamamladık, Deniz. Tek başıma bu kapıdan bile giremezdim."
+            show nevin neutral at ms_right("nevin")
 
         "“Şimdi aşağı inelim. Eylül ve Arda'yı bu anı yalnız izlerken bırakmayalım.”":
             $ ms_apply_choice("c3_05a_call_friends", rel_deltas={"eylul": 6, "nevin": 4})
@@ -93,7 +112,7 @@ label c3_s05a_clock_tower:
 label c3_s07a_future_pier:
     $ ms_set_scene_meta("c3_s07a_future_pier", "00:18 / KIYI FENERİ İSKELESİ", "İhtimal: Kıyı Fenerinde Sabah")
     $ ms_play_ambient("sea_waves")
-    $ ms_play_music("ambient_theme")
+    $ ms_play_music("warm_memory")
 
     scene bg c3_coastal_pier with flash_cyan
     show fx cyan_mist
@@ -102,8 +121,8 @@ label c3_s07a_future_pier:
     narrator "Sis yavaşça aralandığında önümüzde unutulmaz bir manzara açılıyor: iki paralel demir ray, eski taş iskelenin tam ucunda, sakin karanlık denizin kenarında son buluyor."
     narrator "Karşı burunda sıcak kehribar ışıklı bir deniz feneri yavaşça dönüp suyun üstüne altın çizgiler bırakıyor."
 
-    show deniz at ms_left("deniz") with dissolve
-    show rasim at ms_right("rasim") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
+    show rasim warm at ms_enter_right("rasim")
 
     narrator "İskelenin başındaki eski fener direğinin altında, koyu lacivert yün kazaklı, beyaz sakallı yaşlı bir adam elinde pirinç feneriyle bizi sakin bir gülümsemeyle karşılıyor."
 
@@ -112,17 +131,19 @@ label c3_s07a_future_pier:
     rasim "Ta kendisi, evlat. Altmış yıldır bu rayın bittiği yerde nöbet tutarım."
 
     hide deniz with dissolve
-    show nevin at ms_left("nevin") with dissolve
+    show nevin neutral at ms_left("nevin") with dissolve
 
     nevin "Rasim amca..."
+    show rasim warm at ms_react_nod("right")
     rasim "Nevin kızım! Babanın gözleri senden hiç eksilmemiş. O zarfı sonunda okudun mu?"
+    show rasim warm at ms_right("rasim")
     nevin "Okudum, Rasim amca. On yedi yıl geç ama okudum."
     rasim "Geç diye bir şey yoktur, kızım. Yeter ki saat yeniden yürüsün."
 
     hide nevin with dissolve
-    show eylul at ms_left("eylul") with dissolve
+    show eylul warm at ms_left("eylul") with dissolve
     hide rasim with dissolve
-    show deniz at ms_right("deniz") with dissolve
+    show deniz soft at ms_right("deniz") with dissolve
 
     narrator "Rasim Usta fenerini indirip Nevin'le birkaç adım geride konuşurken, iskelenin ucundaki deniz sisi bir anlığına gümüş bir ışığa bürünüyor."
     narrator "Ama bu kez geçmişten bir sahne görünmüyor. Sisin içinde ilk kez {b}henüz yaşanmamış bir gelecek ihtimali{/b} beliriyor:"
@@ -142,7 +163,9 @@ label c3_s07a_future_pier:
 
         "“Bu kez beklemek ya da kaçmak yok. Sabah olduğunda gerçek biletimizi birlikte alalım.”":
             $ ms_apply_choice("c3_07a_real_morning", rel_deltas={"eylul": 10, "rasim": 6})
+            show eylul warm at ms_react_nod("left")
             eylul "Olur, Deniz. Bu kez hangi perondan kalkarsa kalksın, aynı vagonun içinde."
+            show eylul warm at ms_left("eylul")
 
         "“Önce bu istasyonda kapanması gereken son defteri kapatalım; sonra dışarıdaki sabaha yürüyelim.”":
             $ ms_apply_choice("c3_07a_close_station_first", rel_deltas={"eylul": 5, "nevin": 6, "rasim": 10})

@@ -4,7 +4,7 @@
 
 define config.name = _("Gece Yarısı İstasyonundan")
 define gui.show_name = True
-define config.version = "1.2.0-season1-rc1"
+define config.version = "1.3.0-season1"
 
 define gui.about = _p("""
 {b}GECE YARISI İSTASYONUNDAN — SEZON 1 (TAM SÜRÜM){/b}
@@ -27,7 +27,7 @@ define config.window_icon = "gui/window_icon.png"
 define config.screen_width = 1920
 define config.screen_height = 1080
 
-## Ses Kanalları (Eksik dosya varsa sessizce atlanır — audio_manager.rpy)
+## Ses Kanalları (Eksik dosya varsa sessizce atlanır — story_state.rpy)
 define config.has_sound = True
 define config.has_music = True
 define config.has_voice = False
@@ -70,6 +70,8 @@ init python:
     build.classify('**/thumbs.db', None)
     build.classify('tools/**', None)
     build.classify('docs/**', None)
+    build.classify('game/audio/README.txt', None)
+    build.classify('game/audio/audio_pack_sources.json', None)
     build.classify('game/**.png', 'archive')
     build.classify('game/**.webp', 'archive')
     build.classify('game/**.ogg', 'archive')

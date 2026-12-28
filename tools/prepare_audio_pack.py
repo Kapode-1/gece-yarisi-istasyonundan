@@ -19,7 +19,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path("/home/antigravity/gece-yarisi-istasyonundan")
+ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "game" / "audio" / "audio_pack_sources.json"
 AUDIO_OUT = ROOT / "game" / "audio"
 INBOX = ROOT / "audio_inbox"

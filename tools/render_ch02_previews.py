@@ -4,12 +4,13 @@ Render realistic 1920x1080 in-game Ren'Py previews for Chapter 02 (0 image quota
 Outputs to the conversation artifact directory for visual QA and showcase.
 """
 
+import os
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 
-ROOT = Path("/home/antigravity/gece-yarisi-istasyonundan")
+ROOT = Path(__file__).resolve().parent.parent
 GAME = ROOT / "game"
-ART = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/6bedb761-dbc3-4fb0-ae2c-50d00a03cfb1")
+ART = Path(os.environ.get("MS_ARTIFACTS_DIR", str(Path(__file__).resolve().parent.parent / "artifacts")))
 
 F_SERIF = str(GAME / "fonts" / "DisplaySerif.ttf")
 F_ITALIC = str(GAME / "fonts" / "DisplaySerif-Italic.ttf")

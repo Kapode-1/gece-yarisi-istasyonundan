@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Gece Yarısı İstasyonundan — Quota-Saving Asset Builder (Ren'Py PC & Mobile)
@@ -15,8 +16,8 @@ import shutil
 from collections import deque
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
-BRAIN = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/6bedb761-dbc3-4fb0-ae2c-50d00a03cfb1"
-ROOT = "/home/antigravity/gece-yarisi-istasyonundan"
+BRAIN = os.environ.get("MS_ARTIFACTS_DIR", str(Path(__file__).resolve().parent.parent / "artifacts"))
+ROOT = str(Path(__file__).resolve().parent.parent)
 OUT_BG = os.path.join(ROOT, "game", "images", "bg")
 OUT_CHAR = os.path.join(ROOT, "game", "images", "characters")
 OUT_UI = os.path.join(ROOT, "game", "images", "ui")

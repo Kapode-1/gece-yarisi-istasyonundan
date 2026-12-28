@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageFont
 
-ROOT = Path("/home/antigravity/gece-yarisi-istasyonundan")
+ROOT = Path(__file__).resolve().parent.parent
 GAME = ROOT / "game"
 
 KNOWN_RENPY_CONFIG_VARS = {
@@ -127,11 +127,14 @@ def check_assets_and_fonts():
             if im.size != (1920, 1080):
                 fail(f"Background {bg} has size {im.size}, expected (1920, 1080)")
 
-    # Check 9 transparent RGBA character sprites (6 base + 3 Dalga 2 expressions)
+    # Check 15 transparent RGBA character sprites (6 base + 9 expressions) & framing margin
     expected_chars = [
-        "deniz.png", "eylul.png", "eylul_hurt.png",
-        "kemal.png", "kemal_guilty.png", "arda.png",
-        "nevin.png", "nevin_stern.png", "rasim.png",
+        "deniz.png", "deniz_tense.png", "deniz_soft.png",
+        "eylul.png", "eylul_hurt.png", "eylul_warm.png",
+        "kemal.png", "kemal_guilty.png",
+        "arda.png", "arda_excited.png", "arda_shocked.png",
+        "nevin.png", "nevin_stern.png",
+        "rasim.png", "rasim_warm.png",
     ]
     for ch in expected_chars:
         p = GAME / "images" / "characters" / ch
@@ -146,6 +149,22 @@ def check_assets_and_fonts():
             trans_ratio = sum(hist[:20]) / (im.width * im.height)
             if trans_ratio < 0.15:
                 fail(f"Character {ch} appears non-transparent ({trans_ratio:.1%} transparent)")
+            bbox = alpha.point(lambda v: 255 if v > 15 else 0).getbbox()
+            if not bbox or bbox[1] > 80:
+                fail(f"Character {ch} has excessive top empty margin ({bbox[1] if bbox else 'None'}px > 80px)")
+
+    # Verify UI alpha integrity (no Pillow alpha-hole strips in top region)
+    for ui_name, y_check, min_alpha in [
+        ("panel_dialogue.png", 16, 180),
+        ("btn_choice_hover.png", 14, 180),
+    ]:
+        up = GAME / "images" / "ui" / ui_name
+        if up.exists():
+            with Image.open(up) as uim:
+                mid_x = uim.width // 2
+                a_val = uim.getpixel((mid_x, y_check))[3]
+                if a_val < min_alpha:
+                    fail(f"UI texture {ui_name} has alpha hole at ({mid_x},{y_check}): alpha={a_val} < {min_alpha}")
 
     asset_re = re.compile(r'"((?:images|fonts|gui)/[^"]+)"')
     referenced = set()
@@ -177,8 +196,8 @@ def check_assets_and_fonts():
                 fail(f"android.json missing key: {key}")
 
     ok(
-        f"Verified 18/18 HD WebP scenes (9 B1 + 5 B2 + 4 B3), 6/6 transparent RGBA sprites, "
-        f"{len(referenced)} referenced assets, 6 Turkish fonts, and android.json."
+        f"Verified 18/18 HD WebP scenes (9 B1 + 5 B2 + 4 B3), 15/15 transparent RGBA character sprites (<=80px top margin), "
+        f"{len(referenced)} referenced assets, clean UI alpha, 6 Turkish fonts, and android.json."
     )
 
 
@@ -219,11 +238,13 @@ def check_screens_rpy_rules():
 
     for required in (
         "style bar:", "style slider:", "style vscrollbar:", "style scrollbar:",
-        "screen skip_indicator():", "screen quick_menu():",
+        "screen skip_indicator():", "screen quick_menu():", "screen help():",
         "screen ch02_start_picker():", "screen ch02_end_card(", "screen letter_modal():",
         "screen ch03_start_picker():", "screen clock_release_modal():", "screen ch03_end_card(",
         "screen memories_gallery():", "screen cg_lightbox():",
-        "screen prop_lightbox():", "screen clock_transition_cutscene(", "screen puzzle_dial_lock(",
+        "screen prop_lightbox():", "screen clock_transition_cutscene(",
+        "screen puzzle_dial_lock(", "screen puzzle_contradiction_match(",
+        "screen puzzle_signal_tuner(", "screen puzzle_gear_align(", "screen puzzle_switch_levers(",
         "screen licenses_screen():",
     ):
         if required not in text:
@@ -474,7 +495,15 @@ def run_story_state_runtime_tests(graph_meta):
         store.puzzle_d1 = 0
         store.puzzle_d2 = 0
         store.puzzle_d3 = 0
+        store.puzzle_attempts = 0
         store.puzzle_feedback = ""
+        store.puzzle_match_sel = []
+        store.puzzle_sig_freq = 3
+        store.puzzle_sig_phase = 1
+        store.puzzle_sig_gain = 2
+        store.puzzle_gear_tooth = 4
+        store.puzzle_gear_pin = 0
+        store.puzzle_levers = [False, False, False, False]
 
     persistent.unlocked_endings = []
     persistent.completed_routes = []
@@ -490,6 +519,7 @@ def run_story_state_runtime_tests(graph_meta):
     shown_screens = []
     registered_channels = {}
     mock_loadable = {"enabled": False}
+    save_persistent_calls = []
 
     class MockMusic:
         def register_channel(self, name, **kwargs):
@@ -527,6 +557,9 @@ def run_story_state_runtime_tests(graph_meta):
         def load(self, slot):
             pass
 
+        def save_persistent(self):
+            save_persistent_calls.append(True)
+
     ns = {"store": store, "persistent": persistent, "renpy": MockRenpy()}
     exec(compile(py_code, str(ss_path), "exec"), ns)
 
@@ -557,6 +590,16 @@ def run_story_state_runtime_tests(graph_meta):
     assert len(ns["CH02_ENDING_CATALOG"]) == 3
     assert len(ns["CH03_ENDING_CATALOG"]) == 3
     assert len(ns["HOTSPOT_CATALOG"]) == 12, f"Expected 12 inspect scenes (4+4+4), got {len(ns['HOTSPOT_CATALOG'])}"
+
+    # Verify every inspect scene has >= 2 hotspots, y <= 660, and valid sfx
+    for sid, items in ns["HOTSPOT_CATALOG"].items():
+        if len(items) < 2:
+            fail(f"Inspect scene '{sid}' has only {len(items)} hotspot(s); expected >= 2")
+        for hs in items:
+            if hs["y"] > 660:
+                fail(f"Hotspot {sid}/{hs['id']} has y={hs['y']} > 660 (risk of HUD overlap)")
+            if hs.get("sfx") and hs["sfx"] not in ns["AUDIO_FILES"]:
+                fail(f"Hotspot {sid}/{hs['id']} references unknown sfx '{hs['sfx']}'")
 
     # Idempotent choices across Ch01, Ch02 & Ch03 (incl. rel_rasim)
     reset_state()
@@ -606,7 +649,7 @@ def run_story_state_runtime_tests(graph_meta):
             if ns["ms_knows"](sf):
                 fail(f"ms_prepare_ch03_standalone('{start_end}') leaked Ch03 fact '{sf}'")
 
-    # Crash-safe 12-cue audio check
+    # Crash-safe 17-cue audio check
     audio_log.clear()
     mock_loadable["enabled"] = False
     for cue in ns["AUDIO_FILES"]:
@@ -623,7 +666,8 @@ def run_story_state_runtime_tests(graph_meta):
     if {e[1] for e in audio_log} != {"ambient", "music", "sound"}:
         fail("Audio channels collided or incomplete!")
 
-    # All 9 endings (3+3+3) unlock persistently
+    # All 9 endings (3+3+3) unlock persistently & call renpy.save_persistent()
+    save_persistent_calls.clear()
     for eid in ("eylul_yolu", "kayip_kayit", "gitmedigin_yer"):
         ns["ms_record_ending"](eid)
     for eid in ("c2_sahibine_ulasan_zarf", "c2_kirilan_suskunluk", "c2_ikinci_bilet"):
@@ -636,6 +680,8 @@ def run_story_state_runtime_tests(graph_meta):
         or len(persistent.unlocked_ch03_endings) != 3
     ):
         fail("Season 1 9/9 endings gallery unlock mismatch!")
+    if len(save_persistent_calls) < 9:
+        fail(f"Expected renpy.save_persistent() on ending unlock, got {len(save_persistent_calls)} calls")
 
     # Verify all 12 Memory/CG Gallery cards exist, unlock via triggers, and have valid images
     assert len(ns["MEMORY_GALLERY_CATALOG"]) == 12, f"Expected 12 gallery CGs, got {len(ns['MEMORY_GALLERY_CATALOG'])}"
@@ -646,15 +692,15 @@ def run_story_state_runtime_tests(graph_meta):
     if len(persistent.unlocked_memories) != 12:
         fail(f"Memory/CG Gallery trigger unlock mismatch: {len(persistent.unlocked_memories)}/12")
 
-    # Verify live audio pack status helper
+    # Verify live 17-cue audio pack status helper
     mock_loadable["enabled"] = False
     ld0, tot0, det0 = ns["ms_audio_pack_status"]()
     mock_loadable["enabled"] = True
     ld1, tot1, det1 = ns["ms_audio_pack_status"]()
-    if not (ld0 == 0 and tot0 == 12 and ld1 == 12 and tot1 == 12 and len(det1) == 12):
+    if not (ld0 == 0 and tot0 == 17 and ld1 == 17 and tot1 == 17 and len(det1) == 17):
         fail(f"ms_audio_pack_status mismatch: ({ld0}/{tot0}), ({ld1}/{tot1})")
 
-    # Verify all 12 real .ogg files exist on disk with valid OggS header
+    # Verify all 17 real .ogg files exist on disk with valid OggS header
     valid_ogg_count = 0
     for cue_id, rel_path in sorted(ns["AUDIO_FILES"].items()):
         ap = GAME / rel_path
@@ -697,6 +743,54 @@ def run_story_state_runtime_tests(graph_meta):
             if re.match(r"^\s*\$\s+rel_(?:eylul|kemal|arda|nevin|rasim)\s*=", raw_ln):
                 fail(f"Direct non-idempotent relationship mutation in {sf.name}:{idx_ln}: {raw_ln.strip()}")
 
+    # Check for same-side character overlaps across all 15 scripts
+    char_tags = {"deniz", "eylul", "kemal", "arda", "nevin", "rasim"}
+    for sf in sorted((GAME / "scripts").glob("*.rpy")):
+        slots = {"left": None, "right": None}
+        prev_indent = 4
+        for idx_ln, raw_ln in enumerate(sf.read_text(encoding="utf-8").splitlines(), 1):
+            st = raw_ln.strip()
+            if not st or st.startswith("#"):
+                continue
+            indent = len(raw_ln) - len(raw_ln.lstrip(" "))
+            if re.match(r"^(?:label\s+|scene\s+)", st):
+                slots = {"left": None, "right": None}
+                continue
+            if re.match(r"^(?:elif\b|else:|\"[^\"]+\"(?:\s+if\b.*)?\s*:)", st):
+                # Branch sibling: do not carry over sibling branch slot changes
+                if indent <= prev_indent:
+                    slots = {"left": None, "right": None}
+            m_hide = re.match(r"^hide\s+(deniz|eylul|kemal|arda|nevin|rasim)\b", st)
+            if m_hide:
+                t = m_hide.group(1)
+                for side in ("left", "right"):
+                    if slots[side] == t:
+                        slots[side] = None
+                continue
+            m_show = re.match(r"^show\s+(deniz|eylul|kemal|arda|nevin|rasim)\b.*?\bat\s+ms_(?:left|right|enter_left|enter_right|step_closer|react_\w+)\(([^)]*)\)", st)
+            if m_show:
+                t = m_show.group(1)
+                side = None
+                if "ms_left" in st or "ms_enter_left" in st or '"left"' in m_show.group(2):
+                    side = "left"
+                elif "ms_right" in st or "ms_enter_right" in st or '"right"' in m_show.group(2):
+                    side = "right"
+                if side:
+                    other = "right" if side == "left" else "left"
+                    if slots[other] == t:
+                        slots[other] = None
+                    if slots[side] is not None and slots[side] != t:
+                        fail(f"Same-side character overlap in {sf.name}:{idx_ln}: '{t}' shown on {side} while '{slots[side]}' is still visible!")
+                    slots[side] = t
+            prev_indent = indent
+
+    # Verify zero hardcoded /home/antigravity/gece-yarisi-istasyonundan in tools/
+    for tf in sorted((ROOT / "tools").glob("*.py")):
+        if tf.name == "verify_renpy_project.py":
+            continue
+        if "/home/antigravity/gece-yarisi-istasyonundan" in tf.read_text(encoding="utf-8"):
+            fail(f"Hardcoded absolute project path still in tools/{tf.name}")
+
     # Verify Dalga 1 state guards: inspect_hints_visible reset, save_name, corrupt save protection, AUDIO_LICENSES_CATALOG
     reset_state()
     store.inspect_hints_visible = True
@@ -717,7 +811,7 @@ def run_story_state_runtime_tests(graph_meta):
     if ns["ms_continue_latest"]() is not False or not notify_log:
         fail("ms_continue_latest failed corrupt-save graceful fallback!")
 
-    assert len(ns["AUDIO_LICENSES_CATALOG"]) == 12, f"Expected 12 audio license entries, got {len(ns['AUDIO_LICENSES_CATALOG'])}"
+    assert len(ns["AUDIO_LICENSES_CATALOG"]) == 17, f"Expected 17 audio license entries, got {len(ns['AUDIO_LICENSES_CATALOG'])}"
 
     # Verify Dalga 3: 0 dead flags, all 5 relationships active in scripts, Ch03 carbon-copy gate
     written_flags, read_flags = set(), set()
@@ -744,7 +838,7 @@ def run_story_state_runtime_tests(graph_meta):
     if 'if ms_knows("fact_c2_chief_coverup"):' not in (GAME / "scripts" / "ch03_opening.rpy").read_text(encoding="utf-8"):
         fail("Ch03 Scene 03 Nevin carbon-copy dialogue is not gated by fact_c2_chief_coverup!")
 
-    # Verify interactive brass dial lock puzzle engine (0017, 2009 & 1966 + progressive feedback)
+    # Verify ALL 5 interactive puzzle engines (dial lock + contradiction match + signal tuner + gear align + switch levers)
     reset_state()
     ns["ms_puzzle_reset"]()
     if ns["ms_puzzle_check"]("0017") is not False or store.puzzle_attempts != 1 or "2 hane" not in store.puzzle_feedback:
@@ -769,7 +863,49 @@ def run_story_state_runtime_tests(graph_meta):
             ns["ms_puzzle_step"](idx_d, 1)
     if ns["ms_puzzle_check"]("1966") is not True:
         fail("Puzzle rejected valid code 1966!")
-    ok(f"Verified Dalga 1+2+3 checks: {valid_ogg_count}/12 valid OggS audio files, {len(written_flags)}/{len(written_flags)} active flags (0 dead), 5/5 active relationships (incl. rel_rasim), 0 knowledge leaks, and brass dial puzzles (0017/2009/1966).")
+
+    # Puzzle 2: contradiction match
+    ns["ms_match_reset"]()
+    ns["ms_match_toggle"](0)
+    ns["ms_match_toggle"](2)
+    if ns["ms_match_check"]([1, 2]) is not False:
+        fail("Contradiction match accepted wrong pair [0,2] for [1,2]!")
+    ns["ms_match_toggle"](1)
+    if ns["ms_match_check"]([1, 2]) is not True:
+        fail("Contradiction match rejected valid pair [1,2]!")
+
+    # Puzzle 3: signal tuner
+    ns["ms_sig_reset"](3, 1, 2)
+    if ns["ms_sig_check"](7, 4, 6) is not False:
+        fail("Signal tuner accepted wrong settings!")
+    for _ in range(4):
+        ns["ms_sig_step"]("freq", 1)
+    for _ in range(3):
+        ns["ms_sig_step"]("phase", 1)
+    for _ in range(4):
+        ns["ms_sig_step"]("gain", 1)
+    if ns["ms_sig_lock_pct"](7, 4, 6) != 100 or ns["ms_sig_check"](7, 4, 6) is not True:
+        fail("Signal tuner rejected valid settings (7,4,6)!")
+
+    # Puzzle 4: 60-tooth gear align
+    ns["ms_gear_reset"](4, 0)
+    if ns["ms_gear_check"](17, 1) is not False:
+        fail("Gear align accepted wrong tooth/pin!")
+    ns["ms_gear_step"](13)
+    ns["ms_gear_set_pin"](1)
+    if ns["ms_gear_check"](17, 1) is not True:
+        fail("Gear align rejected valid tooth 17 + pin 1!")
+
+    # Puzzle 5: 1966 switch levers
+    ns["ms_lever_reset"]()
+    if ns["ms_lever_check"]([False, False, True, True]) is not False:
+        fail("Switch levers accepted all-closed state!")
+    ns["ms_lever_toggle"](2)
+    ns["ms_lever_toggle"](3)
+    if ns["ms_lever_check"]([False, False, True, True]) is not True:
+        fail("Switch levers rejected valid [F,F,T,T]!")
+
+    ok(f"Verified v1.3.0 checks: {valid_ogg_count}/17 valid OggS audio files, {len(written_flags)}/{len(written_flags)} active flags (0 dead), 5/5 active relationships, 0 character overlaps, 0 knowledge leaks, and 5/5 puzzle engines.")
 
     # Per-route pacing metrics for all 9 routes across 3 chapters
     lc = graph_meta["scene_line_counts"]
@@ -825,8 +961,8 @@ def run_story_state_runtime_tests(graph_meta):
     )
 
     ok(
-        "Verified Season 1 runtime engine: idempotent choices (B1+B2+B3), 21/21 clues (7+7+7), "
-        "9/9 endings (3+3+3), 3/3 Ch03 standalone carryovers, 0 knowledge leaks, crash-safe 12-cue audio."
+        "Verified Season 1 v1.3.0 runtime engine: idempotent choices (B1+B2+B3), 21/21 clues (7+7+7), "
+        "9/9 endings (3+3+3), 3/3 Ch03 standalone carryovers, 0 knowledge leaks, crash-safe 17-cue audio, 5/5 puzzles."
     )
     return b1, b2, b3
 

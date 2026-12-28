@@ -38,39 +38,39 @@ define gui.mono_font = "fonts/LabelMono.ttf"
 define gui.serif_font = "fonts/DisplaySerif.ttf"
 define gui.serif_italic_font = "fonts/DisplaySerif-Italic.ttf"
 
-define gui.text_size = 33
-define gui.name_text_size = 36
-define gui.interface_text_size = 30
-define gui.label_text_size = 36
-define gui.notify_text_size = 26
+define gui.text_size = 30
+define gui.name_text_size = 32
+define gui.interface_text_size = 28
+define gui.label_text_size = 34
+define gui.notify_text_size = 25
 define gui.title_text_size = 76
 
-## PC & Mobil Diyalog Kutusu Ölçüleri
-define gui.textbox_height = 285
-define gui.textbox_yalign = 0.98
+## PC & Mobil Diyalog Kutusu Ölçüleri (İnceltilmiş — karakter gövdesi %70-80 net görünür)
+define gui.textbox_height = 225
+define gui.textbox_yalign = 0.985
 define gui.name_xpos = 210
-define gui.name_ypos = 14
+define gui.name_ypos = 10
 define gui.dialogue_xpos = 210
-define gui.dialogue_ypos = 78
-define gui.dialogue_width = 1500
+define gui.dialogue_ypos = 64
+define gui.dialogue_width = 1548
 define gui.dialogue_text_xalign = 0.0
 
 ## Seçim Butonu Ölçüleri (Dokunmatik dostu genişlik/yükseklik)
 define gui.choice_button_width = 1240
 define gui.choice_button_height = None
-define gui.choice_button_text_size = 32
-define gui.choice_spacing = 22
+define gui.choice_button_text_size = 31
+define gui.choice_spacing = 20
 
-## Mobil ("small" varyantı — Android / iOS telefonlar) için büyük, rahat okunur ölçek
+## Mobil ("small" varyantı — Android / iOS telefonlar) için ferah, okunabilir ölçek
 init python:
     if renpy.variant("small"):
-        gui.text_size = 42
-        gui.name_text_size = 44
-        gui.interface_text_size = 38
-        gui.notify_text_size = 32
+        gui.text_size = 35
+        gui.name_text_size = 36
+        gui.interface_text_size = 34
+        gui.notify_text_size = 30
         gui.choice_button_width = 1660
-        gui.choice_button_text_size = 40
-        gui.textbox_height = 355
+        gui.choice_button_text_size = 36
+        gui.textbox_height = 258
         gui.dialogue_xpos = 110
-        gui.dialogue_width = 1700
+        gui.dialogue_width = 1748
         gui.name_xpos = 110

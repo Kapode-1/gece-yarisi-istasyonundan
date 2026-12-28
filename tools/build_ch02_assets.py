@@ -22,8 +22,8 @@ from collections import deque
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-BRAIN = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/6bedb761-dbc3-4fb0-ae2c-50d00a03cfb1")
-ROOT = Path("/home/antigravity/gece-yarisi-istasyonundan")
+BRAIN = Path(os.environ.get("MS_ARTIFACTS_DIR", str(Path(__file__).resolve().parent.parent / "artifacts")))
+ROOT = Path(__file__).resolve().parent.parent
 GAME = ROOT / "game"
 BG_DIR = GAME / "images" / "bg"
 CHAR_DIR = GAME / "images" / "characters"
@@ -417,9 +417,10 @@ def build_ch02_props():
     d.rectangle([606, 222, 676, 294], fill=b_main, outline=b_sh, width=3)
     d.rectangle([626, 254, 654, 296], fill=(14, 10, 24, 255))
     d.rectangle([636, 228, 646, 248], fill=(14, 10, 24, 255))
-    # Callout annotations
-    d.text((W // 2, 54), "KEMAL'İN VERDİĞİ ARŞİV ALT RAF ANAHTARI", fill=(244, 208, 138, 255), font=font("LabelMono.ttf", 19), anchor="mm")
-    d.text((W // 2, 358), "KAZIMA İZİ: “R.U. 17” — Gar mührü değil, Saat Ustası Rıfat Usta'nın baş harfleri.", fill=(166, 203, 224, 255), font=font("BodySans.ttf", 20), anchor="mm")
+    # Callout annotations (generous >= 36px horizontal margin)
+    d.text((W // 2, 50), "KEMAL'İN VERDİĞİ ARŞİV ALT RAF ANAHTARI", fill=(244, 208, 138, 255), font=font("LabelMono.ttf", 18), anchor="mm")
+    d.text((W // 2, 344), "KAZIMA İZİ: “R.U. 17” — Gar idaresinin mührü değil,", fill=(166, 203, 224, 255), font=font("BodySans.ttf", 19), anchor="mm")
+    d.text((W // 2, 372), "Saat Ustası Rıfat Usta'nın özel dolap baş harfleri.", fill=(166, 203, 224, 255), font=font("BodySans.ttf", 19), anchor="mm")
     im = add_grain(im, strength=8, seed=103)
     im.save(PROPS_DIR / "prop_c2_archive_key.png", "PNG")
 
@@ -442,30 +443,32 @@ def build_ch02_props():
     rad = ImageDraw.Draw(right_area)
     # Jagged torn stub polygon
     rng = random.Random(17)
-    stub_pts = [(0, 0), (118, 0)]
+    stub_pts = [(0, 0), (114, 0)]
     for yy in range(14, 356, 16):
-        stub_pts.append((102 + rng.randint(-12, 18), yy))
-    stub_pts.extend([(110, 356), (0, 356)])
+        stub_pts.append((98 + rng.randint(-10, 14), yy))
+    stub_pts.extend([(106, 356), (0, 356)])
     rad.polygon(stub_pts, fill=(224, 210, 178, 255), outline=(146, 128, 98, 255))
     # Half-preserved oval crimson-violet stamp clipped across the torn edge!
     stamp_layer = Image.new("RGBA", (390, 356), (0, 0, 0, 0))
     std = ImageDraw.Draw(stamp_layer)
     sc = (128, 44, 96, 235)
-    std.ellipse([36, 110, 216, 224], outline=sc, width=4)
-    std.ellipse([44, 118, 208, 216], outline=sc, width=1)
-    std.text((126, 148), "GİZLİ TASNİF", fill=sc, font=font("LabelMono.ttf", 15), anchor="mm")
-    std.text((126, 176), "GAR ŞEFİ", fill=sc, font=font("DisplaySerif-Bold.ttf", 20), anchor="mm")
+    std.ellipse([32, 110, 212, 224], outline=sc, width=4)
+    std.ellipse([40, 118, 204, 216], outline=sc, width=1)
+    std.text((122, 148), "GİZLİ TASNİF", fill=sc, font=font("LabelMono.ttf", 15), anchor="mm")
+    std.text((122, 176), "GAR ŞEFİ", fill=sc, font=font("DisplaySerif-Bold.ttf", 20), anchor="mm")
     # Clip stamp to stub polygon
     stub_mask = Image.new("L", (390, 356), 0)
     ImageDraw.Draw(stub_mask).polygon(stub_pts, fill=255)
     stamp_layer.putalpha(ImageChops.darker(stamp_layer.getchannel("A"), stub_mask))
     right_area = Image.alpha_composite(right_area, stamp_layer)
     rad = ImageDraw.Draw(right_area)
-    rad.text((142, 92), "← SAYFA KÖKTEN YIRTILMIŞ", fill=(244, 208, 138, 255), font=font("LabelMono.ttf", 14))
-    rad.text((142, 130), "Dikiş payında yalnızca", fill=(210, 204, 226, 255), font=font("BodySans.ttf", 17))
-    rad.text((142, 156), "eski gar şefinin mor", fill=(210, 204, 226, 255), font=font("BodySans.ttf", 17))
-    rad.text((142, 182), "“GİZLİ TASNİF” mührünün", fill=(224, 132, 164, 255), font=font("BodySans-Bold.ttf", 16))
-    rad.text((142, 208), "sol yarısı kalmış.", fill=(210, 204, 226, 255), font=font("BodySans.ttf", 17))
+    rad.text((132, 82), "← SAYFA KÖKTEN", fill=(244, 208, 138, 255), font=font("LabelMono.ttf", 14))
+    rad.text((150, 102), "YIRTILMIŞ", fill=(244, 208, 138, 255), font=font("LabelMono.ttf", 14))
+    rad.text((132, 138), "Dikiş payında yalnızca", fill=(210, 204, 226, 255), font=font("BodySans.ttf", 16))
+    rad.text((132, 164), "eski gar şefinin mor", fill=(210, 204, 226, 255), font=font("BodySans.ttf", 16))
+    rad.text((132, 190), "“GİZLİ TASNİF”", fill=(224, 132, 164, 255), font=font("BodySans-Bold.ttf", 16))
+    rad.text((132, 216), "mührünün sol yarısı", fill=(210, 204, 226, 255), font=font("BodySans.ttf", 16))
+    rad.text((132, 242), "kalmış.", fill=(210, 204, 226, 255), font=font("BodySans.ttf", 16))
 
     im.alpha_composite(left_p, (34, 32))
     im.alpha_composite(right_area, (422, 32))

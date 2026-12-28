@@ -7,12 +7,13 @@
 label c2_s05b_lower_archive:
     $ ms_set_scene_meta("c2_s05b_lower_archive", "21:20 / KİLİTLİ ALT RAF", "Kilitli Alt Raf")
     $ ms_play_sfx("door_open")
-    $ ms_play_music(None)
+    $ ms_play_ambient("rain_loop")
+    $ ms_play_music("mystery_tension")
 
     scene bg archive_room with mist_fade
     show fx amber_aura
-    show deniz at ms_left("deniz") with dissolve
-    show kemal guilty at ms_right("kemal") with dissolve
+    show deniz neutral at ms_enter_left("deniz")
+    show kemal guilty at ms_enter_right("kemal")
 
     narrator "Arşiv odası gece olunca daha dar görünüyor."
     narrator "Pirinç masa lambasının sıcak ışığı tozlu ciltlerin sırtında altın çizgiler bırakıyor; pencerenin dışında yağmur ince ince camı tıklatıyor."
@@ -28,7 +29,9 @@ label c2_s05b_lower_archive:
     else:
         kemal "Rıfat Usta istifa ettiği sabah anahtarı bana bırakıp 'bir gün biri sorarsa göster' demişti."
     deniz "O zaman neden bunca yıl kimseye göstermediniz?"
+    show kemal guilty at ms_react_sigh("right")
     narrator "Kemal derin bir nefes alıp masanın kenarına yaslanıyor."
+    show kemal guilty at ms_right("kemal")
     kemal "Çünkü o gün gar şefi asıl sayfayı defterden gözümün önünde yırttı."
     kemal "'Sen yeni memursun, başını yakma' dedi. Elim titreyerek süpürgeyi tutup kenara çekildim."
     kemal "Akşam herkes çıkınca da kâğıdın altındaki mavi karbon yaprağını çöpten gizlice alıp buraya kilitledim."
@@ -55,17 +58,19 @@ label c2_s05b_lower_archive:
     ## ETKİLEŞİMLİ İNCELEME: Yırtık Sayfanın Mavi Karbon Kopyası
     call screen inspect_scene_screen(
         "c2_s05b_lower_archive",
-        "Kutu açıldı! Masadaki mavi karbon kopyayı bulup 17 yıl önce yırtılan sayfanın aslını oku."
+        "Kutu açıldı! Masadaki mavi karbon kopyayı ve çevresindeki arşiv izlerini inceleyip 17 yıl önce yırtılan sayfanın aslını oku."
     )
 
-    show deniz at ms_left("deniz") with dissolve
+    show deniz tense at ms_left("deniz") with dissolve
     show kemal guilty at ms_right("kemal") with dissolve
 
     $ ms_add_fact("fact_c2_nevin_alive")
     $ ms_add_fact("fact_c2_rifat_gear")
     $ ms_add_fact("fact_c2_chief_coverup")
 
+    show deniz soft at ms_react_shock("left")
     deniz "Kimse kaybolmamış..."
+    show deniz soft at ms_left("deniz")
     deniz "Nevin Hanım arka servis kapısından yürüyüp çıkmış. Rıfat Usta da geçidi kızına bir zarf yetiştirmek için eliyle tutarken kilidi yamultmuş."
     kemal "Ve şef, 'yolcu kayıp' satırının altını boş bırakıp ertesi sabahın sayfasını yırttı."
     kemal "Soruşturma açılmasın, istasyonun adı çıkmasın diye koca bir geceyi yarım bıraktı."
@@ -80,7 +85,9 @@ label c2_s05b_lower_archive:
     if ms_knows("fact_c2_bakery_address"):
         deniz "Nevin Hanım hâlâ bu şehirde, Kemal Bey."
         deniz "Rıhtım Sokak'ta babasının eski saatçi dükkânını işletiyor."
+        show kemal neutral at ms_react_shock("right")
         kemal "Burada mı? Gerçekten burada mı?"
+        show kemal guilty at ms_right("kemal")
         kemal "Bunca yıl gitti, bir daha dönmedi sanıyordum..."
 
     mono "Bir suskunluk başka bir suskunluğu büyütmüş."
@@ -91,15 +98,21 @@ label c2_s05b_lower_archive:
 
         "“O zaman genç bir memurdunuz, Kemal Bey. Ama bu gece o zinciri kırma şansınız hâlâ var.”":
             $ ms_apply_choice("c2_05b_break_cycle", rel_deltas={"kemal": 12}, add_flags=["flag_c2_kemal_redeemed"])
+            show kemal neutral at ms_react_nod("right")
             kemal "Haklısın."
+            show kemal neutral at ms_right("kemal")
             kemal "On yedi yıl geç kaldım ama en azından bu defteri yalanla bırakmayacağım."
 
         "“On yedi yıl önce sustunuz, yedi yıl önce yine sustunuz. Bu kâğıtları saklamak kimseyi korumadı.”":
             $ ms_apply_choice("c2_05b_harsh_truth", rel_deltas={"kemal": -8}, add_flags=["flag_c2_kemal_guilt"])
+            show deniz tense at ms_left("deniz") with dissolve
+            show kemal guilty at ms_react_shiver("right")
             kemal "Korumadı. Sadece benim yükümü ağırlaştırdı."
+            show kemal guilty at ms_right("kemal")
             kemal "Yine de bu gece yarım bırakmayacağım, Deniz."
 
     $ ms_play_sfx("brass_chime")
+    show bg archive_room at ms_cam_tremor
     narrator "Tam o anda tavanın derinliklerinden ağır, tok bir pirinç çan sesi bütün arşivi titretiyor."
     narrator "Masadaki kalemler ve pirinç cetvel hafifçe yerinden oynuyor."
 
@@ -114,14 +127,16 @@ label c2_s05b_lower_archive:
 ## ============================================================================
 label c2_s07b_clockwork_room:
     $ ms_set_scene_meta("c2_s07b_clockwork_room", "00:17 / PERON 01 — ON YEDİNCİ DİŞ", "İhtimal: On Yedinci Diş")
+    $ ms_play_ambient("station_ambience")
+    $ ms_play_music("ambient_theme")
     $ ms_play_sfx("clock_tick")
 
     scene bg platform_1 with flash_amber
     show fx amber_aura
     show fx clockwork_gears
     show fx golden_motes
-    show deniz at ms_left("deniz") with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show deniz neutral at ms_left("deniz") with dissolve
+    show kemal guilty at ms_right("kemal") with dissolve
 
     narrator "Peron 1'in kehribar ışıkları altında garip bir dinginlik var."
     narrator "Yüksek taş kemerlerin üstünde dev, soluk altın renkli bir saat çarkının gölgesi ağır ağır dönüyor — ama her on yedinci dişte takılıp hafifçe geri sıçrıyor."
@@ -162,11 +177,15 @@ label c2_s07b_clockwork_room:
 
         "“Bu gece sadece zarfı değil, defterdeki o yırtık sayfayı da yerine koyalım, Kemal Bey.”":
             $ ms_apply_choice("c2_07b_restore_record", rel_deltas={"kemal": 10})
+            show deniz soft at ms_left("deniz") with dissolve
+            show kemal neutral at ms_react_nod("right")
             kemal "Evet."
+            show kemal neutral at ms_right("kemal")
             kemal "On yedi yıl sonra ilk kez bir şeyi gizlemek yerine kayda geçirelim."
 
         "“Zarfı Nevin Hanım'a ulaştıracağım. Ama bu işin hesabı artık sizin vicdanınızda.”":
             $ ms_apply_choice("c2_07b_take_envelope", rel_deltas={"kemal": -2})
+            show deniz tense at ms_left("deniz") with dissolve
             kemal "Anlıyorum, Deniz."
             kemal "Yeter ki on yedi yıl sonra sahibine ulaşsın."
 

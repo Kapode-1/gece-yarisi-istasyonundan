@@ -22,14 +22,16 @@ label c2_s06_second_chime:
     mono "İstasyon yedi yıl öncesini değil, on yedi yıl önce yarım bırakılmış o ilk geceyi açıyor."
 
     if ch02_route == "eylul":
-        show deniz at ms_left("deniz") with dissolve
-        show nevin at ms_right("nevin") with dissolve
+        show deniz neutral at ms_left("deniz") with dissolve
+        show nevin neutral at ms_right("nevin") with dissolve
         narrator "Ana hole adım attığımızda Peron 2'nin kemeri altından gümüş-camgöbeği bir sis ve rıhtım yağmurunun kokusu süzülüyor."
         narrator "Nevin on yedi yıl sonra ilk kez bu taşın üstünde duruyor."
+        show nevin neutral at ms_react_shiver("right")
         nevin "Aynı ses... Babamın kurduğu çanın sesi bu."
+        show nevin neutral at ms_right("nevin")
         nevin "Peron 2 tarafında ışık var."
         hide deniz with dissolve
-        show eylul at ms_left("eylul") with dissolve
+        show eylul warm at ms_left("eylul") with dissolve
         eylul "İsterseniz kapıda kalabilirsiniz, Nevin Hanım. Zorunda değilsiniz."
         nevin "Hayır, kızım. On yedi yıl kaçtım, bir gece daha kaçmayacağım."
         nevin "Yürüyelim."
@@ -37,8 +39,8 @@ label c2_s06_second_chime:
         jump c2_s07a_possibility_nevin
 
     elif ch02_route == "kemal":
-        show deniz at ms_left("deniz") with dissolve
-        show kemal at ms_right("kemal") with dissolve
+        show deniz neutral at ms_left("deniz") with dissolve
+        show kemal guilty at ms_right("kemal") with dissolve
         narrator "Arşivden ana hole çıktığımızda Peron 1'in kehribar fenerleri normalden iki kat parlak yanıyor."
         narrator "Kapı üstündeki saatin tıkırtısı bütün holün taşlarından yankılanıyor."
         kemal "Peron 1..."
@@ -49,11 +51,13 @@ label c2_s06_second_chime:
         jump c2_s07b_clockwork_room
 
     else:
-        show deniz at ms_left("deniz") with dissolve
-        show arda at ms_right("arda") with dissolve
+        show deniz neutral at ms_left("deniz") with dissolve
+        show arda shocked at ms_right("arda") with dissolve
         narrator "Röle odasından ana hole çıktığımızda başımızın üstündeki mekanik sefer tabelası sert bir takırtıyla dönüyor."
         narrator "Harfler yerine oturduğunda tek bir satır parlıyor: 00:17 — PERON 03 — AÇILMAMIŞ EMANET."
+        show arda excited at ms_react_shock("right")
         arda "Bak, bu kez trenin sadece farları değil, vagonun iç ışıkları da yanık!"
+        show arda excited at ms_right("arda")
         arda "Kapısı da açık!"
         deniz "On yedi yıl önceki beyaz zarf hâlâ o masanın üstünde olmalı."
         arda "Öyleyse yürüyelim, Deniz. Bu kez eşikte durmak yok, içeri bakacağız."
@@ -66,9 +70,10 @@ label c2_s06_second_chime:
 ## ============================================================================
 label c2_s08_the_envelope:
     $ ms_set_scene_meta("c2_s08_the_envelope", "00:17 / ÜÇ PERON KESİŞİMİ", "Açılmamış Zarf")
+    $ ms_play_ambient("rain_loop")
     $ ms_play_music("ambient_theme")
 
-    scene bg last_train with mist_fade
+    scene bg last_train at ms_cam_gentle_zoom with mist_fade
     show fx train_headlights
     show fx midnight_rain
 
@@ -79,19 +84,19 @@ label c2_s08_the_envelope:
     mono "On yedi yıldır bekleyen bu emanetle bu gece ne yapacağım hâlâ benim elimde."
 
     if ch02_route == "eylul":
-        show eylul at ms_left("eylul") with dissolve
-        show nevin at ms_right("nevin") with dissolve
+        show eylul warm at ms_left("eylul") with dissolve
+        show nevin neutral at ms_right("nevin") with dissolve
         nevin "Zarf elimde, Deniz. Ama mührünü kırmadan önce... bu istasyonda kapanması gereken tek şey benim hikâyem değil."
         eylul "Karar senin, Deniz."
         eylul "Nevin Hanım'ın yanında kalıp bu vedayı mı tamamlayalım, yoksa başka bir kapıyı mı açacaksın?"
     elif ch02_route == "kemal":
-        show deniz at ms_left("deniz") with dissolve
-        show kemal at ms_right("kemal") with dissolve
+        show deniz neutral at ms_left("deniz") with dissolve
+        show kemal neutral at ms_right("kemal") with dissolve
         kemal "Karbon kopya da, yedi yıl önceki gerçek rapor da, beyaz zarf da masada."
         kemal "İstersen bu gece defteri resmen düzeltip on yedi yıllık suskunluğu kıralım."
     else:
-        show deniz at ms_left("deniz") with dissolve
-        show arda at ms_right("arda") with dissolve
+        show deniz neutral at ms_left("deniz") with dissolve
+        show arda excited at ms_right("arda") with dissolve
         arda "Zarfı bulduk, Nevin'in yaşadığını da doğruladık."
         arda "Ama Peron 3'teki bilet makinesi az önce yeniden ısındı — bu kez tek bilet için değil gibi duruyor."
 
@@ -133,13 +138,14 @@ label c2_s09_ending_letter:
     $ ms_record_ch02_ending("c2_sahibine_ulasan_zarf")
     $ ms_add_memory("mem_c2_ending_letter")
     $ ms_play_sfx("door_open")
-    $ ms_play_music("ambient_theme")
+    $ ms_play_ambient("rain_loop")
+    $ ms_play_music("warm_memory")
 
     scene bg c2_clockmaker_shop with mist_fade
     show fx amber_aura
     show fx golden_motes
-    show eylul at ms_left("eylul") with dissolve
-    show nevin at ms_right("nevin") with dissolve
+    show eylul warm at ms_left("eylul") with dissolve
+    show nevin neutral at ms_right("nevin") with dissolve
 
     narrator "Rıhtımdaki saatçi atölyesinin sarı masa lambası yeniden yanıyor."
     narrator "Yağmur camda yumuşak bir uğultuya dönmüş; raflardaki onlarca küçük saat düzenli, sakin bir ritimle işliyor."
@@ -155,12 +161,15 @@ label c2_s09_ending_letter:
     narrator "Nevin sessizce okuyor — ve kâğıdı bize doğru çeviriyor."
 
     ## KODLA ÇİZİLMİŞ AÇILMIŞ VEDA MEKTUBU TAM EKRAN KARTI
+    $ ms_play_sfx("page_turn")
     call screen letter_modal()
 
     narrator "Odada bir süre kimse konuşmuyor. Yalnızca duvardaki sarkaçlı saatlerin dingin tik takları duyuluyor."
 
     if ms_has_flag("flag_c2_nevin_softened") or rel_nevin >= 55:
+        show nevin neutral at ms_react_sigh("right")
         nevin "On yedi yıl... Bana kızgın olduğu için o kapıyı kilitledi sanmıştım."
+        show nevin neutral at ms_right("nevin")
         nevin "Oysa sadece gözlerime bakıp yolun açık olsun demek istemiş. Bana bunu ilk sen hatırlattın, Deniz."
     elif ms_has_flag("flag_c2_nevin_guarded"):
         nevin "Atölyede biraz sert konuşmuştun ama... yine de beni o kapıya kadar yürütmeseydin bu mektubu hiç okumayacaktım."
@@ -172,18 +181,19 @@ label c2_s09_ending_letter:
     eylul "Zamanında söylenemeyen bir cümle insanı yıllarca olduğu yerde tutuyor, Nevin Hanım. Bunu en iyi biz biliyoruz."
 
     hide eylul with dissolve
-    show deniz at ms_left("deniz") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
 
     deniz "Artık o saate kızgın bakmanız gerekmiyor, Nevin Hanım."
     nevin "Sizin de öyle, Deniz."
     nevin "Eylül'le birbirinizi yedi yıl sonra yeniden bulmuşsunuz — sakın benim gibi bir cümleyi on yedi yıl ertelemeyin."
 
     $ ms_play_sfx("footsteps")
+    $ ms_play_ambient("morning_harbor")
     scene bg c2_daylight_gate with slow_dissolve
     show fx morning_sunbeams
     show fx golden_motes
-    show deniz at ms_left("deniz") with dissolve
-    show eylul at ms_right("eylul") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
+    show eylul warm at ms_right("eylul") with dissolve
 
     narrator "Atölyeden çıkıp gün ağarırken garın önünden geçtiğimizde, ikimiz de istemsizce kapı üstündeki büyük pirinç saate bakıyoruz."
 
@@ -191,7 +201,9 @@ label c2_s09_ending_letter:
     narrator "Gözlerimin önünde, pirinç yelkovan sert bir tık sesiyle on yedinci çizgiden kurtulup yarım çizgi ileri oynuyor."
     narrator "00:18'e çok yakın — ama tam üstüne basmadan duruyor."
 
+    show eylul warm at ms_react_nod("right")
     eylul "Gördün mü? İlk kez kıpırdadı. Ama hâlâ tam geçmedi."
+    show eylul warm at ms_right("eylul")
     deniz "Çünkü bu istasyonda kapanmayı bekleyen tek hikâye bizimki ve Nevin Hanım'ınki değilmiş."
 
     mono "Sabah ışığı garın taşlarına vururken Eylül elimi tutuyor — yaşayan iki insanın omzundan on yedi yıllık bir yük indi."
@@ -210,21 +222,25 @@ label c2_s09_ending_clock:
     $ ms_record_ch02_ending("c2_kirilan_suskunluk")
     $ ms_add_memory("mem_c2_ending_clock")
     $ ms_play_sfx("door_open")
-    $ ms_play_music("ambient_theme")
+    $ ms_play_ambient("station_ambience")
+    $ ms_play_music("mystery_tension")
 
     scene bg archive_room with mist_fade
     show fx amber_aura
     show fx clockwork_gears
-    show deniz at ms_left("deniz") with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
+    show kemal neutral at ms_right("kemal") with dissolve
 
     narrator "Arşiv masasının başında pirinç lamba sabaha kadar sönmemiş."
     narrator "Kemal, elindeki ince fırça ve zamkla mavi karbon kopyayı on yedi yıl önce yırtılan sayfanın dikiş payına özenle yerleştiriyor."
 
     if ms_has_flag("flag_c2_kemal_redeemed") or rel_kemal >= 55:
+        show kemal neutral at ms_react_sigh("right")
         kemal "Yıllarca bu defterin eksik sayfasına bakıp başımı çevirdim. O zinciri kırmama yardım ettiğin için sağ ol, Deniz."
+        show kemal neutral at ms_right("kemal")
         kemal "Şimdi yerine koyunca ne kadar hafiflediğini tarif edemem."
     elif ms_has_flag("flag_c2_kemal_guilt"):
+        show kemal guilty at ms_right("kemal") with dissolve
         kemal "Haklıydın — susmak kimseyi korumadı. Beni affetmeni beklemiyorum."
         kemal "Ama en azından senden sonra bu masaya oturacak kişi yalan bir defter devralmayacak."
     else:
@@ -246,7 +262,9 @@ label c2_s09_ending_clock:
     narrator "Pirinç kasanın iç duvarında, 'R.U. 17' işaretinin çok daha üstünde, garın kuruluş yılından kalma kararmış bir kazıma seçiliyor."
     narrator "1966 — ve yanında yine aynı dört rakam: 00:17."
 
+    show kemal neutral at ms_react_shock("right")
     kemal "Dur bir dakika... Rıfat Usta bu saati daha gençliğinde, istasyonun açıldığı 1966 yılında kurmuş."
+    show kemal neutral at ms_right("kemal")
     kemal "On yedi yıl önceki gece de ilk değilmiş, Deniz."
 
     mono "Bir suskunluk zincirini kırdık."
@@ -266,19 +284,22 @@ label c2_s09_ending_departure:
     $ ms_record_ch02_ending("c2_ikinci_bilet")
     $ ms_add_memory("mem_c2_ending_departure")
     $ ms_play_sfx("distant_train")
+    $ ms_play_ambient("rain_loop")
     $ ms_play_music("ambient_theme")
 
-    scene bg c2_carriage_interior with mist_fade
+    scene bg c2_carriage_interior at ms_cam_train_sway with mist_fade
     show fx train_headlights
-    show deniz at ms_left("deniz") with dissolve
-    show arda at ms_right("arda") with dissolve
+    show deniz neutral at ms_left("deniz") with dissolve
+    show arda excited at ms_right("arda") with dissolve
 
     narrator "Peron 3'teki vagonun kapısına döndüğümüzde bu kez yalnızca tek bir masa değil, bütün koridor sıcak kehribar apliklerle ışıl ışıl yanıyor."
 
     narrator "Peron girişindeki eski gişe makinesi arka arkaya iki net tıkırtı çıkarıyor."
     narrator "Tepsiye yan yana iki adet karton bilet düşüyor."
 
+    show arda shocked at ms_react_shock("right")
     arda "İki bilet!"
+    show arda excited at ms_right("arda")
     arda "Şerit yıllardır boştu, dün gece senin için tek bilet bastı — bu gece iki tane bastı, Deniz!"
 
     narrator "Biletleri avucuma alıyorum. İkisinde de kalkış saati 00:17, peron bilgisi PERON 03."
@@ -289,9 +310,11 @@ label c2_s09_ending_departure:
         arda "Vagonda verdiğin sözü unutmadım: sabah ilk iş beyaz zarfı Nevin Hanım'a verelim."
         arda "Sonra... gece 00:17'de bu iki biletle o kapıdan içeri adım atmaya var mısın?"
     else:
+        show arda neutral at ms_right("arda") with dissolve
         arda "Ne yalan söyleyeyim, biraz ürküyorum."
         arda "Ama bu istasyonun kurulduğu günden beri sakladığı şeyi görmeden de uyuyamayacağım."
 
+    show deniz soft at ms_left("deniz") with dissolve
     deniz "Sabah Nevin Hanım'a babasının zarfını teslim edeceğiz."
     deniz "Eylül'e de tek bir yalan söylemeden anlatacağım. Sonra Peron 3'ün nereye çıktığını birlikte göreceğiz, Arda."
 

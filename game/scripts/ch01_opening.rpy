@@ -10,7 +10,7 @@ label s01_rainy_city:
     $ ms_play_ambient("rain_loop")
     $ ms_play_music(None)
 
-    scene bg rainy_city with mist_fade
+    scene bg rainy_city at ms_cam_pan_slow(24) with mist_fade
     show fx midnight_rain
     show fx wind_gusts
 
@@ -27,6 +27,7 @@ label s01_rainy_city:
     narrator "Telefonun ekranı bileğimdeki saati doğruluyor: 00:14. Kaldırımın kenarında duruyorum. Yağmur yakamdan içeri sızmaya başlıyor."
 
     $ ms_play_sfx("distant_train")
+    show bg rainy_city at ms_cam_tremor
     narrator "Tam geri dönecekken, şehrin alt tarafından, ıslak rayların üstünden boğuk ve uzun bir tren düdüğü yükseliyor."
 
     mono "Bir dakika. Son tren çoktan kalkmış olmalıydı."
@@ -94,8 +95,8 @@ label s02_station_gate:
 
     mono "Sanki ben yedi yıl önce bu kapıdan çıktığım dakika neyse, içeride zaman orada kalmış."
 
-    show deniz at ms_left("deniz") with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show deniz neutral at ms_enter_left("deniz")
+    show kemal neutral at ms_enter_right("kemal")
 
     narrator "Oymalı ahşap gişenin arkasından bir sandalye gıcırtısı geliyor. Kır saçlı, lacivert görevli ceketli bir adam fincanını bırakıp bana bakıyor."
 
@@ -111,14 +112,16 @@ label s02_station_gate:
         "Konuşmayı derinleştirmeden önce giriş holünü dikkatlice tara — üç gizli iz gölgelerin arasında seni bekliyor."
     )
 
-    show deniz at ms_left("deniz") with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show deniz neutral at ms_left("deniz") with dissolve
+    show kemal neutral at ms_right("kemal") with dissolve
 
     deniz "Saat neden durmuş?"
     kemal "Hangisi?"
     deniz "Kapının üstündeki."
     kemal "O çalışıyor."
+    show deniz tense at ms_react_lean("left")
     deniz "00:17'yi gösteriyor."
+    show deniz tense at ms_left("deniz")
     kemal "Biliyorum."
 
     narrator "Kemal başka bir şey eklemiyor. Önündeki defterin köşesini parmağıyla düzeltiyor; gözlerini benden değil, tam arkamdaki kapıdan kaçırıyor."
@@ -129,8 +132,11 @@ label s02_station_gate:
 
     if ms_knows("fact_no_official_0017"):
         deniz "Çizelgede son tren 23:55 görünüyor. Az önce dışarıdan tren sesi duydum."
+        show kemal guilty at ms_react_nod("right")
         kemal "Yük hattıdır. Ya da yağmurlu gecelerde rüzgâr eski demir köprüden ses taşır. Çizelgede olmayan tren kalkmaz."
+        show kemal neutral at ms_right("kemal")
 
+    show deniz neutral at ms_left("deniz") with dissolve
     kemal "Birini mi bekliyorsun, yoksa sadece yağmurdan mı kaçtın?"
 
     menu:
@@ -145,7 +151,9 @@ label s02_station_gate:
 
         "“Sadece biraz bekleyip çıkacağım.”":
             $ ms_apply_choice("c02_keep_short")
+            show kemal neutral at ms_react_nod("right")
             kemal "Nasıl istersen. Bekleme salonu açık. Ama peron kapılarına fazla yaklaşma, zemin kaygan."
+            show kemal neutral at ms_right("kemal")
 
     $ ms_play_sfx("footsteps")
     hide deniz with dissolve
@@ -162,19 +170,21 @@ label s02_station_gate:
 ## ============================================================================
 label s03_eylul_reunion:
     $ ms_set_scene_meta("s03_eylul_reunion", "00:17 / ANA SALON", "Eylül")
+    $ ms_play_ambient("rain_loop")
     $ ms_play_music("ambient_theme")
 
     scene bg waiting_hall with mist_fade
     show fx moonlight_beams
-    show deniz at ms_left("deniz") with dissolve
-    show eylul at ms_right("eylul") with dissolve
+    show deniz neutral at ms_enter_left("deniz")
+    show eylul neutral at ms_enter_right("eylul")
 
     narrator "Eylül, yüksek gotik pencerenin önünde ellerini trençkotunun cebine sokmuş duruyor. Ayak sesimi duyunca başını yavaşça çeviriyor."
     show eylul hurt at ms_react_shock("right")
     narrator "Çok kısa bir an nefesi kesilir gibi oluyor — sonra hemen eski sakin duruşuna çekiliyor; sanki gerçekten burada olup olmadığımı tartıyor."
-    show eylul at ms_right("eylul")
+    show eylul neutral at ms_right("eylul")
 
     eylul "Deniz."
+    show deniz soft at ms_left("deniz") with dissolve
     deniz "Eylül."
 
     narrator "Pencereden düşen gümüş ay ışığında yüzü yedi yıl öncesinden biraz daha durgun görünüyor. Saçının şakağına düşen tutamını alışkanlıkla kulağının arkasına itiyor."
@@ -187,8 +197,8 @@ label s03_eylul_reunion:
 
     scene bg waiting_hall with flashback_in
     show fx moonlight_beams
-    show deniz at ms_left("deniz") with dissolve
-    show eylul at ms_right("eylul") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
+    show eylul neutral at ms_right("eylul") with dissolve
 
     narrator "İki ismin arasına yedi yılın sessizliği düşüyor. Ne sarılacak kadar yakınız ne de yabancı gibi selamlaşıp geçecek kadar uzak."
 
@@ -205,13 +215,16 @@ label s03_eylul_reunion:
 
         "“Seni görmek istedim.”":
             $ ms_apply_choice("c03_wanted_to_see", rel_deltas={"eylul": 10})
+            show eylul warm at ms_react_sigh("right")
             narrator "Eylül bakışını pencereye çeviriyor. Çenesindeki gerginlik çok az, neredeyse fark edilmeyecek kadar çözülüyor."
+            show eylul warm at ms_right("eylul")
             eylul "Bunu söylemek için biraz geç kalmadın mı?"
             deniz "Kaldım. İnkar etmiyorum."
             eylul "...En azından bahane uydurmadın. Bu da bir şey."
 
         "“Bir şey öğrenmem gerekiyor.”":
             $ ms_apply_choice("c03_need_answers", rel_deltas={"eylul": -2, "arda": 3})
+            show deniz tense at ms_left("deniz") with dissolve
             show eylul hurt at ms_right("eylul") with dissolve
             eylul "Yedi yıl sonra hâlâ kafanda çözülmemiş bir hesap mı var?"
             deniz "Hesap değil. Sadece o geceye dair taşlar yerine oturmuyor."
@@ -219,8 +232,10 @@ label s03_eylul_reunion:
 
         "“Buraya gelmemeliydim.”":
             $ ms_apply_choice("c03_shouldnt_come", rel_deltas={"eylul": -8})
-            show eylul hurt at ms_right("eylul") with dissolve
+            show deniz tense at ms_left("deniz") with dissolve
+            show eylul hurt at ms_react_shiver("right")
             eylul "Bence de. İkimiz için de daha kolay olurdu."
+            show eylul hurt at ms_right("eylul")
             narrator "Sözleri keskin ama gözleri hemen kaçmıyor. Sanki gitmemi istiyor ama gerçekten gidersem yine aynı şey olacakmış gibi duruyor."
             deniz "Eski alışkanlık işte. Konuşmadan önce kapıyı aramak."
 
@@ -228,7 +243,7 @@ label s03_eylul_reunion:
     deniz "Soracaktım. Ama cevabı duymaya hazır mıyım bilmedim."
 
     if rel_eylul >= 55:
-        show eylul at ms_right("eylul") with dissolve
+        show eylul warm at ms_right("eylul") with dissolve
         eylul "Bazen yağmur yağınca buradan geçiyorum. Eskisi kadar kalabalık değil. Ve hâlâ kahveyi şekersiz içiyorsun, değil mi? Ceketinin cebindeki karton bardak kokusundan belli."
     else:
         show eylul hurt at ms_right("eylul") with dissolve
@@ -241,8 +256,11 @@ label s03_eylul_reunion:
 
             "Eski bileti çıkarıp göster: “O geceki bilet hâlâ cebimde. Üstünde Peron 2 yazıyor.”":
                 $ ms_apply_choice("c03_show_ticket", rel_deltas={"eylul": 8}, add_flags=["flag_showed_ticket_eylul"])
+                show eylul hurt at ms_react_shock("right")
                 narrator "Eylül'ün bakışı elimdeki solmuş karton parçasına kilitleniyor. İlk kez o kontrollü sakinliği gerçekten sarsılıyor."
+                show eylul neutral at ms_right("eylul")
                 eylul "Bunu... yedi yıldır sakladın mı?"
+                show deniz soft at ms_left("deniz") with dissolve
                 deniz "Atamadım. Ama üstünde Peron 2 yazdığını daha bu gece fark ettim. Ben Peron 1'de beklemiştim."
                 eylul "Peron 2... Deniz, ben birazdan eski bekleme salonuna geçeceğim. İstersen konuşabiliriz. Ama acele etme."
 
@@ -266,37 +284,41 @@ label s03_eylul_reunion:
 ## ============================================================================
 label s04_missing_record:
     $ ms_set_scene_meta("s04_missing_record", "00:17 / DANIŞMA BANKOSU", "Eksik Kayıt")
-    $ ms_play_music(None)
+    $ ms_play_ambient("station_ambience")
+    $ ms_play_music("mystery_tension")
 
     scene bg waiting_hall with slow_dissolve
-    show deniz at ms_left("deniz") with dissolve
-    show arda at ms_right("arda") with dissolve
+    show deniz neutral at ms_left("deniz") with dissolve
+    show arda excited at ms_enter_right("arda")
 
     narrator "Danışma bankosunun önünde yirmili yaşlarının ortasında, boynunda eski tip personel kartı asılı bir genç elindeki kâğıt dökümü Kemal'e uzatıyor."
 
     arda "Kemal abi, eski dijital arşivi onarırken çıktı. Yedi yıl önceki geceye ait sefer kaydıyla sabah bakım raporunun saatleri birbirini tutmuyor."
 
     hide arda with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show kemal neutral at ms_right("kemal") with dissolve
     kemal "Eski sistem, Arda. Elektrik dalgalanmasında saat kayması olur. Kaç kere söyledim, kapanmış defterleri kurcalama."
 
     hide kemal with dissolve
-    show arda at ms_right("arda") with dissolve
+    show arda excited at ms_react_lean("right")
     arda "Elektrik dalgalanması kâğıt rapordaki imzanın üstündeki saati değiştirmez ama. Biri sonradan düzeltmiş gibi duruyor."
+    show arda excited at ms_right("arda")
 
     hide arda with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show kemal guilty at ms_right("kemal") with dissolve
     narrator "Kemal beni fark edince bir an susuyor. Bakışı sertleşmiyor ama omuzları hafifçe geriliyor."
     kemal "Misafirimiz var, Arda. Bu konuyu yarın gündüz konuşuruz."
 
     hide kemal with dissolve
-    show arda at ms_right("arda") with dissolve
+    show arda neutral at ms_right("arda") with dissolve
     arda "Kusura bakmayın, böldüm galiba. Ben Arda, gece teknik bakım. Siz de son treni mi bekliyorsunuz?"
 
     if ms_knows("fact_no_official_0017"):
         $ ms_apply_choice("c04_auto_timetable_arda", rel_deltas={"arda": 5})
         deniz "Çizelgede son tren 23:55 yazıyor. Ama demin dışarıdan tren sesi geldi."
+        show arda excited at ms_react_nod("right")
         arda "Bakın, tam da bundan bahsediyorum. Çizelge boş, saat 00:17'de takılı, kayıtlar birbirini tutmuyor — sonra ben abartıyormuşum."
+        show arda excited at ms_right("arda")
     else:
         deniz "Az önce yedi yıl önceki geceden bahsediyordunuz. Hangi kayıt tutmuyor?"
         arda "Sefer saatleriyle bakım raporu arasında garip bir boşluk var. Özellikle gece 00:17 civarı."
@@ -306,12 +328,12 @@ label s04_missing_record:
         deniz "Kapının üstündeki saat de 00:17'de takılı. İçeriden tıkırtı geliyor ama ilerlemiyor."
 
     hide arda with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show kemal neutral at ms_right("kemal") with dissolve
     kemal "Arşiv odasını kilitlemem lazım. Arda, sen de kontrol odasına dön, panoları boş bırakma."
 
     $ ms_play_sfx("footsteps")
     hide kemal with dissolve
-    show arda at ms_right("arda") with dissolve
+    show arda excited at ms_right("arda") with dissolve
     narrator "Kemal anahtarlığını alıp karanlık koridorun solundaki arşiv odasına doğru yöneliyor. Arda ise elindeki çıktıyı sallayıp üst kata çıkan merdivene bakıyor."
 
     arda "Kontrol odasında ilginç bir şey buldum. Gerçekten merak ediyorsanız yukarı gelin; Kemal abi inmeden bakmış oluruz."

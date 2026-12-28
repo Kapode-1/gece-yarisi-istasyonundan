@@ -1,5 +1,31 @@
 # Değişiklik Günlüğü (CHANGELOG)
 
+## `v1.3.0-season1` — 2026-12-28 (Kapsamlı Kalite, Görsel, Ses, Bulmaca & Animasyon Revizyonu)
+
+### Kod, Rollback, Kronoloji & Altyapı
+- **Taşınabilir Araçlar & CI:** `tools/` altındaki tüm 10 Python betiğinden sabit dosya yolları kaldırıldı (`Path(__file__).resolve().parent.parent`); `.github/workflows/build-rc.yml` içindeki geçici symlink hilesi temizlendi.
+- **Karakter Çakışma & Kronoloji Düzeltmeleri:** Bölüm 03 `c3_s03_the_five_at_midnight` sahnesinde Kemal'in Deniz'in üstüne binmesi giderildi; Rasim Usta'nın yaşı ve 1966–1967 altmış yıllık zaman çizelgesi `docs/CANON_TIMELINE.md` ile tam hizalandı.
+- **Rollback, Android Kalıcılık & `F1` Yardım:** `active_speaker_tag` rollback-uyumlu `default` değişkenine alındı; `persistent` kayıtları Android için anında `renpy.save_persistent()` ile yazılıyor; 30+ dinamik `text` bileşenine `substitute False` koruması ve PC `F1` için temalı `screen help():` eklendi.
+
+### Diyalog Kutusu, Karakter Kadrajı & Arayüz
+- **Ferah Diyalog Kutusu & Göğüs/Bel Kadrajı:** Diyalog kutusu PC'de `225 px`, mobilde `258 px` yüksekliğe indirildi; tüm karakter portrelerinin üstündeki 220–275 px boş şeffaf alan kırpılıp göz hizası eşitlendi (PC ve mobilde karakterlerin %70–80'i net görünür).
+- **UI Alpha Düzeltmeleri & Mobil Uyum:** `panel_dialogue.png`, `btn_choice_hover.png` ve `fx_flashback_frame.png` üzerindeki şeffaf şerit hataları `Image.alpha_composite` ile giderildi; `preferences`, `endings_gallery` ve `memories_gallery` ekranlarına mobil (`small`/`touch`) ölçekleme eklendi; keşfedilmemiş inceleme noktaları yumuşak nabız animasyonlu ve tüm hotspotlar `y ≤ 660` güvenli bölgesinde.
+
+### Yüksek Çözünürlüklü Arka Planlar, Yeni İfadeler, Proplar & Android
+- **Keskin Tekil 16:9 Arka Planlar:** Bulanık ve aşırı `UnsharpMask` yemiş sahneler (özellikle gerçek gündüz `bg_c2_daylight_gate`, `bg_c3_coastal_pier`, `bg_last_train`, `bg_platform_3`, `bg_c3_clock_tower` ve diğer bulanık sahneler) tekil tam kadraj 16:9 yüksek çözünürlüklü WebP olarak yenilendi.
+- **Yeni Karakter İfadeleri & Proplar:** `deniz_tense`, `deniz_soft`, `arda_excited`, `arda_shocked`, `rasim_warm`, `eylul_warm` ifadeleri eklendi; 6 kusurlu prop (`prop_c3_spur_map`, `prop_c2_station_seal`, `prop_c2_archive_key`, `prop_clock_dial*.png`, `prop_c3_escapement_pin`, `prop_c3_two_tickets`), `android-presplash.jpg` ve şeffaf `android-icon_foreground.png` düzeltildi.
+
+### Ses Paketi, 4 Yeni Bulmaca & Sinematik Animasyonlar
+- **17 / 17 Mastering'li `.ogg` Paketi (44.1 kHz Stereo):** Rahatsız edici anons çanı, karanlık şafak piyanosu ve dengesiz ortamlar değiştirildi; `mystery_tension.ogg`, `warm_memory.ogg` ve 3 arayüz efekti (`ui_click`, `page_turn`, `puzzle_success`) eklendi.
+- **4 Yeni Özgün Mini Bulmaca & Zenginleştirilmiş İnceleme:** `puzzle_contradiction_match`, `puzzle_signal_tuner`, `puzzle_gear_align` ve `puzzle_switch_levers` tüm rotalara dengeli biçimde dağıtıldı; her inceleme sahnesi 2–3 anlamlı noktaya çıkarıldı.
+- **Sinematik Hareketler:** Giriş/çıkış kaydırma transformları, 35–45 kilit satıra yayılan tepki animasyonları, kamera pan/titreme efektleri, hatasız dönen arka plan çarkı ve ATL ekran geçişleri eklendi.
+
+## `v1.2.0-season1-rc1` — 2026-12-27 (Dalga 1–3 Kalite Revizyonu & RC1 Ön Sürümü)
+
+- **Dalga 1 (Ses, Arayüz & Rollback):** 12 ses dosyası LUFS/peak mastering, lisans künyesi ekranı, mobil HUD *Geri Al* düğmesi, kayıt yuvası metaverisi/silme, Bölüm 03 çift final seçeneği düzeltmesi.
+- **Dalga 2 (Sanat Yönetimi & Performans):** Saat tutarlılığı (`00:17`), portre ölçek hizalaması, ilk duygu ifadeleri (`eylul_hurt`, `kemal_guilty`, `nevin_stern`), 960×540 FX doku bellek optimizasyonu.
+- **Dalga 3 (Anlatı, Dallanma & Bulmaca):** `CANON_TIMELINE.md`, 74 bayrak denetimi, `rel_rasim` entegrasyonu, Bölüm 2 şifresinin `2009` olarak özgünleştirilmesi, `known_facts` sızıntı koruması.
+
 ## `v1.1.0-season1` — 2026-12-27 (Canlı Test Düzeltmeleri, 12/12 Gerçek Ses Paketi & Sinematik Yükseltme)
 
 ### Kritik Hata Düzeltmeleri
@@ -15,7 +41,7 @@
 ### Oynanış, Bulmaca, Flashback & Arayüz İyileştirmeleri
 - **Diyalog Kutusu Hizalama:** `screen say` içindeki konuşma metni dikey olarak dengeli biçimde ortalandı (`yalign 0.5`), isim etiketi üst kenara temizce sabitlendi.
 - **Gizemli Arama Modu (`inspect_scene_screen`):** İncelenecek nesnelerin isimleri artık baştan açıkça gösterilmiyor; sahne üzerinde hafif parıltı noktaları olarak gizleniyor. İstenirse alttaki **"İpucu Göster"** düğmesiyle açılabiliyor.
-- **3 Etkileşimli Pirinç Kilit Bulmacası (`puzzle_dial_lock`):** B1 Arşiv mandalı (`0017`), B2 Rıfat Usta'nın alt raf kilidi (`0017`) ve B3 Mimar Halit Bey'in ozalit sandığı (`1966`) için 4 haneli pirinç kadran bulmacaları eklendi.
+- **3 Etkileşimli Pirinç Kilit Bulmacası (`puzzle_dial_lock`):** B1 Arşiv mandalı (`0017`), B2 Rıfat Usta'nın alt raf kilidi (`2009` — v1.2.0'da güncellendi) ve B3 Mimar Halit Bey'in ozalit sandığı (`1966`) için 4 haneli pirinç kadran bulmacaları eklendi.
 - **Tam Ekran Belge / Fotoğraf / Mektup Görüntüleyici (`prop_lightbox`):** İnceleme panelinde ve *Bilet & Notlar* defterinde herhangi bir belge, bilet, fotoğraf ya da mektup görseline tıklayarak tam ekran yakınlaştırma açılabiliyor.
 - **Görsel Flashback Sahneleri:** Eylül (7 yıl önce) ve Nevin (17 yıl önce) geçmişi anlatırken `fx flashback_frame` sinematik anı kesitleri devreye giriyor.
 - **Canlı Saat Geçiş Ara Sahneleri (`clock_transition_cutscene`):** `00:16 → 00:17` istasyon girişi ve `00:18 → 00:19` şafak dönüşümü canlı animasyonlu saat ara sahnesiyle açılıyor.

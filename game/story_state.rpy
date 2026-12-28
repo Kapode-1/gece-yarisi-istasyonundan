@@ -46,6 +46,13 @@ default puzzle_d2 = 0
 default puzzle_d3 = 0
 default puzzle_attempts = 0
 default puzzle_feedback = ""
+default puzzle_match_sel = []
+default puzzle_sig_freq = 4
+default puzzle_sig_phase = 2
+default puzzle_sig_gain = 3
+default puzzle_gear_tooth = 0
+default puzzle_gear_pin = 0
+default puzzle_levers = [False, False, False, False]
 
 ## Kalıcı Açılan Sonlar & Hatıralar Galerisi (Tüm Sezon 1 oynayışları boyunca hatırlanır)
 default persistent.unlocked_endings = []
@@ -465,7 +472,7 @@ init -5 python:
                 ],
                 "clues": ["clue_old_ticket"],
                 "facts": ["fact_ticket_platform_2"],
-                "sfx": None,
+                "sfx": "page_turn",
             },
             {
                 "id": "hs_timetable",
@@ -483,7 +490,7 @@ init -5 python:
                 ],
                 "clues": ["clue_timetable_gap"],
                 "facts": ["fact_no_official_0017"],
-                "sfx": None,
+                "sfx": "page_turn",
             },
         ],
         "s05a_old_waiting_hall": [
@@ -492,7 +499,7 @@ init -5 python:
                 "label": "Eylül'ün Defterindeki Solmuş Fotoğraf",
                 "short": "Solmuş Fotoğraf",
                 "x": 960,
-                "y": 640,
+                "y": 620,
                 "accent": "amber",
                 "prop_image": "images/props/prop_waiting_photo.png",
                 "lines": [
@@ -504,7 +511,39 @@ init -5 python:
                 "clues": ["clue_waiting_room_photo"],
                 "facts": ["fact_eylul_came", "fact_gate_malfunction"],
                 "memories": ["mem_eylul_photo_note"],
-                "sfx": None,
+                "sfx": "page_turn",
+            },
+            {
+                "id": "hs_waiting_bench_carving",
+                "label": "Meşe Bankın Kolçağındaki Eski Kalem İzi",
+                "short": "Meşe Bank İzi",
+                "x": 420,
+                "y": 595,
+                "accent": "cyan",
+                "prop_image": None,
+                "lines": [
+                    "Eylül'ün yıllarca oturduğu pencere kenarı bankının kolçağında silik bir çentik ve altında iki soluk harf seçiliyor: D & E.",
+                    "Yağmur camdan süzülürken sokak feneri tam bu ahşap köşeye vuruyor — yedi yıl önce vedalaşmayı planladığımız yer tam burasıydı.",
+                ],
+                "clues": [],
+                "facts": [],
+                "sfx": "ui_click",
+            },
+            {
+                "id": "hs_waiting_rain_window",
+                "label": "Yağmurlu Kemer Penceresinden Güney Geçidi",
+                "short": "Güney Geçidi Görünümü",
+                "x": 1480,
+                "y": 430,
+                "accent": "cyan",
+                "prop_image": None,
+                "lines": [
+                    "Islak camın ardından baktığımda Peron 1 ile Peron 2'yi birbirine bağlayan eski taş geçidin demir kepengi buradan bile görünüyor.",
+                    "O gece kepenk inikse, Eylül'ün Peron 1'e yetişmek için tüm üst köprüyü dolaşması gerekirdi — en az beş dakikalık bir yol.",
+                ],
+                "clues": [],
+                "facts": [],
+                "sfx": "ui_click",
             },
         ],
         "s05b_archive_room": [
@@ -513,7 +552,7 @@ init -5 python:
                 "label": "Yedi Yıl Önceki Sefer & Bakım Klasörü",
                 "short": "Sefer & Bakım Klasörü",
                 "x": 850,
-                "y": 730,
+                "y": 635,
                 "accent": "amber",
                 "prop_image": "images/props/prop_archive_ledger.png",
                 "lines": [
@@ -525,7 +564,23 @@ init -5 python:
                 "clues": ["clue_altered_log"],
                 "facts": ["fact_log_tampered", "fact_gate_malfunction"],
                 "memories": ["mem_altered_timestamp"],
-                "sfx": None,
+                "sfx": "page_turn",
+            },
+            {
+                "id": "hs_archive_padlock_drawer",
+                "label": "Masanın Altındaki Pirinç Asma Kilitli Çekmece",
+                "short": "Pirinç Kilitli Çekmece",
+                "x": 450,
+                "y": 585,
+                "accent": "amber",
+                "prop_image": None,
+                "lines": [
+                    "Arşiv masasının alt dolabında dört haneli eski bir pirinç şifre kilidi takılı. Kulpun üstündeki toz taze parmak iziyle silinmiş.",
+                    "Kemal bu dolabı yalnızca yedi yıl önce değil, daha yakın zamanlarda da açıp kapatmış — içinden eski sarı duyuru kâğıdı çıkmak üzere.",
+                ],
+                "clues": [],
+                "facts": [],
+                "sfx": "clock_tick",
             },
         ],
         "s05c_control_room": [
@@ -534,7 +589,7 @@ init -5 python:
                 "label": "Anons Konsolu ve Sensör Dökümü",
                 "short": "Kontrol Paneli",
                 "x": 1080,
-                "y": 725,
+                "y": 630,
                 "accent": "cyan",
                 "prop_image": "images/props/prop_control_panel.png",
                 "lines": [
@@ -546,7 +601,23 @@ init -5 python:
                 "clues": ["clue_sensor_echo"],
                 "facts": ["fact_gate_malfunction", "fact_station_anomaly", "fact_log_tampered"],
                 "memories": ["mem_sensor_0014"],
-                "sfx": None,
+                "sfx": "ui_click",
+            },
+            {
+                "id": "hs_control_track_board",
+                "label": "Duvardaki Işıklı Hat ve Peron Panosu",
+                "short": "Işıklı Hat Panosu",
+                "x": 1460,
+                "y": 380,
+                "accent": "amber",
+                "prop_image": None,
+                "lines": [
+                    "Duvardaki eski demiryolu şemasında Peron 1 ve Peron 2'nin lambaları sönük; ama en alttaki kâğıt bantla kapatılmış 3. hat ışığı hafifçe titreşiyor.",
+                    "Bandın kenarı yıllar içinde sararmış — sanki istasyon idaresi o hattı haritadan silmiş ama devresini hiç sökmemiş.",
+                ],
+                "clues": [],
+                "facts": [],
+                "sfx": "ui_click",
             },
         ],
 
@@ -557,7 +628,7 @@ init -5 python:
                 "label": "Fırın Peçetesi & Eski Saatçi Kartviziti",
                 "short": "Fırın & Kartvizit",
                 "x": 380,
-                "y": 640,
+                "y": 630,
                 "accent": "amber",
                 "prop_image": "images/props/prop_c2_bakery_note.png",
                 "lines": [
@@ -568,7 +639,7 @@ init -5 python:
                 ],
                 "clues": ["clue_c2_bakery_note"],
                 "facts": ["fact_c2_bakery_address"],
-                "sfx": None,
+                "sfx": "page_turn",
             },
             {
                 "id": "hs_c2_archive_key",
@@ -585,14 +656,14 @@ init -5 python:
                 ],
                 "clues": ["clue_c2_archive_key"],
                 "facts": ["fact_c2_key_initials"],
-                "sfx": None,
+                "sfx": "ui_click",
             },
             {
                 "id": "hs_c2_station_seal",
                 "label": "17 Yıl Önceki Defterin Kopuk Dikiş Payı",
                 "short": "Yırtık Dikiş Payı",
                 "x": 1580,
-                "y": 635,
+                "y": 630,
                 "accent": "cyan",
                 "prop_image": "images/props/prop_c2_station_seal.png",
                 "lines": [
@@ -603,7 +674,7 @@ init -5 python:
                 ],
                 "clues": ["clue_c2_station_seal"],
                 "facts": ["fact_c2_chief_seal"],
-                "sfx": None,
+                "sfx": "page_turn",
             },
         ],
         "c2_s05a_clockmaker_shop": [
@@ -612,7 +683,7 @@ init -5 python:
                 "label": "Nevin'in Tezgâhındaki 60 Dişli Gar Saati Çarkı",
                 "short": "17. Diş Pirinç Çark",
                 "x": 1160,
-                "y": 730,
+                "y": 635,
                 "accent": "amber",
                 "is_live_gear": True,
                 "prop_image": "images/props/prop_c2_brass_gear.png",
@@ -627,6 +698,22 @@ init -5 python:
                 "memories": ["mem_c2_bent_tooth_17"],
                 "sfx": "clock_tick",
             },
+            {
+                "id": "hs_c2_shop_bookpress",
+                "label": "Dökme Demir Cilt Presi & Eski Defter Sırtı",
+                "short": "Cilt Presi",
+                "x": 1460,
+                "y": 540,
+                "accent": "cyan",
+                "prop_image": None,
+                "lines": [
+                    "Tezgâhın sağında Rıfat Usta'dan kalma siyah dökme demir cilt presi duruyor. Yanında istasyon defterlerinin birebir aynı keten dikiş ipi sarılı.",
+                    "Nevin babasının dükkânında hem saatleri hem de garın eski defterlerini onarmış — yırtılan sayfayı ilk bakışta tanıyacak kadar iyi biliyor.",
+                ],
+                "clues": [],
+                "facts": [],
+                "sfx": "ui_click",
+            },
         ],
         "c2_s05b_lower_archive": [
             {
@@ -634,7 +721,7 @@ init -5 python:
                 "label": "Kilitli Alt Raftaki Mavi Karbon Kopya",
                 "short": "Karbon Kopya",
                 "x": 860,
-                "y": 710,
+                "y": 635,
                 "accent": "amber",
                 "prop_image": "images/props/prop_c2_torn_carbon.png",
                 "lines": [
@@ -646,7 +733,23 @@ init -5 python:
                 "clues": ["clue_c2_torn_carbon"],
                 "facts": ["fact_c2_nevin_alive", "fact_c2_rifat_gear", "fact_c2_chief_coverup"],
                 "memories": ["mem_c2_carbon_truth"],
-                "sfx": None,
+                "sfx": "page_turn",
+            },
+            {
+                "id": "hs_c2_archive_2009_tag",
+                "label": "2009 Tarihli Sararmış Vardiya Etiketi",
+                "short": "2009 Vardiya Etiketi",
+                "x": 1320,
+                "y": 460,
+                "accent": "cyan",
+                "prop_image": None,
+                "lines": [
+                    "Üst raftaki deri klasörün sırtında kabartma yaldızla tek bir yıl yazıyor: '2009 — GECE VARDİYASI'.",
+                    "Kemal o yıl hâlâ genç bir memurmuş; eski gar şefinin emrine karşı çıkamadığı gece, on yıl sonra kendi hatasında aynı suskunluğu tekrarlamış.",
+                ],
+                "clues": [],
+                "facts": [],
+                "sfx": "page_turn",
             },
         ],
         "c2_s05c_relay_vault": [
@@ -654,8 +757,8 @@ init -5 python:
                 "id": "hs_c2_relay_drum",
                 "label": "Bakır Anons Tamburu & Röle Konsolu",
                 "short": "Röle & Bakır Tambur",
-                "x": 580,
-                "y": 700,
+                "x": 1240,
+                "y": 620,
                 "accent": "cyan",
                 "prop_image": "images/props/prop_c2_relay_drum.png",
                 "lines": [
@@ -668,6 +771,22 @@ init -5 python:
                 "facts": ["fact_c2_rifat_gear", "fact_c2_manual_override"],
                 "memories": ["mem_c2_drum_voice"],
                 "sfx": "brass_chime",
+            },
+            {
+                "id": "hs_c2_relay_cable_cut",
+                "label": "Kesilmiş Şebeke Kablosu & Bakır Topraklama",
+                "short": "Kesik Şebeke Hattı",
+                "x": 540,
+                "y": 540,
+                "accent": "amber",
+                "prop_image": None,
+                "lines": [
+                    "Taş duvarın kenarındaki kalın siyah ana besleme kablosu yıllar önce kesilip yalıtım bandıyla sarılmış.",
+                    "Yani tamburu döndüren şey şehir elektriği değil; saat kulesinden aşağı uzanan eski pirinç mekanik aktarma şaftı.",
+                ],
+                "clues": [],
+                "facts": [],
+                "sfx": "ui_click",
             },
         ],
 
@@ -689,14 +808,14 @@ init -5 python:
                 ],
                 "clues": ["clue_c3_founding_plaque"],
                 "facts": ["fact_c3_founding_1966"],
-                "sfx": None,
+                "sfx": "ui_click",
             },
             {
                 "id": "hs_c3_two_tickets",
                 "label": "Tezgâhtaki İki Boş Peron 3 Bileti",
                 "short": "İki Boş Bilet",
                 "x": 1460,
-                "y": 740,
+                "y": 640,
                 "accent": "cyan",
                 "prop_image": "images/props/prop_c3_two_tickets.png",
                 "lines": [
@@ -707,14 +826,14 @@ init -5 python:
                 ],
                 "clues": ["clue_c3_two_tickets"],
                 "facts": ["fact_c3_two_tickets_arc"],
-                "sfx": None,
+                "sfx": "page_turn",
             },
             {
                 "id": "hs_c3_spur_map",
                 "label": "Duvara İğnelenmiş 1966 Kıyı Hattı Haritası",
                 "short": "Kıyı Hattı Haritası",
                 "x": 1020,
-                "y": 640,
+                "y": 620,
                 "accent": "amber",
                 "prop_image": "images/props/prop_c3_spur_map.png",
                 "lines": [
@@ -725,7 +844,7 @@ init -5 python:
                 ],
                 "clues": ["clue_c3_spur_map"],
                 "facts": ["fact_c3_coastal_spur"],
-                "sfx": None,
+                "sfx": "page_turn",
             },
         ],
         "c3_s05a_clock_tower": [
@@ -749,14 +868,30 @@ init -5 python:
                 "memories": ["mem_c3_clock_repaired"],
                 "sfx": "clock_tick",
             },
+            {
+                "id": "hs_c3_tower_moon_dial",
+                "label": "Ay Işığıyla Aydınlanan Dev Cam Kadran",
+                "short": "Dev Cam Kadran",
+                "x": 1020,
+                "y": 380,
+                "accent": "cyan",
+                "prop_image": None,
+                "lines": [
+                    "Buzlu cam kadranın arkasından tüm şehir ve kıyı fenerinin uzak ışığı seçiliyor. Yelkovanın gölgesi tam on yedinci çizginin üstünde titriyor.",
+                    "Nevin'in eli çarktan çekildiğinde, bu kule altmış yılın ardından ilk kez sadece mekanik bir saat olarak özgürce akacak.",
+                ],
+                "clues": [],
+                "facts": [],
+                "sfx": "brass_chime",
+            },
         ],
         "c3_s05b_signal_box": [
             {
                 "id": "hs_c3_halit_blueprint",
                 "label": "Mimar Halit Bey'in 1966 Mavi Ozalit Planı",
                 "short": "1966 Ozalit Planı",
-                "x": 960,
-                "y": 650,
+                "x": 1340,
+                "y": 620,
                 "accent": "cyan",
                 "prop_image": "images/props/prop_c3_halit_blueprint.png",
                 "lines": [
@@ -768,7 +903,23 @@ init -5 python:
                 "clues": ["clue_c3_halit_blueprint"],
                 "facts": ["fact_c3_ferry_0017", "fact_c3_coastal_spur", "fact_c3_founding_1966"],
                 "memories": ["mem_c3_halit_blueprint"],
-                "sfx": None,
+                "sfx": "page_turn",
+            },
+            {
+                "id": "hs_c3_signal_levers_row",
+                "label": "1966 Kırmızı-Demir Makas Kolları",
+                "short": "Demir Makas Kolları",
+                "x": 520,
+                "y": 580,
+                "accent": "amber",
+                "prop_image": None,
+                "lines": [
+                    "Zemine cıvatalı ağır dökme demir makas kollarının pirinç plakalarında hâlâ 1966'dan kalma hat numaraları okunuyor: HAT 01, HAT 02, GÜNEY, KIYI.",
+                    "Rasim Usta yağdanlığını hiç eksik etmemiş; demirler altmış yıl sonra bile tek bir gıcırtıyla kımıldamaya hazır.",
+                ],
+                "clues": [],
+                "facts": [],
+                "sfx": "door_open",
             },
         ],
         "c3_s05c_boarding_platform3": [
@@ -776,8 +927,8 @@ init -5 python:
                 "id": "hs_c3_conductor_log",
                 "label": "Vagon Masasındaki Peron 3 Seyir Defteri",
                 "short": "Seyir Defteri",
-                "x": 1560,
-                "y": 760,
+                "x": 1440,
+                "y": 635,
                 "accent": "amber",
                 "prop_image": "images/props/prop_c3_conductor_log.png",
                 "lines": [
@@ -789,7 +940,23 @@ init -5 python:
                 "clues": ["clue_c3_conductor_log"],
                 "facts": ["fact_c3_platform3_purpose", "fact_c3_coastal_spur"],
                 "memories": ["mem_c3_conductor_log"],
-                "sfx": None,
+                "sfx": "page_turn",
+            },
+            {
+                "id": "hs_c3_carriage_window_fog",
+                "label": "Buğulu Vagon Camından Akıp Giden Kıyı Işıkları",
+                "short": "Vagon Penceresi",
+                "x": 760,
+                "y": 460,
+                "accent": "cyan",
+                "prop_image": None,
+                "lines": [
+                    "Maun masanın başındaki sıcak abajurun ışığı camda yansıyor; dışarıda sisli gece rayları yavaş yavaş tuzlu deniz ufkuna yaklaşıyor.",
+                    "Vagonun hafif salınımı korkutucu değil — yıllardır ertelenmiş bir konuşmayı tamamlamaya yetecek kadar dingin.",
+                ],
+                "clues": [],
+                "facts": [],
+                "sfx": "ui_click",
             },
         ],
     }
@@ -1042,24 +1209,39 @@ init -5 python:
     def ms_record_ending(ending_id):
         store.reached_ending = ending_id
         store.ch01_ending = ending_id
+        changed = False
         if ending_id not in persistent.unlocked_endings:
             persistent.unlocked_endings.append(ending_id)
+            changed = True
         if store.active_route and store.active_route not in persistent.completed_routes:
             persistent.completed_routes.append(store.active_route)
+            changed = True
+        if changed and hasattr(renpy, "save_persistent"):
+            renpy.save_persistent()
 
     def ms_record_ch02_ending(ending_id):
         store.ch02_ending = ending_id
+        changed = False
         if ending_id not in persistent.unlocked_ch02_endings:
             persistent.unlocked_ch02_endings.append(ending_id)
+            changed = True
         if store.ch02_route and store.ch02_route not in persistent.completed_ch02_routes:
             persistent.completed_ch02_routes.append(store.ch02_route)
+            changed = True
+        if changed and hasattr(renpy, "save_persistent"):
+            renpy.save_persistent()
 
     def ms_record_ch03_ending(ending_id):
         store.ch03_ending = ending_id
+        changed = False
         if ending_id not in persistent.unlocked_ch03_endings:
             persistent.unlocked_ch03_endings.append(ending_id)
+            changed = True
         if store.ch03_route and store.ch03_route not in persistent.completed_ch03_routes:
             persistent.completed_ch03_routes.append(store.ch03_route)
+            changed = True
+        if changed and hasattr(renpy, "save_persistent"):
+            renpy.save_persistent()
 
     def ms_prepare_ch02_standalone(from_ending):
         """Ana Menüden doğrudan Bölüm 02 açıldığında tutarlı Bölüm 01 devir durumu hazırlar."""
@@ -1188,10 +1370,15 @@ init -5 python:
         "door_open": "audio/door_open.ogg",
         "station_announcement": "audio/station_announcement.ogg",
         "ambient_theme": "audio/ambient_theme.ogg",
+        "mystery_tension": "audio/mystery_tension.ogg",
+        "warm_memory": "audio/warm_memory.ogg",
         "morning_harbor": "audio/morning_harbor.ogg",
         "brass_chime": "audio/brass_chime.ogg",
         "sea_waves": "audio/sea_waves.ogg",
         "dawn_piano": "audio/dawn_piano.ogg",
+        "ui_click": "audio/ui_click.ogg",
+        "page_turn": "audio/page_turn.ogg",
+        "puzzle_success": "audio/puzzle_success.ogg",
     }
 
     def ms_play_music(cue_id, fadein=1.5):
@@ -1233,7 +1420,7 @@ init -5 python:
             return False
 
     ## ------------------------------------------------------------------------
-    ## SES DOSYALARI LİSANS & ATIF KATALOĞU (OYUN İÇİ LİSANS EKRANI İÇİN)
+    ## SES DOSYALARI LİSANS & ATIF KATALOĞU (17 KAYNAK — OYUN İÇİ KÜNYE EKRANI)
     ## ------------------------------------------------------------------------
     AUDIO_LICENSES_CATALOG = [
         {
@@ -1244,17 +1431,37 @@ init -5 python:
             "license": "CC BY 3.0",
             "license_url": "https://creativecommons.org/licenses/by/3.0/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Erik_Satie_Gymnopedie_No_3.ogg",
-            "modifications": "Doğrusal ses seviyesi dengesi (-20 LUFS) ve yumuşak giriş/çıkış geçişi uygulandı.",
+            "modifications": "44.1 kHz Stereo Ogg (-20 LUFS, TP <= -3 dBFS) mastering ve yumuşak geçiş uygulandı.",
         },
         {
             "file": "dawn_piano.ogg",
             "category": "Müzik",
-            "title": "Sonate pour piano n° 14 (Clair de lune)",
-            "author": "Ludwig van Beethoven (Kişisel piyano kaydı — Wikimedia Commons)",
+            "title": "Claude Debussy — Première Arabesque",
+            "author": "Patrizia Prati (Besteci: Claude Debussy)",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Claude_Debussy_-_Premi%C3%A8re_Arabesque_-_Patrizia_Prati.ogg",
+            "modifications": "165 sn şafak piyano döngüsü olarak kırpıldı, 44.1 kHz Stereo (-20 LUFS) dengelendi (CC BY-SA 4.0).",
+        },
+        {
+            "file": "mystery_tension.ogg",
+            "category": "Müzik",
+            "title": "Erik Satie — Gnossienne No. 3",
+            "author": "La Pianista (Besteci: Erik Satie)",
             "license": "Public Domain",
             "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-            "source_url": "https://commons.wikimedia.org/wiki/File:Sonate_Clair_de_lune.ogg",
-            "modifications": "Doğrusal ses seviyesi dengesi (-20.5 LUFS), stereo dönüştürme ve yumuşak geçiş uygulandı.",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Gnossienne_3_(Satie).ogg",
+            "modifications": "44.1 kHz Stereo (-20 LUFS, TP <= -3 dBFS) arşiv/gizem atmosferi için dengelendi.",
+        },
+        {
+            "file": "warm_memory.ogg",
+            "category": "Müzik",
+            "title": "Frédéric Chopin — Nocturne Op. 9 No. 2",
+            "author": "Frank Lévy (Besteci: Frédéric Chopin)",
+            "license": "Public Domain",
+            "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._2_in_E-flat_major,_Op._9_No._2_(Frank_Levy).flac",
+            "modifications": "180 sn duygusal piyano döngüsü, 44.1 kHz Stereo (-20 LUFS, TP <= -3 dBFS) mastering uygulandı.",
         },
         {
             "file": "rain_loop.ogg",
@@ -1264,27 +1471,27 @@ init -5 python:
             "license": "CC BY-SA 4.0",
             "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Sound_of_light_rainfall.ogg",
-            "modifications": "Doğrusal ortam seviyesi dengesi (-26.5 LUFS) ve döngü yumuşatma uygulandı (CC BY-SA 4.0).",
+            "modifications": "44.1 kHz Stereo (-26.5 LUFS) diyalog dostu ortam dengesi uygulandı (CC BY-SA 4.0).",
         },
         {
             "file": "station_ambience.ogg",
             "category": "Ortam",
-            "title": "Voice of train going to Dali Railway Station (Shaanxi)",
-            "author": "A Chinese ID",
-            "license": "CC BY-SA 4.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-            "source_url": "https://commons.wikimedia.org/wiki/File:Voice_of_train_going_to_Dali_Railway_Station_(Shaanxi).ogg",
-            "modifications": "Diyalog uyumu için -27.5 LUFS dengeleme ve 6.5 kHz yumuşatma uygulandı (CC BY-SA 4.0).",
+            "title": "Gece Yarısı Taş Gar Holü Sakin Ambiyansı",
+            "author": "YAMORA Interactive (Özgün Stüdyo Tasarımı)",
+            "license": "CC0 1.0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source_url": "https://github.com/Kapode-1/gece-yarisi-istasyonundan",
+            "modifications": "Boş taş gar holü için 30 sn kesintisiz düşük frekanslı sakin oda uğultusu (-27 LUFS).",
         },
         {
             "file": "morning_harbor.ogg",
             "category": "Ortam",
-            "title": "Birds singing in garden",
-            "author": "ezwa",
+            "title": "Sabah Rıhtımı Sakin Su ve Esinti (Beach sounds türevi)",
+            "author": "Anthropic42 (en.wikipedia) / YAMORA Mastering",
             "license": "Public Domain",
             "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-            "source_url": "https://commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg",
-            "modifications": "Ogg Skeleton veri akışı temizlendi, -26.5 LUFS ortam dengesi uygulandı.",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Beach_sounds_South_Carolina.ogg",
+            "modifications": "2.4 kHz alçak geçiren sabah rıhtımı filtresi ve 32 sn yumuşak döngü (-26.5 LUFS) uygulandı.",
         },
         {
             "file": "sea_waves.ogg",
@@ -1294,7 +1501,17 @@ init -5 python:
             "license": "Public Domain",
             "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Beach_sounds_South_Carolina.ogg",
-            "modifications": "Doğrusal ortam dengesi (-26 LUFS) ve yumuşak döngü geçişi uygulandı.",
+            "modifications": "44.1 kHz Stereo (-26.5 LUFS) ortam dengesi ve yumuşak geçiş uygulandı.",
+        },
+        {
+            "file": "station_announcement.ogg",
+            "category": "Efekt",
+            "title": "Nostaljik 3 Notalı Gar Anons Çanı (G4-B4-D5)",
+            "author": "YAMORA Interactive (Özgün Stüdyo Tasarımı)",
+            "license": "CC0 1.0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source_url": "https://github.com/Kapode-1/gece-yarisi-istasyonundan",
+            "modifications": "Sıcak 3 notalı Avrupa gar gongu ve yumuşak taş hol yankısı (-22 LUFS, 4.2 sn).",
         },
         {
             "file": "distant_train.ogg",
@@ -1304,17 +1521,7 @@ init -5 python:
             "license": "CC BY 4.0",
             "license_url": "https://creativecommons.org/licenses/by/4.0/",
             "source_url": "https://commons.wikimedia.org/wiki/File:WWS_SignallingWhistle.ogg",
-            "modifications": "İlk 3.4 sn düdük kesitine kırpıldı, 4.2 kHz uzaklık filtresi ve -18.5 LUFS dengeleme uygulandı.",
-        },
-        {
-            "file": "station_announcement.ogg",
-            "category": "Efekt",
-            "title": "Streckenläutewerk Kerzers 01",
-            "author": "Beat Winterberger",
-            "license": "CC BY-SA 4.0",
-            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-            "source_url": "https://commons.wikimedia.org/wiki/File:Streckenl%C3%A4utewerk_Kerzers_01.ogg",
-            "modifications": "İlk 5.0 sn çan dizisine kırpıldı, -18 LUFS dengeleme ve çıkış geçişi uygulandı (CC BY-SA 4.0).",
+            "modifications": "3.4 sn uzak düdük kesiti, 44.1 kHz Stereo (-20.5 LUFS, TP <= -3 dBFS) dengelendi.",
         },
         {
             "file": "brass_chime.ogg",
@@ -1324,7 +1531,7 @@ init -5 python:
             "license": "CC BY-SA 4.0",
             "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Bytom_Margaret_church_John_of_Nepomuk_bell_ringing.ogg",
-            "modifications": "5.0 sn çan vuruşuna kırpıldı, doğrusal yükseltme (-18.5 LUFS) ve sönüm geçişi uygulandı (CC BY-SA 4.0).",
+            "modifications": "5.0 sn çan vuruşu, 44.1 kHz Stereo (-20.5 LUFS) dengelendi (CC BY-SA 4.0).",
         },
         {
             "file": "clock_tick.ogg",
@@ -1334,7 +1541,7 @@ init -5 python:
             "license": "CC0 1.0",
             "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Clock_(tic_tac).ogg",
-            "modifications": "1.9 sn'lik temiz iki tık kesitine kırpıldı, -21 LUFS dengeleme uygulandı.",
+            "modifications": "1.9 sn tık kesiti, 44.1 kHz Stereo (-22 LUFS) dönüştürüldü.",
         },
         {
             "file": "door_open.ogg",
@@ -1344,7 +1551,7 @@ init -5 python:
             "license": "Public Domain",
             "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg",
-            "modifications": "İlk 2.7 sn kapı kolu/gıcırtı kesitine kırpıldı, -20 LUFS dengeleme uygulandı.",
+            "modifications": "2.7 sn kapı açılış kesiti, 44.1 kHz Stereo (-21 LUFS) dönüştürüldü.",
         },
         {
             "file": "footsteps.ogg",
@@ -1354,7 +1561,37 @@ init -5 python:
             "license": "CC BY-SA 3.0",
             "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
             "source_url": "https://commons.wikimedia.org/wiki/File:Concrete_Steps_2.ogg",
-            "modifications": "2.4 sn'lik 3 adım yürüyüşüne döngülendi, -21.5 LUFS dengeleme ve çıkış geçişi uygulandı (CC BY-SA 3.0).",
+            "modifications": "2.4 sn adım kesiti, 44.1 kHz Stereo (-22 LUFS) dönüştürüldü (CC BY-SA 3.0).",
+        },
+        {
+            "file": "page_turn.ogg",
+            "category": "Efekt",
+            "title": "Book paper pages assorted",
+            "author": "stephan",
+            "license": "Public Domain",
+            "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Book_paper_pages_assorted.ogg",
+            "modifications": "0.65 sn temiz belge/sayfa çevirme kesiti, 44.1 kHz Stereo (-22 LUFS) dengelendi.",
+        },
+        {
+            "file": "ui_click.ogg",
+            "category": "Efekt",
+            "title": "Pirinç / Ahşap Arayüz Düğme Tıkı",
+            "author": "YAMORA Interactive (Özgün Stüdyo Tasarımı)",
+            "license": "CC0 1.0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source_url": "https://github.com/Kapode-1/gece-yarisi-istasyonundan",
+            "modifications": "0.11 sn sıcak, dokunsal arayüz düğme tıkı (-22 LUFS, 44.1 kHz Stereo).",
+        },
+        {
+            "file": "puzzle_success.ogg",
+            "category": "Efekt",
+            "title": "Pirinç Mandal Çözülme & Bulmaca Başarı Akoru",
+            "author": "YAMORA Interactive (Özgün Stüdyo Tasarımı)",
+            "license": "CC0 1.0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "source_url": "https://github.com/Kapode-1/gece-yarisi-istasyonundan",
+            "modifications": "1.85 sn kilit açılış + sıcak pirinç çan akoru (-20 LUFS, 44.1 kHz Stereo).",
         },
     ]
 
@@ -1475,6 +1712,8 @@ init -5 python:
     def ms_unlock_gallery(cg_id):
         if cg_id and cg_id not in persistent.unlocked_memories:
             persistent.unlocked_memories.append(cg_id)
+            if hasattr(renpy, "save_persistent"):
+                renpy.save_persistent()
 
     def ms_sync_gallery_from_trigger(trigger_id):
         if not trigger_id:
@@ -1490,7 +1729,7 @@ init -5 python:
         return None
 
     def ms_audio_pack_status():
-        """game/audio/ içindeki 12 opsiyonel .ogg dosyasının canlı yüklenme durumunu döndürür."""
+        """game/audio/ içindeki 17 .ogg dosyasının canlı yüklenme durumunu döndürür."""
         loaded = 0
         details = []
         for cue_id in sorted(AUDIO_FILES.keys()):
@@ -1527,7 +1766,7 @@ init -5 python:
         entered = "%d%d%d%d" % (store.puzzle_d0, store.puzzle_d1, store.puzzle_d2, store.puzzle_d3)
         if entered == target_code:
             store.puzzle_feedback = "✓ KİLİT AÇILDI!"
-            ms_play_sfx("door_open")
+            ms_play_sfx("puzzle_success")
             return True
         store.puzzle_attempts = getattr(store, "puzzle_attempts", 0) + 1
         exact = sum(1 for a, b in zip(entered, target_code) if a == b)
@@ -1537,4 +1776,146 @@ init -5 python:
             store.puzzle_feedback = "Kilit dönmedi — 1 hane doğru yerinde tık etti. (Deneme %d)" % store.puzzle_attempts
         else:
             store.puzzle_feedback = "Kilit dönmedi — %d hane doğru yerinde tık etti. (Deneme %d)" % (exact, store.puzzle_attempts)
+        return False
+
+    ## --- 1. ÇELİŞKİ & BELGE EŞLEŞTİRME BULMACASI ---
+    def ms_match_reset():
+        store.puzzle_match_sel = []
+        store.puzzle_attempts = 0
+        store.puzzle_feedback = ""
+
+    def ms_match_toggle(idx):
+        sel = list(store.puzzle_match_sel)
+        if idx in sel:
+            sel.remove(idx)
+        elif len(sel) < 2:
+            sel.append(idx)
+        else:
+            sel = [sel[1], idx]
+        store.puzzle_match_sel = sel
+        store.puzzle_feedback = ""
+        ms_play_sfx("page_turn")
+
+    def ms_match_is_solved(correct_pair):
+        return sorted(store.puzzle_match_sel) == sorted(list(correct_pair))
+
+    def ms_match_check(correct_pair):
+        if len(store.puzzle_match_sel) < 2:
+            store.puzzle_feedback = "Karşılaştırmak için iki ayrı belge kartı seçmelisin."
+            return False
+        if ms_match_is_solved(correct_pair):
+            store.puzzle_feedback = "✓ ÇELİŞKİ DOĞRULANDI!"
+            ms_play_sfx("puzzle_success")
+            return True
+        store.puzzle_attempts = getattr(store, "puzzle_attempts", 0) + 1
+        hits = sum(1 for i in store.puzzle_match_sel if i in correct_pair)
+        if hits == 1:
+            store.puzzle_feedback = "Seçtiğin kartlardan biri doğru, diğeri bu çelişkiyi doğrudan kırmıyor. (Deneme %d)" % store.puzzle_attempts
+        else:
+            store.puzzle_feedback = "Bu iki kart birbiriyle doğrudan çelişmiyor; tarih ve saatlere tekrar bak. (Deneme %d)" % store.puzzle_attempts
+        return False
+
+    ## --- 2. ANALOG SİNYAL & TAMBUR AYARLAYICI BULMACASI ---
+    def ms_sig_reset(f=3, p=1, g=2):
+        store.puzzle_sig_freq = f
+        store.puzzle_sig_phase = p
+        store.puzzle_sig_gain = g
+        store.puzzle_attempts = 0
+        store.puzzle_feedback = ""
+
+    def ms_sig_step(kind, delta):
+        attr = "puzzle_sig_" + kind
+        cur = getattr(store, attr, 5)
+        setattr(store, attr, max(1, min(10, cur + delta)))
+        store.puzzle_feedback = ""
+        ms_play_sfx("ui_click")
+
+    def ms_sig_lock_pct(tf, tp, tg):
+        df = abs(store.puzzle_sig_freq - tf)
+        dp = abs(store.puzzle_sig_phase - tp)
+        dg = abs(store.puzzle_sig_gain - tg)
+        err = df + dp + dg
+        return max(8, int(round(100 - err * 9.5)))
+
+    def ms_sig_is_solved(tf, tp, tg):
+        return (
+            abs(store.puzzle_sig_freq - tf) <= 0
+            and abs(store.puzzle_sig_phase - tp) <= 0
+            and abs(store.puzzle_sig_gain - tg) <= 0
+        )
+
+    def ms_sig_check(tf, tp, tg):
+        if ms_sig_is_solved(tf, tp, tg):
+            store.puzzle_feedback = "✓ SİNYAL KİLİTLENDİ — NET KAYIT ÇÖZÜLDÜ!"
+            ms_play_sfx("puzzle_success")
+            return True
+        store.puzzle_attempts = getattr(store, "puzzle_attempts", 0) + 1
+        hints = []
+        if store.puzzle_sig_freq != tf:
+            hints.append("Frekans " + ("daha yüksek" if store.puzzle_sig_freq < tf else "daha düşük"))
+        if store.puzzle_sig_phase != tp:
+            hints.append("Faz " + ("ileri" if store.puzzle_sig_phase < tp else "geri"))
+        if store.puzzle_sig_gain != tg:
+            hints.append("Kazanç " + ("artırılmalı" if store.puzzle_sig_gain < tg else "kısılmalı"))
+        store.puzzle_feedback = "Parazit sürüyor: " + " · ".join(hints) + (" (Deneme %d)" % store.puzzle_attempts)
+        return False
+
+    ## --- 3. 60 DİŞLİ PİRİNÇ ÇARK & EŞAPMAN HİZALAMA BULMACASI ---
+    def ms_gear_reset(start_tooth=4, start_pin=0):
+        store.puzzle_gear_tooth = start_tooth
+        store.puzzle_gear_pin = start_pin
+        store.puzzle_attempts = 0
+        store.puzzle_feedback = ""
+
+    def ms_gear_step(delta):
+        store.puzzle_gear_tooth = (store.puzzle_gear_tooth + delta) % 60
+        store.puzzle_feedback = ""
+        ms_play_sfx("clock_tick")
+
+    def ms_gear_set_pin(val):
+        store.puzzle_gear_pin = val
+        store.puzzle_feedback = ""
+        ms_play_sfx("ui_click")
+
+    def ms_gear_is_solved(target_tooth, target_pin):
+        return store.puzzle_gear_tooth == target_tooth and store.puzzle_gear_pin == target_pin
+
+    def ms_gear_check(target_tooth, target_pin):
+        if ms_gear_is_solved(target_tooth, target_pin):
+            store.puzzle_feedback = "✓ 17. DİŞ VE EŞAPMAN KUSURSUZ HİZALANDI!"
+            ms_play_sfx("puzzle_success")
+            return True
+        store.puzzle_attempts = getattr(store, "puzzle_attempts", 0) + 1
+        if store.puzzle_gear_tooth != target_tooth:
+            diff = (target_tooth - store.puzzle_gear_tooth) % 60
+            direction = "saat yönünde" if diff <= 30 else "saat yönünün tersinde"
+            store.puzzle_feedback = "Çark henüz takılı dişe oturmadı — merceği %s kaydır. (Deneme %d)" % (direction, store.puzzle_attempts)
+        else:
+            store.puzzle_feedback = "17. diş hizada ama kumpas / eşapman pimi henüz doğru konumda değil. (Deneme %d)" % store.puzzle_attempts
+        return False
+
+    ## --- 4. 1966 MAKAS KULÜBESİ DEMİR KOL DİZİSİ BULMACASI ---
+    def ms_lever_reset():
+        store.puzzle_levers = [False, False, False, False]
+        store.puzzle_attempts = 0
+        store.puzzle_feedback = ""
+
+    def ms_lever_toggle(idx):
+        arr = list(store.puzzle_levers)
+        arr[idx] = not arr[idx]
+        store.puzzle_levers = arr
+        store.puzzle_feedback = ""
+        ms_play_sfx("door_open")
+
+    def ms_lever_is_solved(target_states):
+        return list(store.puzzle_levers) == list(target_states)
+
+    def ms_lever_check(target_states):
+        if ms_lever_is_solved(target_states):
+            store.puzzle_feedback = "✓ KIYI HATTI MAKASI AÇILDI — PERON 3 GÜVENLİ!"
+            ms_play_sfx("puzzle_success")
+            return True
+        store.puzzle_attempts = getattr(store, "puzzle_attempts", 0) + 1
+        ok = sum(1 for a, b in zip(store.puzzle_levers, target_states) if a == b)
+        store.puzzle_feedback = "Ray kilidi henüz oturmadı — 4 koldan %d tanesi 1966 planına uygun. (Deneme %d)" % (ok, store.puzzle_attempts)
         return False

@@ -7,7 +7,8 @@
 label c2_s05a_clockmaker_shop:
     $ ms_set_scene_meta("c2_s05a_clockmaker_shop", "21:15 / RIHTIM ATÖLYESİ", "Rıhtım Atölyesi")
     $ ms_play_sfx("door_open")
-    $ ms_play_music("ambient_theme")
+    $ ms_play_ambient("rain_loop")
+    $ ms_play_music("warm_memory")
 
     scene bg c2_clockmaker_shop with mist_fade
     show fx amber_aura
@@ -18,8 +19,8 @@ label c2_s05a_clockmaker_shop:
     narrator "Yüksek gotik kemerli pencerenin ardında yağmur yeniden ince ince çiselemeye başlamış."
     narrator "Meşe tezgâhın başında, yuvarlak pirinç gözlüklü, saçlarına zarifçe ak düşmüş bir kadın başını kaldırmadan küçük bir cep saatini kapatıyor."
 
-    show eylul at ms_left("eylul") with dissolve
-    show nevin stern at ms_right("nevin") with dissolve
+    show eylul neutral at ms_enter_left("eylul")
+    show nevin stern at ms_enter_right("nevin")
 
     nevin "Kapıdaki tabelayı çevirmeyi unutmuşum. Saat dokuzdan sonra tamir almıyorum, çocuklar."
     eylul "Saat bırakmaya gelmedik, Nevin Hanım."
@@ -32,7 +33,7 @@ label c2_s05a_clockmaker_shop:
     eylul "Tabelada sadece baş harfleriniz var. Asıl adını fırındaki yaşlı kadın söyledi."
 
     hide eylul with dissolve
-    show deniz at ms_left("deniz") with dissolve
+    show deniz neutral at ms_left("deniz") with dissolve
 
     deniz "Eski tren garından geliyoruz. Kapı üstündeki büyük saat hakkında konuşmak istedik."
 
@@ -56,10 +57,22 @@ label c2_s05a_clockmaker_shop:
     hide nevin with dissolve
     call screen inspect_scene_screen(
         "c2_s05a_clockmaker_shop",
-        "Atölye tezgâhını dikkatlice tara — sarı lambanın altında garın saatine ait eski bir parça parlıyor."
+        "Atölye tezgâhını dikkatlice tara — sarı lambanın altında garın saatine ait eski bir parça ve Rıfat Usta'nın notları duruyor."
     )
 
-    show deniz at ms_left("deniz") with dissolve
+    ## YENİ MİNİ BULMACA (B2 ROTA A): 60 Dişli Pirinç Çark & Kumpas Hizalama
+    $ ms_gear_reset(4, 0)
+    call screen puzzle_gear_align(
+        "Rıfat Usta'nın 60 Dişli Gar Çarkı",
+        "Nevin'in tezgâhındaki 60 dişli pirinç çarkın hangi dişinin elle zorlanıp büküldüğünü mercek altına getir ve gar saatine uygun kumpas kalıbını seç.",
+        17,
+        1,
+        ["98 mm Cep Saati Kumpası", "142 mm Gar Saati Kumpası", "210 mm Kule Sarkaç Kalıbı"],
+        "Çarkı, kapı üstündeki saatin on yedi yıldır takılı kaldığı dakika dişine çevir; kalıp ise büyük duvar/gar saati ölçüsünde olmalı.",
+        "Aktif dişi #17 / 60 konumuna getir ve '142 mm Gar Saati Kumpası' seçeneğini işaretleyip Mekanizmayı Hizala'ya bas."
+    )
+
+    show deniz soft at ms_left("deniz") with dissolve
     show nevin stern at ms_right("nevin") with dissolve
 
     $ ms_add_fact("fact_c2_nevin_alive")
@@ -84,21 +97,23 @@ label c2_s05a_clockmaker_shop:
 
     scene bg c2_clockmaker_shop with flashback_in
     show fx amber_aura
-    show deniz at ms_left("deniz") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
     show nevin stern at ms_right("nevin") with dissolve
 
     nevin "Sabah ilk otobüsle gittim. İnsanlar açıklayamadığı gidişlere 'kayıp' yazıyor."
 
     hide deniz with dissolve
-    show eylul at ms_left("eylul") with dissolve
+    show eylul neutral at ms_left("eylul") with dissolve
 
     eylul "Peki yıllar sonra neden geri döndünüz, Nevin Hanım?"
+    show nevin neutral at ms_react_sigh("right")
     nevin "Babam vefat ettiğinde bu dükkânı kapatmaya geldim."
+    show nevin neutral at ms_right("nevin")
     nevin "Sonra tezgâhın başına oturdum... yarıda kalmış bir cep saatini topladım. Bir daha kilitleyip gidemedim."
     nevin "Ama o günden beri o garın kapısından tek bir adım bile atmadım."
 
     hide eylul with dissolve
-    show deniz at ms_left("deniz") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
 
     if ms_has_flag("flag_c2_together"):
         eylul "Sabah 'yanımda gel' demiştin — o yüzden bu kapıyı birlikte çalıyoruz, Deniz."
@@ -113,13 +128,16 @@ label c2_s05a_clockmaker_shop:
 
         "“Babanız sizi hapsetmek için değil, size bir şey yetiştirmek için o geçidi tutmaya çalışmış olabilir.”":
             $ ms_apply_choice("c2_05a_gentle_truth", rel_deltas={"nevin": 12, "eylul": 4}, add_flags=["flag_c2_nevin_softened"])
-            show nevin at ms_right("nevin") with dissolve
+            show nevin neutral at ms_react_sigh("right")
             narrator "Nevin gözlüğünü çıkarıp masaya bırakıyor. Gözlerinin kenarındaki yorgunluk ilk kez yumuşuyor."
+            show nevin neutral at ms_right("nevin")
             nevin "On yedi yıl boyunca bana kırgın olduğu için kapıyı kilitledi sandım."
             nevin "Ama... bunu söylerken sesin boş konuşmuyor, genç adam."
 
         "“Gar defterinde kayıp yazıyordu. Gerçeği bilmek istiyorsanız bu gece istasyona gelmelisiniz.”":
             $ ms_apply_choice("c2_05a_direct_push", rel_deltas={"nevin": -6}, add_flags=["flag_c2_nevin_guarded"])
+            show deniz tense at ms_left("deniz") with dissolve
+            show nevin stern at ms_right("nevin") with dissolve
             nevin "Bana ne yapmam gerektiğini söylemek için biraz gençsin."
             nevin "Ama madem yedi yıl önce aynı geçitte kalan sizmişsiniz... en azından kapıya kadar yürüyüp bakacağım."
 
@@ -131,7 +149,9 @@ label c2_s05a_clockmaker_shop:
     narrator "Pencerenin dışından, ta gar yönünden tok ve ağır bir pirinç çan sesi rüzgârla birlikte rıhtıma kadar ulaşıyor."
 
     $ ms_play_sfx("brass_chime")
+    show nevin neutral at ms_react_shiver("right")
     nevin "Garın çanı... Yirmi yıldır çalmamıştı."
+    show nevin neutral at ms_right("nevin")
     nevin "Bekleyin, ceketimi alayım."
 
     jump c2_s06_second_chime
@@ -142,15 +162,16 @@ label c2_s05a_clockmaker_shop:
 ## ============================================================================
 label c2_s07a_possibility_nevin:
     $ ms_set_scene_meta("c2_s07a_possibility_nevin", "00:17 / PERON 02 — SÖYLENEN VEDA", "İhtimal: Söylenen Veda")
-    $ ms_play_music("ambient_theme")
+    $ ms_play_ambient("station_ambience")
+    $ ms_play_music("warm_memory")
 
     scene bg platform_2 with flash_cyan
     show fx moonlight_beams
     show fx cyan_mist
     show fx golden_motes
     show fx crimson_petals
-    show eylul at ms_left("eylul") with dissolve
-    show nevin at ms_right("nevin") with dissolve
+    show eylul warm at ms_left("eylul") with dissolve
+    show nevin neutral at ms_right("nevin") with dissolve
 
     narrator "Peron 2'nin kemerleri altında gümüş-camgöbeği sis bu gece daha dingin."
     narrator "Beyaz zambaklar ıslak taşların kenarında ay ışığıyla parlıyor; kırmızı yapraklar havada ağır ağır süzülüyor."
@@ -168,7 +189,9 @@ label c2_s07a_possibility_nevin:
     narrator "Yankının içinden yaşlı ustanın yorgun ama sıcak sesi duyuluyor:"
     narrator "“Kalman için koşmadım, kızım. Sadece gözlerine bakıp uğurlamak istedim. Bu dükkânın borcu senin yükün değil.”"
 
+    show nevin neutral at ms_react_sigh("right")
     nevin "...Babam."
+    show nevin neutral at ms_right("nevin")
 
     narrator "Ama sis hemen dağılmıyor. Bir hafta sonrasına kayıyor."
     narrator "O ihtimalde de Nevin yine sabah otobüsüne binmiş, yeni bir şehirde yorgun ama kendi ayakları üzerinde yürümeye başlamış."
@@ -178,7 +201,7 @@ label c2_s07a_possibility_nevin:
     eylul "Geçmişte başka bir şey olsaydı bile her şey bir anda kolaylaşmayacaktı... ama o kırgınlık hiç doğmayacaktı."
 
     hide eylul with dissolve
-    show deniz at ms_left("deniz") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
 
     narrator "Sis çekilirken Peron 2'nin boş ahşap bankının üzerinde, yağmurdan hiç ıslanmamış soluk beyaz bir zarf duruyor."
     narrator "Ön yüzünde kurşun kalemle tek bir satır: “Nevin'e — 00:17.”"
@@ -197,7 +220,9 @@ label c2_s07a_possibility_nevin:
 
         "“Acele etme, Nevin Hanım. Zarf artık sizin; hazır olduğunuzda açın.”":
             $ ms_apply_choice("c2_07a_respect_space", rel_deltas={"nevin": 10, "eylul": 6})
+            show nevin neutral at ms_react_nod("right")
             nevin "Teşekkür ederim, Deniz. İkinize de."
+            show nevin neutral at ms_right("nevin")
             nevin "Bazen insanın bir kapıyı kapatabilmesi için sadece başka birinin yanında durması yetiyormuş."
 
         "“İçinde ne yazdığını okuduğunuzda, belki bu istasyonun saati de ilk kez ilerler.”":

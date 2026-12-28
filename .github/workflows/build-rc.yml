@@ -4,14 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Existing GitHub Pre-release tag to attach assets to"
+        description: "Existing GitHub release/pre-release tag to attach assets to"
         required: true
-        default: "v1.2.0-season1-rc1"
+        default: "v1.3.0-season1"
         type: string
       source_ref:
-        description: "Exact commit SHA or tag of game source code to build (immutable)"
+        description: "Git ref (tag, branch, or commit SHA) of game source code to build"
         required: true
-        default: "ef32372"
+        default: "main"
         type: string
 
 permissions:
@@ -118,9 +118,6 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --quiet pillow
-          sudo mkdir -p /home/antigravity
-          sudo rm -rf /home/antigravity/gece-yarisi-istasyonundan
-          sudo ln -s "$PWD/src" /home/antigravity/gece-yarisi-istasyonundan
           python3 src/tools/verify_renpy_project.py
 
       - name: Build Windows Test ZIP (from clean copy)
@@ -188,8 +185,9 @@ jobs:
           echo "$BADGING" | head -n 5
           echo "$BADGING" | grep -E "^application-label:" | head -n 1
 
+          EXPECTED_VCODE="$(python3 -c "import json; print(json.load(open('src/android.json'))['numeric_version'])")"
           echo "$BADGING" | grep -q "name='tr.com.yamora.geceyarisiistasyonundan'"
-          echo "$BADGING" | grep -q "versionCode='120'"
+          echo "$BADGING" | grep -q "versionCode='${EXPECTED_VCODE}'"
 
           echo "=== ANDROID APK SIGNATURE ==="
           "$APKSIGNER" verify --verbose "$FINAL_APK" | head -n 10
@@ -237,40 +235,30 @@ jobs:
             exit 1
           fi
 
-      - name: Upload assets to existing Pre-release & update notes
+      - name: Upload assets to GitHub Release & update notes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
-          # Confirm existing release exists and keep it as Pre-release
-          gh release view "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --json tagName,isPrerelease
-
-          gh release upload "$RELEASE_TAG" \
-            "$FINAL_APK" \
-            "$WIN_ZIP" \
-            /tmp/rc-dist/SHA256SUMS.txt \
-            -R "$GITHUB_REPOSITORY" \
-            --clobber
-
           cat <<EOF > /tmp/release_notes.md
-          ## TEST SÜRÜMÜ — Release Candidate 1 (\`${RELEASE_TAG}\`)
+          ## Gece Yarısı İstasyonundan — Sezon 1 (\`${RELEASE_TAG}\`)
 
-          > **TEST SÜRÜMÜ UYARISI:** Bu paket **gerçek cihaz oynanış testi** için oluşturulmuş bir **Pre-release (RC1)** adayıdır. Android ve Windows sürümlerinin gerçek cihaz testleri **henüz tamamlanmamıştır**.
-          > - Kaynak kod: \`${SHORT_SHA}\` (\`${RESOLVED_SHA}\`) — etiket değiştirilmeden doğrudan bu commit üzerinden derlendi.
-          > - Android APK: **yalnızca test amaçlı geçici imzalama anahtarıyla** (v1/v2/v3) imzalanmıştır (Google Play / üretim anahtarı değildir).
-          > - \`v1.0.0-season1\` ve \`v1.1.0-season1\` sürümleri korunmuştur.
+          > **DERLEME BİLGİSİ:** Bu paket GitHub Actions üzerinden \`${SHORT_SHA}\` (\`${RESOLVED_SHA}\`) commit'i kullanılarak otomatik derlenmiştir.
+          > - Android APK: **test amaçlı geçici imzalama anahtarıyla** (v1/v2/v3) imzalanmıştır (Google Play üretim anahtarı değildir).
+          > - \`v1.0.0-season1\`, \`v1.1.0-season1\` ve \`v1.2.0-season1-rc1\` sürümleri korunmuştur.
 
-          ### İçerik Özeti
-          - **Dalga 1:** 12/12 dengelenmiş ses (LUFS/Peak), lisans künyesi ekranı, mobil \`← Geri Al\` HUD, kayıt yuvası metadata, B3 final menü ve durum korumaları.
-          - **Dalga 2:** 4 yenilenen arka plan, 4 kanonik saat düzeltmesi (\`00:17\` / \`00:19\`), 6 dengelenmiş portre + 3 yeni ifade, animasyon sadeleştirmesi ve %75 FX VRAM düşüşü.
-          - **Dalga 3:** 25/25 aktif bayrak (0 ölü bayrak), 5/5 aktif ilişki (\`rel_rasim\` dâhil), kanonik \`2026\` zaman çizelgesi, \`0017 / 2009 / 1966\` aşamalı kilit bulmacaları ve 0 bilgi sızıntısı.
+          ### v1.3.0 Öne Çıkan Yenilikler
+          - **Arayüz & Karakter Kadrajı:** PC (\`225px\`) ve Android (\`258px\`) diyalog kutuları inceltildi; 15 karakter portresinde üst şeffaf boşluk kırpılarak **%71–75 görünür gövde** sağlandı.
+          - **Görsel Kalite:** 18/18 tekil HD \`1920×1080\` arka plan, 6 yeni ifade (toplam 15 portre), 6 düzeltilmiş prop, alpha-temiz UI dokuları ve yenilenen Android presplash/ikon.
+          - **Ses Paketi (17/17 .ogg):** 44.1 kHz Stereo mastering (\`Music -20 LUFS\`, \`Ambient -26.5 LUFS\`, \`SFX -20..-22 LUFS\`, \`TP ≤ -3 dBTP\`), yeni müzikler (\`warm_memory\`, \`mystery_tension\`, \`dawn_piano\`) ve UI/bulmaca sesleri.
+          - **Oynanış & Animasyon:** 5 farklı bulmaca türü (Sezon 1 genelinde 10 bulmaca), 12/12 zenginleştirilmiş inceleme sahnesi (\`y ≤ 640\`), 103 \`ms_react_*\` tepkisi ve sinematik kamera hareketleri.
 
-          ### İndirilebilir Test Paketleri ve Gerçek SHA-256 Değerleri
+          ### İndirilebilir Paketler ve Gerçek SHA-256 Değerleri
           | Platform | Dosya Adı | Boyut | SHA-256 |
           | :--- | :--- | :---: | :--- |
-          | **Android Test APK (API 23–36)** | \`${APK_NAME}\` | ${APK_MB} MB (${APK_BYTES} bayt) | \`${APK_SHA}\` |
-          | **Windows Test ZIP (x86_64)** | \`${WIN_NAME}\` | ${WIN_MB} MB (${WIN_BYTES} bayt) | \`${WIN_SHA}\` |
+          | **Android APK (API 23–36)** | \`${APK_NAME}\` | ${APK_MB} MB (${APK_BYTES} bayt) | \`${APK_SHA}\` |
+          | **Windows ZIP (x86_64)** | \`${WIN_NAME}\` | ${WIN_MB} MB (${WIN_BYTES} bayt) | \`${WIN_SHA}\` |
           | **Doğrulama Listesi** | \`SHA256SUMS.txt\` | — | Her iki dosyanın SHA-256 özeti |
 
           ### Kurulum
@@ -279,11 +267,27 @@ jobs:
 
           ### Otomatik Doğrulama (CI)
           - Resmî Ren'Py \`${RENPY_VERSION}\` \`lint\`: **0 hata, 0 uyarı**
-          - \`tools/verify_renpy_project.py\`: **0 hata**
+          - \`tools/verify_renpy_project.py\`: **0 hata, 0 uyarı**
           - \`apksigner verify\`: **v1 / v2 / v3 imza doğrulandı**
           EOF
 
-          gh release edit "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --prerelease --notes-file /tmp/release_notes.md
+          if gh release view "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" \
+              "$FINAL_APK" \
+              "$WIN_ZIP" \
+              /tmp/rc-dist/SHA256SUMS.txt \
+              -R "$GITHUB_REPOSITORY" \
+              --clobber
+            gh release edit "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --notes-file /tmp/release_notes.md
+          else
+            gh release create "$RELEASE_TAG" \
+              "$FINAL_APK" \
+              "$WIN_ZIP" \
+              /tmp/rc-dist/SHA256SUMS.txt \
+              -R "$GITHUB_REPOSITORY" \
+              --title "Gece Yarısı İstasyonundan — Sezon 1 (${RELEASE_TAG})" \
+              --notes-file /tmp/release_notes.md
+          fi
 
           echo "=== VERIFIED RELEASE ASSETS ==="
           gh release view "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --json tagName,isPrerelease,url,assets

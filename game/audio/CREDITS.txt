@@ -1,18 +1,134 @@
-# Gece Yarısı İstasyonundan — Sezon 1 Gerçek Ses Dosyaları & Lisans Atıfları (Dalga 1)
-# Tüm 12 ses dosyası Wikimedia Commons (CC0 / Public Domain / CC BY / CC BY-SA) kaynaklıdır.
-# Not: CC BY-SA altında düzenlenen/kırpılan ses dosyalarının kendileri de aynı CC BY-SA lisansı
-# altında paylaşılır; bu atıflar oyun içi "Lisanslar & Ses Künyesi" ekranında da görünürdür.
-# Format: <dosya> | <Lisans> | <Yazar> | <Değişiklik> | <Kaynak> | <Lisans URL>
+================================================================================
+GECE YARISI İSTASYONUNDAN (THE MIDNIGHT STATION) — SEZON 1 (v1.3.0)
+SES & MÜZİK PAKETİ LİSANS VE ATIF KÜNYESİ (17 / 17 OGG VORBIS — 44.1 kHz STEREO)
+================================================================================
 
-ambient_theme.ogg | CC BY 3.0 | Kevin MacLeod (Erik Satie — Gymnopédie No. 3) | Doğrusal ses seviyesi dengesi (-20 LUFS) ve yumuşak giriş/çıkış geçişi | https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Erik_Satie_Gymnopedie_No_3.ogg | https://creativecommons.org/licenses/by/3.0/
-dawn_piano.ogg | Public Domain | Ludwig van Beethoven (Kişisel piyano kaydı — Wikimedia Commons) | Doğrusal ses seviyesi dengesi (-20.5 LUFS), stereo dönüştürme ve yumuşak geçiş | https://commons.wikimedia.org/wiki/File:Sonate_Clair_de_lune.ogg | https://creativecommons.org/publicdomain/mark/1.0/
-rain_loop.ogg | CC BY-SA 4.0 | Mijesty | Doğrusal ortam dengesi (-26.5 LUFS) ve döngü yumuşatma (CC BY-SA 4.0) | https://commons.wikimedia.org/wiki/File:Sound_of_light_rainfall.ogg | https://creativecommons.org/licenses/by-sa/4.0/
-station_ambience.ogg | CC BY-SA 4.0 | A Chinese ID | Diyalog uyumu için -27.5 LUFS dengeleme ve 6.5 kHz yumuşatma (CC BY-SA 4.0) | https://commons.wikimedia.org/wiki/File:Voice_of_train_going_to_Dali_Railway_Station_(Shaanxi).ogg | https://creativecommons.org/licenses/by-sa/4.0/
-morning_harbor.ogg | Public Domain | ezwa | Ogg Skeleton veri akışı temizlendi, -26.5 LUFS ortam dengesi uygulandı | https://commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg | https://creativecommons.org/publicdomain/mark/1.0/
-sea_waves.ogg | Public Domain | Anthropic42 (en.wikipedia) | Doğrusal ortam dengesi (-26 LUFS) ve döngü yumuşatma | https://commons.wikimedia.org/wiki/File:Beach_sounds_South_Carolina.ogg | https://creativecommons.org/publicdomain/mark/1.0/
-distant_train.ogg | CC BY 4.0 | Work With Sounds / Konrad Gutkowski | İlk 3.4 sn düdük kesitine kırpıldı, 4.2 kHz uzaklık filtresi ve -18.5 LUFS dengeleme | https://commons.wikimedia.org/wiki/File:WWS_SignallingWhistle.ogg | https://creativecommons.org/licenses/by/4.0/
-station_announcement.ogg | CC BY-SA 4.0 | Beat Winterberger | İlk 5.0 sn çan dizisine kırpıldı, -18 LUFS dengeleme ve çıkış geçişi (CC BY-SA 4.0) | https://commons.wikimedia.org/wiki/File:Streckenl%C3%A4utewerk_Kerzers_01.ogg | https://creativecommons.org/licenses/by-sa/4.0/
-brass_chime.ogg | CC BY-SA 4.0 | Adrian Tync | 5.0 sn çan vuruşuna kırpıldı, doğrusal yükseltme (-18.5 LUFS) ve sönüm geçişi (CC BY-SA 4.0) | https://commons.wikimedia.org/wiki/File:Bytom_Margaret_church_John_of_Nepomuk_bell_ringing.ogg | https://creativecommons.org/licenses/by-sa/4.0/
-clock_tick.ogg | CC0 1.0 | Saaabaaato | 1.9 sn iki tık kesitine kırpıldı, -21 LUFS dengeleme | https://commons.wikimedia.org/wiki/File:Clock_(tic_tac).ogg | https://creativecommons.org/publicdomain/zero/1.0/
-door_open.ogg | Public Domain | stephan | İlk 2.7 sn kapı kolu/gıcırtı kesitine kırpıldı, -20 LUFS dengeleme | https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg | https://creativecommons.org/publicdomain/mark/1.0/
-footsteps.ogg | CC BY-SA 3.0 | Pwaivers | 2.4 sn 3 adım yürüyüşüne döngülendi, -21.5 LUFS dengeleme ve çıkış geçişi (CC BY-SA 3.0) | https://commons.wikimedia.org/wiki/File:Concrete_Steps_2.ogg | https://creativecommons.org/licenses/by-sa/3.0/
+Bu yapımda kullanılan tüm müzik, ortam ve efekt ses dosyaları açık lisanslı
+Wikimedia Commons kaynakları ve YAMORA Interactive özgün CC0 stüdyo tasarımlarıdır.
+CC BY-SA lisanslı ses dosyaları üzerinde yapılan kırpma, filtreleme ve seviye
+dengeleme düzenlemeleri aynı lisans altında (ShareAlike) sunulmaktadır.
+
+--------------------------------------------------------------------------------
+MÜZİK (4 DOSYA — -20.0 LUFS, TP <= -3.0 dBFS)
+--------------------------------------------------------------------------------
+1. ambient_theme.ogg
+   Eser   : Erik Satie — Gymnopédie No. 3
+   Yazar  : Kevin MacLeod
+   Lisans : CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+   Kaynak : https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Erik_Satie_Gymnopedie_No_3.ogg
+   İşlem  : 44.1 kHz Stereo Ogg Vorbis (-20.0 LUFS) mastering ve yumuşak geçiş.
+
+2. dawn_piano.ogg
+   Eser   : Claude Debussy — Première Arabesque
+   Yazar  : Patrizia Prati (Besteci: Claude Debussy)
+   Lisans : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+   Kaynak : https://commons.wikimedia.org/wiki/File:Claude_Debussy_-_Premi%C3%A8re_Arabesque_-_Patrizia_Prati.ogg
+   İşlem  : 165 sn şafak piyano döngüsü, 44.1 kHz Stereo (-20.0 LUFS) mastering (CC BY-SA 4.0).
+
+3. mystery_tension.ogg
+   Eser   : Erik Satie — Gnossienne No. 3
+   Yazar  : La Pianista (Besteci: Erik Satie)
+   Lisans : Public Domain (https://creativecommons.org/publicdomain/mark/1.0/)
+   Kaynak : https://commons.wikimedia.org/wiki/File:Gnossienne_3_(Satie).ogg
+   İşlem  : Arşiv / kontrol / röle odaları için 44.1 kHz Stereo (-20.0 LUFS) mastering.
+
+4. warm_memory.ogg
+   Eser   : Frédéric Chopin — Nocturne No. 2 in E-flat major, Op. 9 No. 2
+   Yazar  : Frank Lévy (Besteci: Frédéric Chopin)
+   Lisans : Public Domain (https://creativecommons.org/publicdomain/mark/1.0/)
+   Kaynak : https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._2_in_E-flat_major,_Op._9_No._2_(Frank_Levy).flac
+   İşlem  : 180 sn duygusal anı piyano döngüsü, 44.1 kHz Stereo (-20.0 LUFS) mastering.
+
+--------------------------------------------------------------------------------
+ORTAM / AMBİYANS (4 DOSYA — -26.5..-27.0 LUFS, TP <= -4.0 dBFS)
+--------------------------------------------------------------------------------
+5. rain_loop.ogg
+   Eser   : Sound of light rainfall
+   Yazar  : Mijesty
+   Lisans : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+   Kaynak : https://commons.wikimedia.org/wiki/File:Sound_of_light_rainfall.ogg
+   İşlem  : 44.1 kHz Stereo (-26.5 LUFS) diyalog dostu döngü (CC BY-SA 4.0).
+
+6. station_ambience.ogg
+   Eser   : Gece Yarısı Taş Gar Holü Sakin Ambiyansı
+   Yazar  : YAMORA Interactive (Özgün Stüdyo Tasarımı)
+   Lisans : CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+   Kaynak : https://github.com/Kapode-1/gece-yarisi-istasyonundan
+   İşlem  : Boş taş gar holü için 30 sn sakin oda ambiyansı (-27.0 LUFS).
+
+7. morning_harbor.ogg
+   Eser   : Sabah Rıhtımı Sakin Su ve Esinti (Beach sounds türevi)
+   Yazar  : Anthropic42 (en.wikipedia) / YAMORA Mastering
+   Lisans : Public Domain (https://creativecommons.org/publicdomain/mark/1.0/)
+   Kaynak : https://commons.wikimedia.org/wiki/File:Beach_sounds_South_Carolina.ogg
+   İşlem  : 2.4 kHz alçak geçiren sabah rıhtımı filtresi ve 32 sn döngü (-26.5 LUFS).
+
+8. sea_waves.ogg
+   Eser   : Beach sounds South Carolina
+   Yazar  : Anthropic42 (en.wikipedia)
+   Lisans : Public Domain (https://creativecommons.org/publicdomain/mark/1.0/)
+   Kaynak : https://commons.wikimedia.org/wiki/File:Beach_sounds_South_Carolina.ogg
+   İşlem  : 44.1 kHz Stereo (-26.5 LUFS) ortam dengesi.
+
+--------------------------------------------------------------------------------
+EFEKTLER & ARAYÜZ (9 DOSYA — -20.0..-22.0 LUFS, TP <= -3.0 dBFS)
+--------------------------------------------------------------------------------
+9.  station_announcement.ogg
+    Eser   : Nostaljik 3 Notalı Gar Anons Çanı (G4-B4-D5)
+    Yazar  : YAMORA Interactive (Özgün Stüdyo Tasarımı)
+    Lisans : CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+    İşlem  : 4.2 sn sıcak 3 notalı gar gongu ve yumuşak taş hol yankısı (-22.0 LUFS).
+
+10. distant_train.ogg
+    Eser   : WWS SignallingWhistle
+    Yazar  : Work With Sounds / Konrad Gutkowski
+    Lisans : CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    Kaynak : https://commons.wikimedia.org/wiki/File:WWS_SignallingWhistle.ogg
+    İşlem  : 3.4 sn uzak tren düdüğü, 44.1 kHz Stereo (-20.5 LUFS).
+
+11. brass_chime.ogg
+    Eser   : Bytom Margaret church John of Nepomuk bell ringing
+    Yazar  : Adrian Tync
+    Lisans : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+    Kaynak : https://commons.wikimedia.org/wiki/File:Bytom_Margaret_church_John_of_Nepomuk_bell_ringing.ogg
+    İşlem  : 5.0 sn saat kulesi pirinç çan vuruşu (-20.5 LUFS, CC BY-SA 4.0).
+
+12. clock_tick.ogg
+    Eser   : Clock (tic tac)
+    Yazar  : Saaabaaato
+    Lisans : CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+    Kaynak : https://commons.wikimedia.org/wiki/File:Clock_(tic_tac).ogg
+    İşlem  : 1.9 sn temiz mekanizma tıkı, 44.1 kHz Stereo (-22.0 LUFS).
+
+13. door_open.ogg
+    Eser   : Door handle creaking
+    Yazar  : stephan
+    Lisans : Public Domain (https://creativecommons.org/publicdomain/mark/1.0/)
+    Kaynak : https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg
+    İşlem  : 2.7 sn kapı açılış kesiti, 44.1 kHz Stereo (-21.0 LUFS).
+
+14. footsteps.ogg
+    Eser   : Concrete Steps 2
+    Yazar  : Pwaivers
+    Lisans : CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+    Kaynak : https://commons.wikimedia.org/wiki/File:Concrete_Steps_2.ogg
+    İşlem  : 2.4 sn taş peron adımları, 44.1 kHz Stereo (-22.0 LUFS, CC BY-SA 3.0).
+
+15. page_turn.ogg
+    Eser   : Book paper pages assorted
+    Yazar  : stephan
+    Lisans : Public Domain (https://creativecommons.org/publicdomain/mark/1.0/)
+    Kaynak : https://commons.wikimedia.org/wiki/File:Book_paper_pages_assorted.ogg
+    İşlem  : 0.65 sn belge/sayfa çevirme efekti, 44.1 kHz Stereo (-22.0 LUFS).
+
+16. ui_click.ogg
+    Eser   : Pirinç / Ahşap Arayüz Düğme Tıkı
+    Yazar  : YAMORA Interactive (Özgün Stüdyo Tasarımı)
+    Lisans : CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+    İşlem  : 0.11 sn dokunsal arayüz tıkı (-22.0 LUFS).
+
+17. puzzle_success.ogg
+    Eser   : Pirinç Mandal Çözülme & Bulmaca Başarı Akoru
+    Yazar  : YAMORA Interactive (Özgün Stüdyo Tasarımı)
+    Lisans : CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+    İşlem  : 1.85 sn kilit çözülme ve sıcak akor (-20.0 LUFS).

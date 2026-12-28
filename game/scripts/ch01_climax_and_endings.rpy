@@ -19,21 +19,25 @@ label s06_announcement:
     mono "Ses kesiliyor. Bir şey eksik. Hangi peron olduğunu söylemedi."
 
     if active_route == "eylul":
-        show deniz at ms_left("deniz") with dissolve
-        show eylul at ms_right("eylul") with dissolve
+        show deniz neutral at ms_left("deniz") with dissolve
+        show eylul neutral at ms_right("eylul") with dissolve
         narrator "Ana hole çıktığımızda Peron 2'nin kemerinin altından gümüş-camgöbeği bir ışık ve ince bir yağmur sisi süzülüyor. Diğer iki peron karanlık."
         eylul "Bu ses... O gece hiç duymadığım anons bu. Sadece peron numarası yok."
         deniz "Peron 2'nin ışığı yanıyor. Az önce kapalıydı."
+        show eylul warm at ms_react_nod("right")
         eylul "Bazen bir şeyin cevabını konuşarak bulamıyorsun, Deniz. Gidip bakalım mı?"
+        show eylul warm at ms_right("eylul")
         $ ms_play_sfx("footsteps")
         narrator "Eylül'le yan yana, soluk sisin içinden Peron 2'ye doğru yürüyoruz. Rayların üstünde hava garip biçimde serin ve hareketsiz."
         jump s07a_possibility_eylul
 
     elif active_route == "kemal":
-        show deniz at ms_left("deniz") with dissolve
-        show kemal at ms_right("kemal") with dissolve
+        show deniz neutral at ms_left("deniz") with dissolve
+        show kemal guilty at ms_right("kemal") with dissolve
         narrator "Arşiv kapısından hole adım attığımızda, hoparlörün altındaki eski mekanik pano tık diye atıyor ve yalnızca tek bir lamba yanıyor: PERON 01."
+        show kemal guilty at ms_react_shiver("right")
         kemal "Bu kayıt yıllardır banttan silindi sanıyordum... O gece güney geçidi kapanmadan tam bir dakika önce bu anonsu vermem gerekiyordu."
+        show kemal guilty at ms_right("kemal")
         deniz "Peron 1 ışığı yanık, Kemal Bey. Neden orayı gösteriyor?"
         kemal "Çünkü bu istasyon, yarım bırakılan işi kolay kolay kapatmaz. Gel... Peron 1'e kadar yürü. Sana göstermem gereken son bir şey daha var."
         $ ms_play_sfx("footsteps")
@@ -41,11 +45,13 @@ label s06_announcement:
         jump s07b_possibility_kemal
 
     else:
-        show deniz at ms_left("deniz") with dissolve
-        show arda at ms_right("arda") with dissolve
+        show deniz neutral at ms_left("deniz") with dissolve
+        show arda shocked at ms_right("arda") with dissolve
         narrator "Merdivenden hole indiğimizde başımızın üstündeki mekanik sefer tabelası sert bir şakırtıyla dönmeye başlıyor. En alt satırdaki harfler tek tek yerine oturuyor."
         narrator "00:17 — PERON 03 — GİTMEDİĞİN YER."
+        show arda shocked at ms_react_shock("right")
         arda "Şu tabelanın güç kablosunu geçen hafta ben söktüm. Ciddiyim, şebekeye bağlı bile değil!"
+        show arda excited at ms_right("arda")
         deniz "Peron 3'ün ucunda ışık var. İki far gibi."
         arda "Tamam, artık mantıklı bir açıklama aramıyorum. Gidip ne geldiğine bakacağız."
         $ ms_play_sfx("distant_train")
@@ -58,9 +64,10 @@ label s06_announcement:
 ## ============================================================================
 label s08_last_ticket:
     $ ms_set_scene_meta("s08_last_ticket", "00:17 / SON BİLET", "Son Bilet")
+    $ ms_play_ambient("rain_loop")
     $ ms_play_music("ambient_theme")
 
-    scene bg last_train with mist_fade
+    scene bg last_train at ms_cam_gentle_zoom with mist_fade
     show fx train_headlights
     show fx midnight_rain
     show fx golden_motes
@@ -77,19 +84,20 @@ label s08_last_ticket:
     mono "Yedi yıl geri gelmiyor. Ama bu kapıdan bu gece nasıl çıkacağım hâlâ benim elimde."
 
     if active_route == "eylul":
-        show deniz at ms_left("deniz") with dissolve
-        show eylul at ms_right("eylul") with dissolve
+        show deniz soft at ms_left("deniz") with dissolve
+        show eylul warm at ms_right("eylul") with dissolve
         if rel_eylul >= 55:
             eylul "Aynı treni bir daha yakalayamayız, Deniz. Bunu ikimiz de gördük. Ama o geceden sonra ilk kez... senden kaçmak istemiyorum."
         else:
+            show eylul neutral at ms_right("eylul") with dissolve
             eylul "Her şey bir gecede düzelmez. Ama artık ne olduğunu biliyorum. Ne yapacağına sen karar ver."
     elif active_route == "kemal":
-        show deniz at ms_left("deniz") with dissolve
-        show kemal at ms_right("kemal") with dissolve
+        show deniz neutral at ms_left("deniz") with dissolve
+        show kemal guilty at ms_right("kemal") with dissolve
         kemal "Arşiv masasında o defter hâlâ açık duruyor. İstersen çık git, bu geceyi burada bırak. İstersen gel — o kaydın altında bilmediğin bir satır daha var."
     else:
-        show deniz at ms_left("deniz") with dissolve
-        show arda at ms_right("arda") with dissolve
+        show deniz neutral at ms_left("deniz") with dissolve
+        show arda excited at ms_right("arda") with dissolve
         arda "Peron 3'teki trenin ışıkları hâlâ sönmedi. O kapının ardında geçmiş yok, Deniz. Başka bir şey var. Ben tek başıma inemem."
 
     narrator "Üç peronun fenerleri aynı anda hafifçe titriyor. Gişe saatinden tek, net bir tık sesi geliyor — sanki bir karar verilmesini bekliyor."
@@ -130,13 +138,14 @@ label s09_ending_eylul:
     $ ms_record_ending("eylul_yolu")
     $ ms_add_memory("mem_ending_eylul_yolu")
     $ ms_play_sfx("footsteps")
-    $ ms_play_music("ambient_theme")
+    $ ms_play_ambient("rain_loop")
+    $ ms_play_music("warm_memory")
 
     scene bg platform_2 with mist_fade
     show fx cyan_mist
     show fx crimson_petals
-    show deniz at ms_left("deniz") with dissolve
-    show eylul at ms_right("eylul") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
+    show eylul warm at ms_right("eylul") with dissolve
 
     narrator "Gişedeki boş bilete dokunmuyorum. Geri dönüp Peron 2'nin eşiğinde bekleyen Eylül'e doğru yürüyorum."
     narrator "Adımımı attığım anda Peron 2'deki o soluk camgöbeği sis ağır ağır çekiliyor. Rayların üstünde artık sadece gece yağmuru ve ıslak taş kokusu kalıyor."
@@ -147,8 +156,10 @@ label s09_ending_eylul:
             deniz "O gece geldiğini, güney geçidinde kaldığını öğrendim, Eylül. Yedi yıl boyunca yanlış bir hikâyeye inanmışım."
 
     if rel_eylul >= 55:
+        show eylul warm at ms_step_closer("eylul", "right")
         eylul "Biliyor musun, buraya bu gece gelirken seninle karşılaşacağımı hiç düşünmemiştim. Ama karşılaşınca... yedi yılın birden omuzlarımdan indiğini hissettim."
     else:
+        show eylul neutral at ms_right("eylul") with dissolve
         eylul "Bir gecede her şeyi unutacak değiliz, Deniz. Bunu ikimiz de biliyoruz. Ama en azından artık o gece beni bırakıp gittiğini düşünmüyorum."
 
     deniz "Ben de senin gelmediğini sanmıyorum artık. Yedi yıl boyunca en çok o sessizlik yormuştu."
@@ -160,12 +171,14 @@ label s09_ending_eylul:
     elif ms_knows("fact_ticket_platform_2"):
         deniz "Cebimdeki eski bileti gişenin kenarına bıraktım. Artık yedi yıl öncesinin peron numarasını taşımama gerek yok."
 
+    show eylul warm at ms_react_nod("right")
     eylul "Yarın sabah on gibi rıhtımdaki eski fırının önünde buluşalım mı? Tren yok, bavul yok. Sadece iki kahve."
+    show eylul warm at ms_right("eylul")
     deniz "Şekersiz."
     eylul "Şekersiz. Ve bu kez geç kalırsam üst geçitten değil, doğrudan arayıp haber vereceğim."
 
     $ ms_play_sfx("door_open")
-    scene bg rainy_city with slow_dissolve
+    scene bg rainy_city at ms_cam_pan_slow(20) with slow_dissolve
     show fx moonlight_beams
 
     narrator "İstasyonun ağır ahşap kapısını itip dışarı çıkıyoruz. Yağmur ince bir çiselemeye dönmüş; gece havası serin ama temiz."
@@ -194,12 +207,13 @@ label s09_ending_record:
     $ ms_record_ending("kayip_kayit")
     $ ms_add_memory("mem_ending_kayip_kayit")
     $ ms_play_sfx("door_open")
-    $ ms_play_music("ambient_theme")
+    $ ms_play_ambient("station_ambience")
+    $ ms_play_music("mystery_tension")
 
     scene bg archive_room with mist_fade
     show fx amber_aura
-    show deniz at ms_left("deniz") with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show deniz neutral at ms_left("deniz") with dissolve
+    show kemal guilty at ms_right("kemal") with dissolve
 
     narrator "Arşiv odasının kapısını yeniden ittiğimde pirinç masa lambası hâlâ yanık. Kemal masanın başında, siyah ciltli eski defterin önünde oturuyor."
 
@@ -218,13 +232,17 @@ label s09_ending_record:
     kemal "Ben yedi yıl önceki gece korkak davrandım. İlanı asmadım, rapora itiraz etmedim. Bu benim günahım. Eylül'e gerçeği anlatmak için ne gerekiyorsa şahitlik ederim."
     kemal "Ama ertesi hafta eski defterleri tasnif ederken şunu buldum. Bak, tarihe bak."
 
+    show deniz tense at ms_react_lean("left")
     narrator "İşaret ettiği satıra eğiliyorum. Sizin gecenizden tam on yıl önceki bir tarih. Altında el yazısıyla düşülmüş aynı arıza notu: “00:17 — Güney geçidi kilit arızası. Bir yolcu Peron 3 yönünde kayıp.”"
+    show deniz tense at ms_left("deniz")
     narrator "Satırın kenarına kurşun kalemle, neredeyse silinmiş bir soru işareti konmuş. Kâğıdın geri kalanı ise dikiş yerinden düzgünce yırtılıp çıkarılmış."
 
     mono "O geceki geçit arızası ilk değilmiş. On yıl önce de aynı kapı, aynı dakika içinde kilitlenmiş."
 
     deniz "“Peron 3 yönünde kayıp” ne demek? O yolcuya ne oldu?"
+    show kemal guilty at ms_react_sigh("right")
     kemal "Ertesi sabahki sayfa koparılmış. Ben göreve başladığımda o sayfa zaten yoktu. O yüzden yedi yıl önce o kilit yine 00:17'de takıldığında... sadece şefin soruşturmasından değil, bu istasyondan da korktum."
+    show kemal guilty at ms_right("kemal")
 
     narrator "Kemal pirinç anahtarlığından küçük, kararmış bir anahtarı çıkarıp masanın üstüne bırakıyor."
 
@@ -235,6 +253,7 @@ label s09_ending_record:
         kemal "Bunu o gece yazıp hiç asmamıştım. Artık çekmecede durmasının bir anlamı yok."
 
     kemal "Biri arşivin alt rafının anahtarı. Diğeri de o gecenin asılmamış ilanı. Önce Eylül'e gerçeği götür, Deniz. Sonra geri dönersen... on yıl önceki o kayıp sayfayı birlikte ararız."
+    show deniz soft at ms_left("deniz") with dissolve
     deniz "Götüreceğim, Kemal Bey. Ve o sayfayı da yarım bırakmayacağım."
 
     $ ms_play_sfx("clock_tick")
@@ -256,12 +275,13 @@ label s09_ending_untraveled:
     $ ms_record_ending("gitmedigin_yer")
     $ ms_add_memory("mem_ending_gitmedigin_yer")
     $ ms_play_sfx("footsteps")
+    $ ms_play_ambient("rain_loop")
     $ ms_play_music("ambient_theme")
 
     scene bg platform_3 with mist_fade
     show fx train_headlights
-    show deniz at ms_left("deniz") with dissolve
-    show arda at ms_right("arda") with dissolve
+    show deniz neutral at ms_left("deniz") with dissolve
+    show arda excited at ms_right("arda") with dissolve
 
     narrator "Ana geçitten ayrılıp gece karanlığındaki Peron 3'e doğru iniyorum. Uzakta, duran trenin iki farı ıslak rayların üstünde altın ve camgöbeği iki uzun çizgi çekiyor."
 
@@ -270,9 +290,13 @@ label s09_ending_untraveled:
     narrator "Bileti elime alıyorum. Mürekkebi hâlâ nemli: Kalkış saati 00:17. Peron 03. Varış yeri ise tamamen boş."
 
     if active_route == "arda":
+        show arda shocked at ms_react_shock("right")
         arda "Makinenin şeridi yıllardır bitikti... Gerçekten senin için bastı. Üstünde nereye gideceği bile yazmıyor."
+        show arda excited at ms_right("arda")
     elif ms_has_flag("flag_cross_route_ending"):
+        show arda shocked at ms_react_shock("right")
         arda "Hey — gerçekten buraya mı indin? Az önce çizelgedeki o boşluktan bahsederken şaka yapıyorsun sanmıştım. Biletin üstüne baksana."
+        show arda excited at ms_right("arda")
 
     deniz "Varış yeri boş. Çünkü bu tren geçmişe gitmiyor."
 
@@ -288,8 +312,11 @@ label s09_ending_untraveled:
     else:
         arda "Gerçekten adım atacak mısın? Ne olduğunu bile bilmiyoruz."
 
+    show deniz soft at ms_left("deniz") with dissolve
     deniz "Yedi yıl önce yanlış bir hikâyeye inanıp bindim o trene. Bu kez gözüm kapalı binmeyeceğim. Ama bu istasyonun neden 00:17'de durduğunu bulmadan da buradan çıkamayacağım."
+    show arda excited at ms_react_nod("right")
     arda "O zaman en azından yalnız gitme. Bu konsolun arkasında ne varsa birlikte çözelim."
+    show arda excited at ms_right("arda")
 
     narrator "Elimdeki boş bileti çeviriyorum. Kartonun arka yüzünde, ince kurşun kalemle değil, eski istasyon mührüyle basılmış tek bir satır seçiliyor."
     narrator "“HERKES UYURKEN BAŞKA BİR EVRENE BİLET KESİLEN YER — PERON 03.”"
@@ -297,6 +324,7 @@ label s09_ending_untraveled:
     mono "Eylül bu istasyonda, gerçek dünyada hâlâ beni bekliyor. Ve önümde, gitmediğim bütün ihtimallere açılan tek bir eşik duruyor."
 
     $ ms_play_sfx("distant_train")
+    show bg platform_3 at ms_cam_tremor
     narrator "Uzak raylardan alçak bir uğultu yükseliyor. Deniz vagonun eşiğinde duruyor — ne tamamen içeride ne tamamen dışarıda."
 
     call screen chapter_end_card("gitmedigin_yer")

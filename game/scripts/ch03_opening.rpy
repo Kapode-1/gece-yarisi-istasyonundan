@@ -45,8 +45,8 @@ label c3_s01_half_past_seventeen:
     mono "Ne tam 00:17, ne de 00:18. Sanki altmış yıllık koca bina derin bir nefes almış da henüz vermemiş gibi."
 
     if ch02_ending == "c2_sahibine_ulasan_zarf":
-        show deniz at ms_left("deniz") with dissolve
-        show nevin at ms_right("nevin") with dissolve
+        show deniz soft at ms_enter_left("deniz")
+        show nevin neutral at ms_enter_right("nevin")
         narrator "Yanımda elinde küçük, yıpranmış ahşap bir saatçi alet çantasıyla Nevin duruyor. On yedi yıl sonra ilk kez garın kapısından kendi adımıyla giriyor."
         nevin "Babamın veda mektubunu bu sabah yeniden okudum, Deniz."
         deniz "Buraya dönmek hâlâ ağır geliyor mu?"
@@ -56,8 +56,8 @@ label c3_s01_half_past_seventeen:
         nevin "Yukarıdaki mekanizma kapağı yıllar sonra ilk kez aralık duruyor."
 
     elif ch02_ending == "c2_kirilan_suskunluk":
-        show deniz at ms_left("deniz") with dissolve
-        show kemal at ms_right("kemal") with dissolve
+        show deniz neutral at ms_enter_left("deniz")
+        show kemal neutral at ms_enter_right("kemal")
         narrator "Kemal, ceketinin cebinden dün gece saat kasasının içinden kurşun kalemle kopyaladığı küçük kâğıt şeridi çıkarıyor."
         kemal "Bütün gün o kazımayı düşündüm, Deniz. '1966 · 00:17.'"
         deniz "Yani Rıfat Usta'nın bile genç olduğu yıl."
@@ -67,8 +67,8 @@ label c3_s01_half_past_seventeen:
         kemal "Saat kulesinin kilidi yıllardır paslıydı — bu akşam kendi kendine açılmış gibi aralık duruyor."
 
     else:
-        show deniz at ms_left("deniz") with dissolve
-        show arda at ms_right("arda") with dissolve
+        show deniz neutral at ms_enter_left("deniz")
+        show arda excited at ms_enter_right("arda")
         narrator "Arda el fenerini avucumdaki yan yana iki karton bilete tutuyor: 0017-A ve 0017-B."
         arda "Sabah Nevin Hanım'a babasının zarfını bıraktıktan sonra arka yüzdeki harita iyice koyulaştı, gördün mü?"
         deniz "Gördüm. Dün gece sadece silik bir çizgiydi."
@@ -98,7 +98,7 @@ label c3_s01_half_past_seventeen:
 ## ============================================================================
 label c3_s02_clock_tower_landing:
     $ ms_set_scene_meta("c3_s02_clock_tower_landing", "23:10 / KULE EŞİĞİ", "Kule Eşiği")
-    $ ms_play_music(None)
+    $ ms_play_music("mystery_tension")
 
     scene bg c3_clock_tower with mist_fade
     show fx amber_aura
@@ -114,12 +114,14 @@ label c3_s02_clock_tower_landing:
         "Aşağıda herkesle buluşmadan önce saat kulesinin taş duvarını ve tezgâhını dikkatlice tara — altmış yıllık üç iz seni bekliyor."
     )
 
-    show deniz at ms_left("deniz") with dissolve
-    show arda at ms_right("arda") with dissolve
+    show deniz neutral at ms_left("deniz") with dissolve
+    show arda excited at ms_right("arda") with dissolve
 
     if ms_knows("fact_c3_founding_1966"):
         deniz "Şu taş duvardaki döküm plakete bak, Arda: '1966 · 00:17 — Kıyı vapurundan yürüyen son yolcu yetişsin diye.'"
+        show arda shocked at ms_react_shock("right")
         arda "Bir saniye... Yani 00:17 uğursuz bir saat değilmiş! Sadece vapurdan inen insanlar yokuşu çıkıp trene yetişsin diye seçilmiş."
+        show arda excited at ms_right("arda")
         deniz "Ve saati kuran genç usta da Nevin'in babası Rıfat Usta'ymış."
     else:
         deniz "Bu kule düşündüğümden çok daha eski, Arda. Her parçada altmış yıllık el işçiliği var."
@@ -127,7 +129,9 @@ label c3_s02_clock_tower_landing:
 
     if ms_knows("fact_c3_coastal_spur"):
         deniz "Masadaki 1966 haritasında Peron 3'ün nereye gittiği açıkça çizili. Hiçliğe değil — şehrin ucundaki Kıyı Feneri İskelesi'ne."
+        show arda excited at ms_react_lean("right")
         arda "1967'de bütçe yüzünden iptal edilmiş! Kırmızı damgayı gördüm: 'Gitmediğin Yer.'"
+        show arda excited at ms_right("arda")
         arda "Yani Peron 3'ün tabelasında yazan o cümle, aslında yarım bırakılmış gerçek bir kıyı hattının lakabıymış!"
 
     if ms_knows("fact_c3_two_tickets_arc"):
@@ -149,7 +153,7 @@ label c3_s02_clock_tower_landing:
 ## ============================================================================
 label c3_s03_the_five_at_midnight:
     $ ms_set_scene_meta("c3_s03_the_five_at_midnight", "23:40 / ANA SALON", "Gece Yarısına Yirmi Kala")
-    $ ms_play_music("ambient_theme")
+    $ ms_play_music("warm_memory")
 
     scene bg waiting_hall with slow_dissolve
     show fx amber_aura
@@ -157,14 +161,14 @@ label c3_s03_the_five_at_midnight:
     narrator "Ana bekleme salonunun uzun ahşap banklarının yanında ilk kez beş kişi bir aradayız: Eylül, Kemal, Arda, Nevin ve ben."
     narrator "Arda gişenin arkasındaki eski elektrikli demlikten beş karton bardak sıcak çay doldurup herkese uzatıyor."
 
-    show deniz at ms_left("deniz") with dissolve
-    show arda at ms_right("arda") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
+    show arda excited at ms_right("arda") with dissolve
 
     arda "İstasyonun tek çalışan cihazı şu çay demliği olabilir. Şeker isteyen?"
     deniz "Şekersiz, biliyorsun."
 
     hide arda with dissolve
-    show eylul at ms_right("eylul") with dissolve
+    show eylul warm at ms_right("eylul") with dissolve
 
     eylul "Benimkini de şekersiz koymuşsun, sağ ol Arda."
     narrator "Eylül bardağını avuçlayıp bana kısa, sıcak bir bakış atıyor. İki gece önceki gerginlikten eser yok."
@@ -181,11 +185,14 @@ label c3_s03_the_five_at_midnight:
     else:
         eylul "Hâlâ her şey tuhaf geliyor ama... en azından bu kez kimse kapının arkasında tek başına kalmadı."
 
+    hide deniz with dissolve
     hide eylul with dissolve
     show kemal guilty at ms_left("kemal") with dissolve
     show nevin stern at ms_right("nevin") with dissolve
 
+    show kemal guilty at ms_react_lean("left")
     narrator "Kemal çay bardağını masaya bırakıp Nevin'in karşısında hafifçe öne eğiliyor. Sesi alçak ama bu kez hiç titremiyor."
+    show kemal guilty at ms_left("kemal")
 
     kemal "Nevin Hanım... On yedi yıl önce o sabah şef defterden sayfayı yırttığında karşı çıkmadım."
     kemal "Babanın bana emanet ettiği zarfı da utancımdan dükkânına kadar götüremedim. Bunun bir bahanesi yok. Özür dilerim."
@@ -193,7 +200,7 @@ label c3_s03_the_five_at_midnight:
     narrator "Salonda kısa, dürüst bir sessizlik oluyor. Nevin gözlüğünü hafifçe düzeltip Kemal'e bakıyor."
 
     nevin "On yedi yılı tek bir özür geri getirmez, Kemal Bey. Bunu ikimiz de biliyoruz."
-    show nevin at ms_right("nevin") with dissolve
+    show nevin neutral at ms_right("nevin") with dissolve
     if ms_knows("fact_c2_chief_coverup"):
         nevin "Ama o karbon kopyayı çöpten alıp saklamasaydın, ben babamın bana kırgın olduğunu sanarak ömrümü bitirecektim."
         nevin "Aynı masada çay içebiliyorsak... o yük ikimizin de sırtından biraz inmiş demektir."
@@ -202,13 +209,14 @@ label c3_s03_the_five_at_midnight:
         $ ms_add_fact("fact_c2_chief_coverup")
         nevin "Demek o gece her şeyi yakıp atmamışsın, Kemal Bey... Bunu saklamadan söylemen bile yükümüzü biraz indiriyor."
 
-    show kemal at ms_left("kemal") with dissolve
+    show kemal neutral at ms_react_sigh("left")
     narrator "Kemal'in omuzları yıllar sonra ilk kez gerçekten gevşiyor. Başını hafifçe öne eğip teşekkür ediyor."
+    show kemal neutral at ms_left("kemal")
 
     hide kemal with dissolve
-    show deniz at ms_left("deniz") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
     hide nevin with dissolve
-    show eylul at ms_right("eylul") with dissolve
+    show eylul warm at ms_right("eylul") with dissolve
 
     eylul "Gece yarısına yirmi dakika kaldı, Deniz."
     eylul "Bütün bu parçaları birleştirdikten sonra... bu gece 00:17'den neyle çıkmak istiyorsun?"
@@ -221,20 +229,24 @@ label c3_s03_the_five_at_midnight:
 
         "Eylül'e bak: “Geçmişi çözmek için değil, seninle ve kendimle gerçekten ileri yürüyebilmek için.”":
             $ ms_apply_choice("c3_03_choose_future", rel_deltas={"eylul": 8}, add_flags=["flag_c3_choose_future"])
+            show eylul warm at ms_react_nod("right")
             eylul "Bunu doğrudan gözlerime bakarak söylediğin için teşekkür ederim, Deniz."
+            show eylul warm at ms_right("eylul")
             eylul "O zaman bu gece hangi kapı açılırsa açılsın, geriye bakmadan çıkalım."
 
         "Nevin ve Kemal'e dön: “Altmış yıllık bu emeği ve kırılan suskunluğu eksiksiz onarmak için.”":
             $ ms_apply_choice("c3_03_honor_legacy", rel_deltas={"kemal": 6, "nevin": 6}, add_flags=["flag_c3_honor_legacy"])
             hide eylul with dissolve
-            show nevin at ms_right("nevin") with dissolve
+            show nevin neutral at ms_react_nod("right")
             nevin "Babam bunu duysa gurur duyardı. Hadi, yarım kalan tek bir diş bile bırakmayalım."
+            show nevin neutral at ms_right("nevin")
 
         "Arda'ya dön: “Peron 3'ün bittiği yeri kendi gözümle görüp bu istasyonun son sırrını tamamlamak için.”":
             $ ms_apply_choice("c3_03_seek_horizon", rel_deltas={"arda": 8}, add_flags=["flag_c3_seek_horizon"])
             hide eylul with dissolve
-            show arda at ms_right("arda") with dissolve
+            show arda excited at ms_react_nod("right")
             arda "İşte benim tanıdığım Deniz! Bu gece son sinyalin nereye çıktığını kesin göreceğiz."
+            show arda excited at ms_right("arda")
 
     jump c3_s04_last_departure_choice
 
@@ -244,12 +256,12 @@ label c3_s03_the_five_at_midnight:
 ## ============================================================================
 label c3_s04_last_departure_choice:
     $ ms_set_scene_meta("c3_s04_last_departure_choice", "23:58 / ÜÇ PERON EŞİĞİ", "Son Makas")
-    $ ms_play_music(None)
+    $ ms_play_music("mystery_tension")
 
-    scene bg last_train with slow_dissolve
+    scene bg last_train at ms_cam_gentle_zoom with slow_dissolve
     show fx train_headlights
-    show deniz at ms_left("deniz") with dissolve
-    show nevin at ms_right("nevin") with dissolve
+    show deniz neutral at ms_left("deniz") with dissolve
+    show nevin neutral at ms_right("nevin") with dissolve
 
     narrator "Saat 23:58. Üç peronun kesiştiği ana geçitte yağmur tamamen durmuş; havada serin bir deniz kokusu var."
     narrator "Peron 3'teki trenin sarı farları sisin içinden yumuşakça yanıyor. Önümüzde son üç yol açılıyor."
@@ -258,13 +270,13 @@ label c3_s04_last_departure_choice:
     nevin "İstersen benimle gel, Deniz — feneri tutacak sakin bir ele ihtiyacım var."
 
     hide nevin with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show kemal neutral at ms_right("kemal") with dissolve
 
     kemal "Üçüncü hattın bittiği yerde eski taş makas kulübesi var. Altmış yıl önce o makası kapatan emekli şef Rasim Usta hâlâ orada oturur."
     kemal "Eğer bu istasyonun 1966'da neden 00:17'ye kurulduğunu yaşayan son tanığından dinlemek istiyorsan, Arda'yla oraya yürüyelim."
 
     hide kemal with dissolve
-    show eylul at ms_right("eylul") with dissolve
+    show eylul warm at ms_right("eylul") with dissolve
 
     eylul "Ya da... elimizde yan yana iki boş Peron 3 bileti var, Deniz."
     eylul "İki gecedir o vagonun eşiğinde duruyoruz. İstersen Arda'yla birlikte kapısından içeri binelim ve rayların bizi nereye götürdüğünü kendi gözümüzle görelim."

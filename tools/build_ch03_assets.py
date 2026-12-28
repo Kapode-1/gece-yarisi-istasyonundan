@@ -9,12 +9,13 @@ Build all Chapter 03 (00:19 / Peron 3'ün Ötesi — Season 1 Finale) assets:
 
 import math
 from collections import deque
+import os
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
-ROOT = Path("/home/antigravity/gece-yarisi-istasyonundan")
+ROOT = Path(__file__).resolve().parent.parent
 GAME = ROOT / "game"
-ART = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/6bedb761-dbc3-4fb0-ae2c-50d00a03cfb1")
+ART = Path(os.environ.get("MS_ARTIFACTS_DIR", str(Path(__file__).resolve().parent.parent / "artifacts")))
 SHEET = ART / "ms_ch03_option1_2x2_1798341239343.jpg"
 
 F_SERIF = str(GAME / "fonts" / "DisplaySerif.ttf")
@@ -248,12 +249,12 @@ def build_ch03_props():
         d.line((tx + 20, ty + 170, tx + tw - 20, ty + 170), fill=(166, 138, 98, 255), width=2)
         d.text((tx + 24, ty + 184), "VARIŞ YERİ:", font=f_mono_sm, fill=(104, 84, 62, 255))
         d.rectangle((tx + 24, ty + 208, tx + tw - 24, ty + 242), fill=(224, 210, 182, 255), outline=(156, 126, 86, 255), width=1)
-        d.text((tx + 44, ty + 216), "[ GİTMEDİĞİN YER ]", font=f_mono_sm, fill=(46, 74, 88, 255))
+        d.text((tx + 40, ty + 216), "« GİTMEDİĞİN YER »", font=f_mono_sm, fill=(46, 74, 88, 255))
         d.text((tx + 24, ty + 258), "İki kişilik geçiş onaylı", font=f_ital_sm, fill=(78, 58, 44, 255))
     d.text((104, 422), "ARKA YÜZ: “Emanet sahibine ulaştığında kapı iki kişiye açılır.”", font=f_ital_sm, fill=(166, 203, 224, 255))
     im.save(pdir / "prop_c3_two_tickets.png", optimize=True)
 
-    # 3. prop_c3_spur_map.png — Cancelled 1967 Coastal Spur Map
+    # 3. prop_c3_spur_map.png — Cancelled 1967 Coastal Spur Map (ties flush perpendicular along curved track)
     im, d = _prop_base()
     # Aged parchment chart
     d.rectangle((48, 42, 732, 438), fill=(228, 214, 184, 255), outline=(156, 124, 78, 255), width=3)
@@ -269,13 +270,19 @@ def build_ch03_props():
     # Main line (Peron 1 & 2) going up-left to right-top
     d.line((96, 168, 430, 146), fill=(72, 62, 54, 255), width=4)
     d.text((104, 128), "PERON 1 & 2 (ANA HAT)", font=f_mono_sm, fill=(78, 64, 52, 255))
-    # Platform 3 spur curving down to pier in sea
+    # Platform 3 spur curving down to pier in sea — draw exact perpendicular cross-ties along every segment
     spur_pts = [(130, 166), (220, 218), (336, 268), (470, 304), (586, 304)]
+    for (x0, y0), (x1, y1) in zip(spur_pts[:-1], spur_pts[1:]):
+        seg_len = math.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / seg_len, (y1 - y0) / seg_len
+        nx, ny = -uy, ux  # perpendicular normal
+        steps = max(2, int(seg_len // 22))
+        for s_idx in range(1, steps):
+            t = s_idx / float(steps)
+            px = x0 + (x1 - x0) * t
+            py = y0 + (y1 - y0) * t
+            d.line((px - nx * 8, py - ny * 8, px + nx * 8, py + ny * 8), fill=(116, 46, 40, 255), width=2)
     d.line(spur_pts, fill=(146, 44, 42, 255), width=5)
-    # Cross-ties along spur
-    for sx in range(160, 580, 28):
-        sy = int(185 + (sx - 160) * 0.31) if sx < 470 else 304
-        d.line((sx, sy - 8, sx, sy + 8), fill=(116, 46, 40, 255), width=2)
     # Nodes
     nodes = [
         (130, 166, "ANA GAR", (42, 32, 28, 255), 84, 186),
@@ -292,22 +299,32 @@ def build_ch03_props():
     d.text((74, 388), "Not: Raylar iskele taşında biter; deniz feneri 400m ileridedir.", font=f_ital_sm, fill=(76, 58, 44, 255))
     im.save(pdir / "prop_c3_spur_map.png", optimize=True)
 
-    # 4. prop_c3_escapement_pin.png — Straightened 17th Tooth & Escapement Diagram
+    # 4. prop_c3_escapement_pin.png — Straightened 17th Tooth on 60-Tooth Gear & Escapement Diagram
     im, d = _prop_base()
     d.rectangle((48, 42, 732, 438), fill=(26, 20, 34, 255), outline=(188, 150, 86, 255), width=2)
-    cx, cy = 236, 240
-    # Outer brass gear ring
-    for i in range(24):
-        ang = math.radians(i * 15)
-        r_in, r_out = 104, 128
+    cx, cy = 232, 246
+    # True 60-tooth brass gear wheel (tooth #17 highlighted in silver-cyan!)
+    for i in range(60):
+        ang = math.radians(i * 6 - 90)
+        r_in, r_out = 104, 126
         x1 = cx + math.cos(ang) * r_in
         y1 = cy + math.sin(ang) * r_in
         x2 = cx + math.cos(ang) * r_out
         y2 = cy + math.sin(ang) * r_out
-        col = (146, 214, 224, 255) if i == 17 else (214, 174, 96, 255)
-        d.line((x1, y1, x2, y2), fill=col, width=7 if i == 17 else 5)
-    d.ellipse((cx - 106, cy - 106, cx + 106, cy + 106), fill=(48, 36, 24, 255), outline=(224, 186, 108, 255), width=5)
-    d.ellipse((cx - 46, cy - 46, cx + 46, cy + 46), fill=(26, 20, 34, 255), outline=(186, 148, 82, 255), width=3)
+        is_17 = (i == 17)
+        col = (146, 224, 236, 255) if is_17 else (214, 174, 96, 255)
+        d.line((x1, y1, x2, y2), fill=col, width=5 if is_17 else 3)
+    # Callout ring on straightened 17th tooth
+    ang17 = math.radians(17 * 6 - 90)
+    t17x, t17y = cx + math.cos(ang17) * 124, cy + math.sin(ang17) * 124
+    d.ellipse((t17x - 13, t17y - 13, t17x + 13, t17y + 13), outline=(146, 224, 236, 255), width=2)
+    d.ellipse((cx - 105, cy - 105, cx + 105, cy + 105), fill=(48, 36, 24, 255), outline=(224, 186, 108, 255), width=4)
+    # 5 interior gothic gear spokes
+    for sp in range(5):
+        a = math.radians(sp * 72 - 90)
+        d.line((cx, cy, cx + math.cos(a) * 102, cy + math.sin(a) * 102), fill=(186, 148, 82, 255), width=6)
+    d.ellipse((cx - 42, cy - 42, cx + 42, cy + 42), fill=(26, 20, 34, 255), outline=(186, 148, 82, 255), width=3)
+    d.text((cx, cy), "60 DİŞ", font=f_mono_sm, fill=(244, 208, 138, 255), anchor="mm")
     # Escapement anchor arm above gear
     d.line((cx - 64, cy - 134, cx, cy - 160), fill=(238, 204, 132, 255), width=6)
     d.line((cx + 64, cy - 134, cx, cy - 160), fill=(238, 204, 132, 255), width=6)
@@ -452,6 +469,7 @@ def build_ch03_props():
         sheet.alpha_composite(pim, (px, py))
         sd.text((px + 6, py + 348), lbl, font=f_mono_md, fill=(214, 210, 228, 255))
     sd.text((54, 960), "Tüm metinler gömülü Türkçe TTF fontlarıyla, sıfır harici görsel kotasıyla üretilmiştir.", font=f_ital_md, fill=(166, 203, 224, 255))
+    ART.mkdir(parents=True, exist_ok=True)
     out_sheet = ART / "ch03_preview_props_code.jpg"
     sheet.convert("RGB").save(out_sheet, quality=92)
     print(f"Saved {out_sheet}")

@@ -18,11 +18,14 @@ label c3_s06_zero_eighteen:
     if ch03_route == "tower":
         scene bg c3_clock_tower with flash_amber
         show fx amber_aura
+        show fx clockwork_freed
         show fx golden_motes
-        show nevin at ms_right("nevin") with dissolve
-        show deniz at ms_left("deniz") with dissolve
+        show nevin neutral at ms_right("nevin") with dissolve
+        show deniz soft at ms_left("deniz") with dissolve
         narrator "Saat kulesinin bütün pirinç dişlileri on yedi yıl sonra ilk kez tek bir akıcı nefesle dönüyor. Dev yelkovan cam kadranın üstünde 00:18 çizgisine temiz, tok bir sesle oturuyor."
+        show nevin neutral at ms_react_sigh("right")
         nevin "Geçti... Babamın saati sonunda 00:18'e geçti."
+        show nevin neutral at ms_right("nevin")
         deniz "Şimdi aşağı inelim. Eylül bizi bekliyor — ve rayların ucundaki deniz feneri ilk kez buradan görünüyor."
         $ ms_play_sfx("footsteps")
         jump c3_s07a_future_pier
@@ -31,20 +34,22 @@ label c3_s06_zero_eighteen:
         scene bg c3_signal_box with flash_amber
         show fx amber_aura
         show fx golden_motes
-        show rasim at ms_right("rasim") with dissolve
-        show kemal at ms_left("kemal") with dissolve
+        show rasim warm at ms_right("rasim") with dissolve
+        show kemal neutral at ms_left("kemal") with dissolve
         narrator "Eski makas kulübesinin duvarındaki küçük istasyon saati aynı saniyede tık sesiyle 00:18'e atlıyor. Dışarıdaki yağmur tamamen kesiliyor."
         kemal "Rasim abi... Duydun mu? Kule saati on yedi yıl sonra ilk kez 00:18 vurdu."
+        show rasim warm at ms_react_nod("right")
         rasim "Duydum, Kemal. Hadi fenerleri alın — 1966'dan kalan son makasın nereye çıktığını artık gözünüzle görün."
+        show rasim warm at ms_right("rasim")
         $ ms_play_sfx("footsteps")
         jump c3_s07b_founding_echo
 
     else:
-        scene bg c2_carriage_interior with flash_cyan
+        scene bg c2_carriage_interior at ms_cam_train_sway with flash_cyan
         show fx train_headlights
         show fx golden_motes
-        show eylul at ms_right("eylul") with dissolve
-        show deniz at ms_left("deniz") with dissolve
+        show eylul warm at ms_right("eylul") with dissolve
+        show deniz soft at ms_left("deniz") with dissolve
         narrator "Vagonun koridorundaki analog saat 00:17'den kurtulup 00:18'e geçiyor. Camın ötesindeki koyu sis yerini gümüş ay ışığına ve deniz fenerine bırakıyor."
         eylul "Saat 00:18 oldu, Deniz. Ve tren yavaşlıyor..."
         deniz "Geldik. Peron 3'ün ötesine sonunda ulaştık."
@@ -60,21 +65,23 @@ label c3_s08_beyond_the_rails:
     $ ms_play_ambient("sea_waves")
     $ ms_play_music("dawn_piano")
 
-    scene bg c3_coastal_pier with slow_dissolve
+    scene bg c3_coastal_pier at ms_cam_pan_slow(20) with slow_dissolve
     show fx dawn_glow
     show fx wind_gusts
 
     narrator "Doğu ufkunda ince, soluk altın-pembe bir şafak çizgisi beliriyor. Deniz sakin; fenerin sıcak ışığı gün ağarırken yavaşça yumuşuyor."
     narrator "Rayların bittiği taş iskelede altı kişi yan yana duruyor: Eylül, Kemal, Arda, Nevin, Rasim Usta ve ben."
 
-    show deniz at ms_left("deniz") with dissolve
-    show rasim at ms_right("rasim") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
+    show rasim warm at ms_right("rasim") with dissolve
 
     narrator "Rasim Usta yün kazağının cebinden altmış yıldır sakladığı ağır, sekizgen bir pirinç jeton çıkarıp avucuma bırakıyor."
 
     rasim "1966 açılış gecesinden kalma son hatıra jetonu, Deniz. Üstünde '00:17 — Peron 3' yazar."
     if rel_rasim >= 58:
+        show rasim warm at ms_react_nod("right")
         rasim "Arka kenarına bak — Mimar Halit Bey'in açılış gecesi bana fısıldadığı satırı kendi elimle kazımıştım: 'Geç kalanı değil, yürümekten vazgeçeni bekler bu gar.' Bunu sadece yüreği açık birine bırakabilirdim."
+        show rasim warm at ms_right("rasim")
     else:
         rasim "Ama benim için artık anlamı şu: raylar biter, yol bitmez. Bu emanet artık senin cebinde dursun."
 
@@ -85,7 +92,7 @@ label c3_s08_beyond_the_rails:
     deniz "Teşekkür ederim, Rasim Usta. Bunu ömrüm boyu saklayacağım."
 
     hide rasim with dissolve
-    show eylul at ms_right("eylul") with dissolve
+    show eylul warm at ms_right("eylul") with dissolve
 
     eylul "Saat neredeyse 00:19'u geçip gerçek sabaha dönüyor, Deniz."
     eylul "Üç gecedir bu istasyonun içindeydik. Şimdi her şey yerini buldu — peki biz bu şafakta hangi adımı atacağız?"
@@ -137,11 +144,11 @@ label c3_s09_ending_morning_train:
         dial_img="images/props/prop_clock_dial_0019.png"
     )
 
-    scene bg c3_dawn_station with slow_dissolve
+    scene bg c3_dawn_station at ms_cam_gentle_zoom with slow_dissolve
     show fx dawn_glow
     show fx golden_motes
-    show deniz at ms_left("deniz") with dissolve
-    show eylul at ms_right("eylul") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
+    show eylul warm at ms_right("eylul") with dissolve
 
     narrator "Güneşin ilk sıcak altın-pembe ışıkları eski taş garın kemerlerinden içeri doluyor. Gece yarısının soğuk gölgeleri yerini berrak bir sabaha bırakmış."
     narrator "Kapının üstündeki büyük pirinç saate baktığımda yelkovan sakin, düzenli tıkırtılarla 00:19'u çoktan geride bırakmış; artık şehrin gerçek saatini gösteriyor."
@@ -154,14 +161,16 @@ label c3_s09_ending_morning_train:
     narrator "Gişenin arkasında Kemal son nöbetini gülümseyerek tamamlıyor; yanında Arda yeni sefer çizelgesini panoya asıyor."
 
     hide eylul with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show kemal neutral at ms_right("kemal") with dissolve
 
     kemal "Sabah 07:15 sahil trenine iki bilet mi, Deniz?"
     deniz "İki bilet, Kemal Bey. Bu kez varış yeri belli olsun — ve Peron 1'den."
+    show kemal neutral at ms_react_nod("right")
     kemal "Biletleriniz hazır. Güney geçidi de ardına kadar açık, merak etmeyin."
+    show kemal neutral at ms_right("kemal")
 
     hide kemal with dissolve
-    show eylul at ms_right("eylul") with dissolve
+    show eylul warm at ms_step_closer("eylul", "right")
 
     narrator "Kemal camın altından iki taze, normal sabah bileti uzatıyor. Eylül birini alıp ceketinin cebine koyuyor — yedi yıl önceki solmuş biletin tam aksine, kırışıksız ve yeni."
 
@@ -195,18 +204,20 @@ label c3_s09_ending_clockmaker_legacy:
     $ ms_play_ambient("morning_harbor")
     $ ms_play_music("dawn_piano")
 
-    scene bg c3_dawn_station with slow_dissolve
+    scene bg c3_dawn_station at ms_cam_gentle_zoom with slow_dissolve
     show fx dawn_glow
     show fx golden_motes
-    show nevin at ms_left("nevin") with dissolve
-    show kemal at ms_right("kemal") with dissolve
+    show nevin neutral at ms_left("nevin") with dissolve
+    show kemal neutral at ms_right("kemal") with dissolve
 
     narrator "Şafak ışığı yüksek gotik pencerelerden süzülüp ana holün bütün taş sütunlarını altın rengine boyuyor."
     narrator "Kapı üstündeki büyük pirinç saat düzenli, tok ve sağlıklı bir ritimle işliyor — 00:19 çoktan aşılmış, gerçek sabah saatine kavuşmuş."
 
     nevin "Babamın 1966'da kurduğu mekanizma bir altmış yıl daha çalışır. Tek eksiği eğik bir dişle değil, huzurla dönmekmiş."
     if ch01_ending == "kayip_kayit" or ms_has_flag("flag_kemal_forgiven"):
+        show kemal neutral at ms_react_sigh("right")
         kemal "İlk gece arşiv kapısından geri dönmeseydin bu yükle emekli olacaktım, Deniz. Meğer asıl ağırlığı sakladığım gerçekler yapıyormuş."
+        show kemal neutral at ms_right("kemal")
     elif ms_has_flag("flag_kemal_confronted") or ms_has_flag("flag_kemal_cold"):
         kemal "İlk gece bana sertçe yüzleşmem gerektiğini söylediğinde kaçmak istemiştim, Deniz. İyi ki kaçmadım — asıl yükü suskunluk yapıyormuş."
     else:
@@ -218,19 +229,21 @@ label c3_s09_ending_clockmaker_legacy:
         narrator "Kemal, bu gece saklamaktan vazgeçtiği bütün gerçek satırları temiz mürekkeple işlediği kalın siyah gar kayıt defterini Arda'nın önüne bırakıyor."
 
     hide nevin with dissolve
-    show arda at ms_left("arda") with dissolve
+    show arda excited at ms_left("arda") with dissolve
 
     kemal "Anahtarlar da defter de artık senin, Arda. Bir gün bir geçit bozulursa, ilanını kendi elinle as."
+    show arda excited at ms_react_nod("left")
     arda "Söz, Kemal abi. Ama arada bir gelip çay içmezsen bu garın tadı çıkmaz."
+    show arda excited at ms_left("arda")
     if rel_rasim >= 58:
         kemal "Emekli adamın işi ne? Az önce Rasim abi kendi 1966 köstekli saat zincirini bana uzattı — artık rıhtımda bol bol çay içeriz."
     else:
         kemal "Emekli adamın işi ne? Rasim abiyle rıhtımda bol bol otururuz."
 
     hide arda with dissolve
-    show deniz at ms_left("deniz") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
     hide kemal with dissolve
-    show eylul at ms_right("eylul") with dissolve
+    show eylul warm at ms_right("eylul") with dissolve
 
     narrator "Nevin saatçi çantasını kapatıp rıhtım atölyesine doğru gülümseyerek yürürken, Eylül yanıma gelip gün doğumunda parlayan büyük saate bakıyor."
 
@@ -253,11 +266,11 @@ label c3_s09_ending_open_horizon:
     $ ms_play_ambient("sea_waves")
     $ ms_play_music("dawn_piano")
 
-    scene bg c3_coastal_pier with slow_dissolve
+    scene bg c3_coastal_pier at ms_cam_gentle_zoom with slow_dissolve
     show fx dawn_glow
     show fx golden_motes
-    show deniz at ms_left("deniz") with dissolve
-    show rasim at ms_right("rasim") with dissolve
+    show deniz soft at ms_left("deniz") with dissolve
+    show rasim warm at ms_right("rasim") with dissolve
 
     narrator "Kıyı Feneri İskelesi'nde gün tamamen ağarırken, karşı burundaki deniz fenerinin sarı lambası sabah ışığına karışıp sönüyor."
     narrator "Rayların hemen üstünde duran Peron 3 vagonunun farları son kez sıcakça yanıp sönüyor — altmış yıllık sessiz sefer artık huzurla dinleniyor."
@@ -265,12 +278,14 @@ label c3_s09_ending_open_horizon:
     rasim "Görüyor musun, evlat? Ne bir patlama oldu ne bir mucize. Sadece işi biten eski bir tren farlarını kapattı."
     deniz "Bir daha 00:17'de kalkmayacak mı?"
     if rel_rasim >= 58:
+        show rasim warm at ms_react_nod("right")
         rasim "Bu şehirde biri yine söyleyecek sözünü yarım bırakıp kapıda kalmadıkça... hayır. Senin gibi rayın ucuna kadar yürümeye cesaret eden biri çıkınca benim nöbetim de tamamlandı."
+        show rasim warm at ms_right("rasim")
     else:
         rasim "Bu şehirde biri yine söyleyecek sözünü yarım bırakıp kapıda kalmadıkça... hayır. Artık rahat uyuyabilir."
 
     hide rasim with dissolve
-    show arda at ms_right("arda") with dissolve
+    show arda excited at ms_right("arda") with dissolve
 
     if ch01_ending == "gitmedigin_yer" or ms_has_flag("flag_arda_allied"):
         arda "İlk gece kontrol odasında 'bu sinyali sonuna kadar takip edelim' dediğin an böyle bir sabaha çıkacağımızı hiç tahmin etmemiştim, Deniz."
@@ -282,7 +297,7 @@ label c3_s09_ending_open_horizon:
     arda "Bak bu hayatımda duyduğum en iyi mühendislik tavsiyesi."
 
     hide arda with dissolve
-    show eylul at ms_right("eylul") with dissolve
+    show eylul warm at ms_step_closer("eylul", "right")
 
     narrator "İskelenin ucunda Kemal, Nevin ve Rasim Usta alçak sesle eski günlerden konuşup hafifçe gülümserken, Eylül rüzgârda dağılan saçlarını kulağının arkasına atıp açık denize bakıyor."
 

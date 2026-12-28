@@ -2,11 +2,11 @@
 ## GECE YARISI İSTASYONUNDAN — KARAKTERLER, SAHNELER & CANLI ATL ATMOSFERLERİ
 ## ============================================================================
 
+## Aktif konuşmacıyı takip eden rollback-uyumlu durum değişkeni
+default active_speaker_tag = None
+
 init -2 python:
     import math
-
-    ## Aktif konuşmacıyı takip eden geri çağırım (Pasif karakter karartılmadan geriye çekilir)
-    active_speaker_tag = None
 
     _BREATH_PHASE = {
         "deniz": 0.0,
@@ -24,27 +24,31 @@ init -2 python:
         return _cb
 
     class SpeakerFocusMatrix(object):
-        """Konuşan karakteri net tutar, dinleyeni hafifçe gölgeler ve 0-kota doğal nefes hareketi ekler."""
+        """Konuşan karakteri net ve sıcak ışıkla öne çıkarır, dinleyeni hafifçe gölgeler ve yumuşak nefes ekler."""
         def __init__(self, char_tag):
             self.char_tag = char_tag
             self.phase = _BREATH_PHASE.get(char_tag, 0.0)
 
         def __call__(self, trans, st, at):
             sp = getattr(store, "active_speaker_tag", None)
-            breath = math.sin(st * 1.35 + self.phase)
+            breath = math.sin(st * 1.45 + self.phase)
+            sway = math.sin(st * 0.72 + self.phase * 1.3)
             if sp is None:
-                trans.matrixcolor = BrightnessMatrix(-0.04) * SaturationMatrix(0.95)
-                trans.zoom = 1.00 + breath * 0.0025
-                trans.yoffset = 6 + int(round(breath * 2.5))
+                trans.matrixcolor = BrightnessMatrix(-0.03) * SaturationMatrix(0.96)
+                trans.zoom = 1.00 + breath * 0.004
+                trans.yoffset = 4 + int(round(breath * 3.0))
+                trans.xoffset = int(round(sway * 1.5))
             elif sp == self.char_tag:
-                trans.matrixcolor = BrightnessMatrix(0.03) * SaturationMatrix(1.04)
-                trans.zoom = 1.026 + breath * 0.0035
-                trans.yoffset = int(round(breath * 3.0))
+                trans.matrixcolor = BrightnessMatrix(0.04) * SaturationMatrix(1.06)
+                trans.zoom = 1.028 + breath * 0.006
+                trans.yoffset = int(round(breath * 4.0))
+                trans.xoffset = int(round(sway * 2.0))
             else:
-                trans.matrixcolor = BrightnessMatrix(-0.18) * SaturationMatrix(0.84)
-                trans.zoom = 0.97 + breath * 0.002
-                trans.yoffset = 14 + int(round(breath * 2.0))
-            return 0.05
+                trans.matrixcolor = BrightnessMatrix(-0.17) * SaturationMatrix(0.84)
+                trans.zoom = 0.972 + breath * 0.003
+                trans.yoffset = 12 + int(round(breath * 2.5))
+                trans.xoffset = 0
+            return 0.04
 
 
 ## ============================================================================
@@ -120,33 +124,88 @@ define narrator = Character(
 
 
 ## ============================================================================
-## KARAKTER PORTRELERİ & KONUM TRANSFORMLARI
+## KARAKTER PORTRELERİ & KONUM / GİRİŞ-ÇIKIŞ TRANSFORMLARI
 ## ============================================================================
 
-image deniz        = "images/characters/deniz.png"
-image eylul        = "images/characters/eylul.png"
-image eylul hurt   = "images/characters/eylul_hurt.png"
-image kemal        = "images/characters/kemal.png"
-image kemal guilty = "images/characters/kemal_guilty.png"
-image arda         = "images/characters/arda.png"
-image nevin        = "images/characters/nevin.png"
-image nevin stern  = "images/characters/nevin_stern.png"
-image rasim        = "images/characters/rasim.png"
+image deniz         = "images/characters/deniz.png"
+image deniz neutral = "images/characters/deniz.png"
+image deniz tense   = "images/characters/deniz_tense.png"
+image deniz soft    = "images/characters/deniz_soft.png"
+image eylul         = "images/characters/eylul.png"
+image eylul neutral = "images/characters/eylul.png"
+image eylul hurt    = "images/characters/eylul_hurt.png"
+image eylul warm    = "images/characters/eylul_warm.png"
+image kemal         = "images/characters/kemal.png"
+image kemal neutral = "images/characters/kemal.png"
+image kemal guilty  = "images/characters/kemal_guilty.png"
+image arda          = "images/characters/arda.png"
+image arda neutral  = "images/characters/arda.png"
+image arda excited  = "images/characters/arda_excited.png"
+image arda shocked  = "images/characters/arda_shocked.png"
+image nevin         = "images/characters/nevin.png"
+image nevin neutral = "images/characters/nevin.png"
+image nevin stern   = "images/characters/nevin_stern.png"
+image rasim         = "images/characters/rasim.png"
+image rasim neutral = "images/characters/rasim.png"
+image rasim warm    = "images/characters/rasim_warm.png"
 
 transform ms_left(char_tag):
     anchor (0.5, 1.0)
-    pos (0.27, 1.02)
+    pos (0.25, 0.995)
     function SpeakerFocusMatrix(char_tag)
 
 transform ms_right(char_tag):
     xzoom -1.0
     anchor (0.5, 1.0)
-    pos (0.73, 1.02)
+    pos (0.75, 0.995)
     function SpeakerFocusMatrix(char_tag)
 
 transform ms_center(char_tag):
     anchor (0.5, 1.0)
-    pos (0.50, 1.02)
+    pos (0.50, 0.995)
+    function SpeakerFocusMatrix(char_tag)
+
+## Sinematik Giriş, Çıkış ve Yakınlaşma Hareketleri
+transform ms_enter_left(char_tag):
+    anchor (0.5, 1.0)
+    pos (0.14, 0.995)
+    alpha 0.0
+    parallel:
+        easeout 0.42 pos (0.25, 0.995)
+    parallel:
+        easeout 0.36 alpha 1.0
+    function SpeakerFocusMatrix(char_tag)
+
+transform ms_enter_right(char_tag):
+    xzoom -1.0
+    anchor (0.5, 1.0)
+    pos (0.86, 0.995)
+    alpha 0.0
+    parallel:
+        easeout 0.42 pos (0.75, 0.995)
+    parallel:
+        easeout 0.36 alpha 1.0
+    function SpeakerFocusMatrix(char_tag)
+
+transform ms_exit_left:
+    anchor (0.5, 1.0)
+    parallel:
+        easein 0.34 xoffset -160
+    parallel:
+        easein 0.30 alpha 0.0
+
+transform ms_exit_right:
+    anchor (0.5, 1.0)
+    parallel:
+        easein 0.34 xoffset 160
+    parallel:
+        easein 0.30 alpha 0.0
+
+transform ms_step_closer(char_tag, side="right"):
+    anchor (0.5, 1.0)
+    xzoom (-1.0 if side == "right" else 1.0)
+    pos (0.75 if side == "right" else 0.25, 0.995)
+    easeout 0.38 pos (0.69 if side == "right" else 0.31, 0.995) zoom 1.06
     function SpeakerFocusMatrix(char_tag)
 
 
@@ -251,6 +310,7 @@ transform ms_fx_headlight_pulse:
         repeat
 
 transform ms_fx_gear_bg_spin:
+    ## Takılı 17. diş için kırılmasız (snap'siz) ileri-geri zorlanma salınımı
     anchor (0.5, 0.5)
     pos (0.50, 0.42)
     alpha 0.22
@@ -258,14 +318,26 @@ transform ms_fx_gear_bg_spin:
     zoom 1.45
     rotate 0.0
     block:
-        ease 1.1 rotate 12.0
-        ease 0.14 rotate 9.2
+        easein 1.05 rotate 10.5
+        easeout 0.16 rotate 7.5
         pause 0.35
-        ease 1.1 rotate 21.0
-        ease 0.14 rotate 18.0
-        pause 0.35
-        linear 0.01 rotate 0.0
+        easein 0.95 rotate 14.0
+        easeout 0.18 rotate 10.5
+        pause 0.40
+        ease 1.10 rotate 0.0
+        pause 0.30
         repeat
+
+transform ms_fx_gear_bg_freed:
+    ## Serbest kalmış saat kulesi için kesintisiz 360° yumuşak dönüş
+    anchor (0.5, 0.5)
+    pos (0.50, 0.42)
+    alpha 0.24
+    blend "add"
+    zoom 1.45
+    rotate 0.0
+    linear 28.0 rotate 360.0
+    repeat
 
 transform ms_fx_sunbeams_sweep:
     blend "add"
@@ -307,6 +379,7 @@ image fx cyan_mist        = At(Transform("images/fx/fx_cyan_mist.png", zoom=2.0)
 image fx amber_aura       = At(Transform("images/fx/fx_amber_aura.png", zoom=2.0), ms_fx_amber_breath)
 image fx train_headlights = At(Transform("images/fx/fx_train_headlights.png", zoom=2.0), ms_fx_headlight_pulse)
 image fx clockwork_gears  = At("images/props/prop_c2_gear_wheel.png", ms_fx_gear_bg_spin)
+image fx clockwork_freed  = At("images/props/prop_c2_gear_wheel.png", ms_fx_gear_bg_freed)
 image fx flashback_frame  = At(Transform("images/fx/fx_flashback_frame.png", zoom=2.0), ms_fx_flashback_pulse)
 image fx vignette         = Transform("images/ui/vignette_gothic.png", zoom=2.0)
 
@@ -382,36 +455,36 @@ transform ms_gear_freed_spin(sc=0.58):
 ## ============================================================================
 transform ms_react_shock(side="right"):
     anchor (0.5, 1.0)
-    pos (0.73 if side == "right" else 0.27, 1.02)
+    pos (0.75 if side == "right" else 0.25, 0.995)
     xzoom (-1.0 if side == "right" else 1.0)
     yzoom 1.0
-    ease 0.08 yoffset -28 xzoom (-1.045 if side == "right" else 1.045) yzoom 1.045
+    ease 0.08 yoffset -26 xzoom (-1.045 if side == "right" else 1.045) yzoom 1.045
     ease 0.07 yoffset 6 xoffset 10
     ease 0.07 xoffset -8
     ease 0.09 xoffset 0 yoffset 0 xzoom (-1.02 if side == "right" else 1.02) yzoom 1.02
 
 transform ms_react_sigh(side="right"):
     anchor (0.5, 1.0)
-    pos (0.73 if side == "right" else 0.27, 1.02)
+    pos (0.75 if side == "right" else 0.25, 0.995)
     xzoom (-1.0 if side == "right" else 1.0)
     yzoom 1.0
-    ease 0.38 yoffset 22 xzoom (-0.99 if side == "right" else 0.99) yzoom 0.99
+    ease 0.36 yoffset 20 xzoom (-0.99 if side == "right" else 0.99) yzoom 0.99
     pause 0.18
-    ease 0.45 yoffset 0 xzoom (-1.01 if side == "right" else 1.01) yzoom 1.01
+    ease 0.42 yoffset 0 xzoom (-1.01 if side == "right" else 1.01) yzoom 1.01
 
 transform ms_react_nod(side="right"):
     anchor (0.5, 1.0)
-    pos (0.73 if side == "right" else 0.27, 1.02)
+    pos (0.75 if side == "right" else 0.25, 0.995)
     xzoom (-1.0 if side == "right" else 1.0)
     yzoom 1.0
-    ease 0.14 yoffset 14
-    ease 0.14 yoffset 0
-    ease 0.14 yoffset 10
-    ease 0.16 yoffset 0
+    ease 0.13 yoffset 14
+    ease 0.13 yoffset 0
+    ease 0.13 yoffset 10
+    ease 0.15 yoffset 0
 
 transform ms_react_shiver(side="right"):
     anchor (0.5, 1.0)
-    pos (0.73 if side == "right" else 0.27, 1.02)
+    pos (0.75 if side == "right" else 0.25, 0.995)
     xzoom (-1.0 if side == "right" else 1.0)
     yzoom 1.0
     linear 0.05 xoffset -7
@@ -422,18 +495,18 @@ transform ms_react_shiver(side="right"):
 
 transform ms_react_lean(side="right"):
     anchor (0.5, 1.0)
-    pos (0.73 if side == "right" else 0.27, 1.02)
+    pos (0.75 if side == "right" else 0.25, 0.995)
     xzoom (-1.0 if side == "right" else 1.0)
     yzoom 1.0
     ease 0.28 xzoom (-1.055 if side == "right" else 1.055) yzoom 1.055 yoffset -8
     pause 0.4
     ease 0.35 xzoom (-1.02 if side == "right" else 1.02) yzoom 1.02 yoffset 0
 
-## Sinematik 0-Kota Kamera Hareketleri (Hareketli Vagon & Yavaş Nefes)
+## Sinematik 0-Kota Kamera Hareketleri (Hareketli Vagon, Yavaş Zoom, Pan & Tren Sarsıntısı)
 transform ms_cam_train_sway:
     anchor (0.5, 0.5)
     pos (0.5, 0.5)
-    zoom 1.03
+    zoom 1.035
     block:
         ease 2.6 xoffset 8 yoffset 4
         ease 2.6 xoffset -8 yoffset -3
@@ -445,7 +518,24 @@ transform ms_cam_gentle_zoom:
     anchor (0.5, 0.5)
     pos (0.5, 0.5)
     zoom 1.0
-    ease 14.0 zoom 1.035
+    ease 14.0 zoom 1.038
+
+transform ms_cam_pan_slow(dx=28):
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zoom 1.045
+    xoffset -dx
+    ease 12.0 xoffset dx
+
+transform ms_cam_tremor:
+    anchor (0.5, 0.5)
+    pos (0.5, 0.5)
+    zoom 1.02
+    linear 0.05 xoffset -9 yoffset 4
+    linear 0.05 xoffset 8 yoffset -5
+    linear 0.05 xoffset -6 yoffset 3
+    linear 0.05 xoffset 5 yoffset -2
+    linear 0.06 xoffset 0 yoffset 0
 
 ## Sinematik Geçişler
 define slow_dissolve = Dissolve(0.75)

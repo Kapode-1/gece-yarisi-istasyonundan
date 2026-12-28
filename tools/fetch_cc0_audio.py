@@ -11,7 +11,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-ROOT = Path("/home/antigravity/gece-yarisi-istasyonundan")
+ROOT = Path(__file__).resolve().parent.parent
 AUDIO_DIR = ROOT / "game" / "audio"
 CREDITS_FILE = AUDIO_DIR / "CREDITS.txt"
 UA = "GeceYarisiIstasyonundan/1.1 (YAMORA Interactive RenPy Visual Novel; https://github.com/Kapode-1/gece-yarisi-istasyonundan)"
