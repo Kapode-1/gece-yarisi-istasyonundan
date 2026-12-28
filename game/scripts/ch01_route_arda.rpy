@@ -11,10 +11,10 @@ label s05c_control_room:
     $ ms_play_music("mystery_tension")
 
     camera at ms_cam3d_reset
-    scene bg control_room at ms_z_bg(-160, 1.22) with mist_fade
-    show fx midnight_rain
-    show fx crt_wave_left
-    show fx crt_wave_right
+    scene bg control_room at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_midnight_rain
+    show fx_crt_wave_left
+    show fx_crt_wave_right
     show fg control_room
     camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_enter_left("deniz")
@@ -45,6 +45,7 @@ label s05c_control_room:
 
     ## YENİ MİNİ BULMACA (ROTA C): Analog Sinyal & Tambur Ayarlayıcı
     $ ms_sig_reset(3, 1, 2)
+    camera at ms_cam3d_reset
     call screen puzzle_signal_tuner(
         "00:14 / 00:17 Anons Konsolu Sinyal Kilidi",
         "Konsolun tampon belleğindeki yedi yıl önceki 00:14:22 geçit kaydı parazit altında. Sinyal kilidini %100'e çıkarıp temiz dökümü aç.",
@@ -126,10 +127,10 @@ label s07c_possibility_arda:
     $ ms_play_sfx("distant_train")
 
     camera at ms_cam3d_reset
-    scene bg platform_3 at ms_z_bg(-200, 1.26) with mist_fade
-    show fx p3_train_approach
-    show fx train_headlights
-    show fx midnight_rain
+    scene bg platform_3 at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_p3_train_approach
+    show fx_train_headlights
+    show fx_midnight_rain
     show fg platform_3
     camera at ms_cam3d_train_approach
     show deniz tense at ms_left("deniz") with dissolve

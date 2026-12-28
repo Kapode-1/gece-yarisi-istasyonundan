@@ -107,7 +107,7 @@ screen say(who, what):
     style_prefix "say"
 
     ## Hafif gotik sinema vinyeti (960x540 VRAM optimize -> 2x ölçekli)
-    add "fx vignette"
+    add "fx_vignette"
 
     ## Üst İnce Sinematik HUD (PC + Mobil/Tablet Dokunmatik Uyumlu)
     $ is_mobile_hud = renpy.variant("small") or renpy.variant("touch")
@@ -734,9 +734,9 @@ screen main_menu():
     $ has_existing_save = renpy.newest_slot() is not None
 
     add "bg rainy_city"
-    add "fx moonlight_beams"
-    add "fx midnight_rain"
-    add "fx vignette"
+    add "fx_moonlight_beams"
+    add "fx_midnight_rain"
+    add "fx_vignette"
     add Solid("#0B071288")
 
     ## Sol sinematik tipografi ve filigranlı gotik menü bloğu
@@ -1025,7 +1025,7 @@ screen game_menu(title, scroll=None, yinitial=0.0):
     style_prefix "game_menu"
 
     add "bg waiting_hall"
-    add "fx moonlight_beams"
+    add "fx_moonlight_beams"
     add Solid("#0B0712D4")
 
     hbox:
@@ -1485,7 +1485,7 @@ screen cg_lightbox():
     if cg:
         add Solid("#050309EC")
         add cg["image"] xalign 0.5 yalign 0.45 zoom (0.94 if renpy.variant("small") else 0.86)
-        add "fx vignette"
+        add "fx_vignette"
 
         frame at ms_ui_modal_in:
             xalign 0.5

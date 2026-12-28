@@ -11,12 +11,12 @@ label c2_s05b_lower_archive:
     $ ms_play_music("mystery_tension")
 
     camera at ms_cam3d_reset
-    scene bg archive_room at ms_z_bg(-160, 1.22) with mist_fade
-    show fx archive_lamp
-    show fx golden_motes
+    scene bg archive_room at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_archive_lamp
+    show fx_golden_motes
     show fg archive_room
     camera at ms_cam3d_parallax_gentle
-    show fx amber_aura
+    show fx_amber_aura
     show deniz neutral at ms_enter_left("deniz")
     show kemal guilty at ms_enter_right("kemal")
 
@@ -121,7 +121,7 @@ label c2_s05b_lower_archive:
             kemal "Yine de bu gece yarım bırakmayacağım, Deniz."
 
     $ ms_play_sfx("brass_chime")
-    show bg archive_room at ms_cam_tremor
+    camera at ms_cam3d_tremor
     narrator "Tam o anda tavanın derinliklerinden ağır, tok bir pirinç çan sesi bütün arşivi titretiyor."
     narrator "Masadaki kalemler ve pirinç cetvel hafifçe yerinden oynuyor."
 
@@ -141,14 +141,12 @@ label c2_s07b_clockwork_room:
     $ ms_play_sfx("clock_tick")
 
     camera at ms_cam3d_reset
-    scene bg platform_1 at ms_z_bg(-190, 1.25) with flash_amber
-    show fx amber_aura
-    show fx clockwork_gears
+    scene bg platform_1 at ms_z_bg(-260, 1.09) with flash_amber
+    show fx_amber_aura
+    show fx_clockwork_gears
     show fg platform_1
     camera at ms_cam3d_parallax_gentle
-    show fx amber_aura
-    show fx clockwork_gears
-    show fx golden_motes
+    show fx_golden_motes
     show deniz neutral at ms_left("deniz") with dissolve
     show kemal guilty at ms_right("kemal") with dissolve
 

@@ -11,9 +11,9 @@ label c2_s05c_relay_vault:
     $ ms_play_music("mystery_tension")
 
     camera at ms_cam3d_reset
-    scene bg c2_relay_vault at ms_z_bg(-170, 1.23) with mist_fade
-    show fx vault_lantern
-    show fx crt_wave_vault
+    scene bg c2_relay_vault at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_vault_lantern
+    show fx_crt_wave_vault
     show fg relay_vault
     camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_enter_left("deniz")
@@ -123,7 +123,7 @@ label c2_s05c_relay_vault:
             arda "İlk kez bir veriyi çözmek değil, sadece anlamak istiyorum."
 
     $ ms_play_sfx("brass_chime")
-    show bg c2_relay_vault at ms_cam_tremor
+    camera at ms_cam3d_tremor
     narrator "Taş kemerlerin üstünden ağır, tok bir pirinç çan sesi mahzeni dolduruyor."
     narrator "Osiloskop çizgisi tek bir keskin tepe yapıp yatay bir gümüş çizgiye dönüyor."
 
@@ -143,12 +143,11 @@ label c2_s07c_carriage_interior:
     $ ms_play_music("ambient_theme")
 
     camera at ms_cam3d_reset
-    scene bg c2_carriage_interior at ms_z_bg(-160, 1.22) with mist_fade
-    show fx train_headlights
+    scene bg c2_carriage_interior at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_train_headlights
     show fg carriage_mask
-    camera at ms_cam3d_train_sway
-    show fx train_headlights
-    show fx golden_motes
+    camera at ms_cam3d_parallax_gentle
+    show fx_golden_motes
     show deniz neutral at ms_left("deniz") with dissolve
     show arda neutral at ms_right("arda") with dissolve
 

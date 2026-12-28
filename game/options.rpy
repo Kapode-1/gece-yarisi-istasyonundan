@@ -4,7 +4,7 @@
 
 define config.name = _("Gece Yarısı İstasyonundan")
 define gui.show_name = True
-define config.version = "1.3.0-season1"
+define config.version = "1.4.0-season1"
 
 define gui.about = _p("""
 {b}GECE YARISI İSTASYONUNDAN — SEZON 1 (TAM SÜRÜM){/b}

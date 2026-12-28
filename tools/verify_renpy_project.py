@@ -970,20 +970,40 @@ def run_story_state_runtime_tests(graph_meta):
 def check_25d_rules():
     import re as _re
     base = Path(__file__).resolve().parent.parent / "game"
-    if list(base.rglob("*.webm")): fail("2.5D: .webm dosyası bulundu")
+    if list(base.rglob("*.webm")):
+        fail("2.5D: .webm dosyası bulundu")
+    layers_dir = base / "images" / "layers"
+    layer_files = list(layers_dir.glob("*.*")) if layers_dir.exists() else []
+    if len(layer_files) < 31:
+        fail(f"2.5D: layers klasöründe beklenen 31 katman yerine {len(layer_files)} dosya var")
     vis = (base / "characters_and_visuals.rpy").read_text(encoding="utf-8")
-    defined = set(_re.findall(r"^image fg (\w+)", vis, _re.M))
+    if _re.search(r"^image fx\s+", vis, _re.M):
+        fail("2.5D: Paylaşımlı 'image fx <ad>' etiketi tespit edildi (benzersiz fx_* kullanılmalı)")
+    defined_fg = set(_re.findall(r"^image fg (\w+)", vis, _re.M))
+    defined_fx = set(_re.findall(r"^image (fx_\w+)", vis, _re.M))
+    if len(defined_fg) < 18:
+        fail(f"2.5D: 18 fg katmanı yerine {len(defined_fg)} tanımlı")
     for f in sorted((base / "scripts").glob("*.rpy")):
         lines = f.read_text(encoding="utf-8").split("\n")
         for i, l in enumerate(lines):
-            if "Movie(" in l: fail(f"2.5D: Movie() kullanımı {f.name}:{i+1}")
-            m = _re.match(r"\s*show fg (\w+)", l)
-            if m and m.group(1) not in defined: fail(f"2.5D: tanımsız fg {m.group(1)} {f.name}:{i+1}")
-            if _re.match(r"\s*scene ", l):
-                prev = [x.strip() for x in lines[max(0, i-2):i] if x.strip() and not x.strip().startswith("#")]
-                if not prev or prev[-1] != "camera at ms_cam3d_reset" and not (len(prev) > 1 and prev[-2] == "camera at ms_cam3d_reset"):
+            if "Movie(" in l:
+                fail(f"2.5D: Movie() kullanımı {f.name}:{i+1}")
+            if _re.search(r"\b(show|hide) fx\s+", l):
+                fail(f"2.5D: Paylaşımlı 'fx' etiketi {f.name}:{i+1}: {l.strip()}")
+            for legacy_cam in ("ms_cam_tremor", "ms_cam_train_sway", "ms_cam_pan_slow", "ms_cam_gentle_zoom"):
+                if legacy_cam in l:
+                    fail(f"2.5D: Eski 2D kamera {legacy_cam} kalıntısı {f.name}:{i+1}")
+            m_fg = _re.match(r"\s*show fg (\w+)", l)
+            if m_fg and m_fg.group(1) not in defined_fg:
+                fail(f"2.5D: tanımsız fg {m_fg.group(1)} {f.name}:{i+1}")
+            m_fx = _re.match(r"\s*(?:show|hide) (fx_\w+)", l)
+            if m_fx and m_fx.group(1) not in defined_fx:
+                fail(f"2.5D: tanımsız {m_fx.group(1)} {f.name}:{i+1}")
+            if _re.match(r"\s*scene ", l) or _re.match(r"\s*call screen ", l):
+                prev = [x.strip() for x in lines[max(0, i-4):i] if x.strip() and not x.strip().startswith("#")]
+                if "camera at ms_cam3d_reset" not in prev[-2:]:
                     fail(f"2.5D: kamera sıfırlama eksik {f.name}:{i+1}")
-    ok(f"2.5D kuralları: .webm/Movie yok, {len(defined)} fg tanımlı, scene öncesi kamera sıfırlama tamam.")
+    ok(f"2.5D kuralları: 0 .webm/Movie, {len(layer_files)} katman dosyası, {len(defined_fg)} fg + {len(defined_fx)} benzersiz fx_* etiketi, her scene/call screen öncesi kamera sıfırlama doğrulandı.")
 
 
 def main():

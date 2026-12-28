@@ -12,11 +12,10 @@ label c3_s05c_boarding_platform3:
 
     camera at ms_cam3d_reset
     scene black with mist_fade
-    show fx carriage_window_journey
+    show fx_carriage_window_journey
     show fg carriage_mask
-    show fx train_headlights
+    show fx_train_headlights
     camera at ms_cam3d_train_sway
-    show fx train_headlights
     show deniz soft at ms_enter_left("deniz")
     show eylul warm at ms_enter_right("eylul")
 
@@ -118,12 +117,11 @@ label c3_s07c_coastal_terminus:
     $ ms_play_music("warm_memory")
 
     camera at ms_cam3d_reset
-    scene bg c3_coastal_pier at ms_z_bg(-200, 1.26) with flash_cyan
-    show fx lighthouse_beam
-    show fx cyan_mist
+    scene bg c3_coastal_pier at ms_z_bg(-260, 1.09) with flash_cyan
+    show fx_lighthouse_beam
+    show fx_cyan_mist
     show fg coastal_pier
     camera at ms_cam3d_pier_horizon
-    show fx cyan_mist
 
     narrator "Vagon, iki paralel rayın eski taş iskelede son bulduğu ahşap tamponun hemen önünde yumuşakça duruyor."
     narrator "Kapılar kendiliğinden açıldığında içeri taze, serin tuzlu deniz rüzgârı doluyor. İleri baktığımda yalnızca karanlık su, gümüş ay ışığı ve karşı burunda dönen sıcak deniz feneri var."

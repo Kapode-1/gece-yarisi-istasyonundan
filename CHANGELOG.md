@@ -1,5 +1,12 @@
 # Değişiklik Günlüğü (CHANGELOG)
 
+## `v1.4.0-season1` — 2026-12-28 (18 Sahne 2.5D Derinlik & Canlı ATL Sahne Hareketleri)
+
+### Ren'Py 8.6.2 GL2 2.5D Derinlik & Canlı Sahne İçi Aksiyonlar (0 `.webm` / 0 `Movie()`)
+- **Tam 18 Sahne 2.5D Katmanlandırma (31 Katman & ATL Öğesi, ~2.3 MB VRAM-dengeli `1280×720` WebP):** Kademe 1'deki 10 ana sahne (yağmurlu şehir yürüyüşü, istasyon kapısı canlı `00:17` saati, Peron 1 çark derinliği, Peron 2 sis kayması, Peron 3 yaklaşan lokomotif + açılan vagon kapısı, gişe bilet düşüşü, saydam pencereli hareketli vagon yolculuğu, serbest kalan Saat Kulesi sarkaç/çark/ibre zinciri, dönen Kıyı Feneri ışığı + şafak gökyüzü, gün doğumu istasyon huzmeleri) ve Kademe 2'deki 8 iç mekân sahnesi (CRT osiloskoplar, sallanan saatçi sarkaçları, lamba/fener haleleri, 3 numaralı makas kolu çekilişi) gerçek GL2 `perspective True` + `xpos`/`ypos`/`zpos` + `zzoom True` kamerasıyla canlandırıldı.
+- **Benzersiz `fx_*` Etiket Mimarisi & Piksel-Kilitli Yerleşim:** Ren'Py'de aynı `fx` etiketi altında efektlerin birbirini silme hatası tüm projede benzersiz `fx_*` etiketlerine geçilerek kökten giderildi; saat ibreleri, CRT dalgaları, sarkaçlar ve deniz feneri `ms_bg_world_pos()` ile arka plana sub-pixel kilitlendi.
+- **Zorunlu Kamera Sıfırlama Güvenliği:** Her `scene` geçişi ve her `call screen` (inceleme, bulmaca, ara sahne, bölüm sonu) öncesi `camera at ms_cam3d_reset` (`perspective None`) garantisi eklendi ve `verify_renpy_project.py` ile otomatik denetlendi.
+
 ## `v1.3.0-season1` — 2026-12-28 (Kapsamlı Kalite, Görsel, Ses, Bulmaca & Animasyon Revizyonu)
 
 ### Kod, Rollback, Kronoloji & Altyapı

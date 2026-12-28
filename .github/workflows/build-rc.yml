@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Existing GitHub release/pre-release tag to attach assets to"
+        description: "GitHub release tag to create or attach assets to"
         required: true
-        default: "v1.3.0-season1"
+        default: "v1.4.0-season1"
         type: string
       source_ref:
         description: "Git ref (tag, branch, or commit SHA) of game source code to build"
@@ -248,11 +248,11 @@ jobs:
           > - Android APK: **test amaçlı geçici imzalama anahtarıyla** (v1/v2/v3) imzalanmıştır (Google Play üretim anahtarı değildir).
           > - \`v1.0.0-season1\`, \`v1.1.0-season1\` ve \`v1.2.0-season1-rc1\` sürümleri korunmuştur.
 
-          ### v1.3.0 Öne Çıkan Yenilikler
-          - **Arayüz & Karakter Kadrajı:** PC (\`225px\`) ve Android (\`258px\`) diyalog kutuları inceltildi; 15 karakter portresinde üst şeffaf boşluk kırpılarak **%71–75 görünür gövde** sağlandı.
-          - **Görsel Kalite:** 18/18 tekil HD \`1920×1080\` arka plan, 6 yeni ifade (toplam 15 portre), 6 düzeltilmiş prop, alpha-temiz UI dokuları ve yenilenen Android presplash/ikon.
-          - **Ses Paketi (17/17 .ogg):** 44.1 kHz Stereo mastering (\`Music -20 LUFS\`, \`Ambient -26.5 LUFS\`, \`SFX -20..-22 LUFS\`, \`TP ≤ -3 dBTP\`), yeni müzikler (\`warm_memory\`, \`mystery_tension\`, \`dawn_piano\`) ve UI/bulmaca sesleri.
-          - **Oynanış & Animasyon:** 5 farklı bulmaca türü (Sezon 1 genelinde 10 bulmaca), 12/12 zenginleştirilmiş inceleme sahnesi (\`y ≤ 640\`), 103 \`ms_react_*\` tepkisi ve sinematik kamera hareketleri.
+          ### v1.4.0 Öne Çıkan Yenilikler
+          - **Tam 18 Sahne 2.5D Derinlik & Canlı ATL Hareketler (0 \`.webm\` / 0 \`Movie()\`):** Ren'Py 8.6.2 GL2 \`camera: perspective True\` (\`xpos\`/\`ypos\`/\`zpos\` + \`zzoom True\`) ve 31 VRAM-dengeli \`1280×720\` WebP katmanıyla tüm 10 Kademe 1 ve 8 Kademe 2 sahnesi gerçek 3 katmanlı paralaksla canlandırıldı.
+          - **Canlı Sahne İçi Aksiyonlar:** Yağmurlu şehir 3D kamera yürüyüşü + uzak tren ışığı, kapı üstü canlı \`00:17\` / \`00:19\` saatleri, Peron 3'e yaklaşan lokomotif + yana kayan vagon kapısı, gişeden tepsiye düşen tek/çift bilet, saydam pencereli hareketli vagon yolculuğu, serbest kalan Saat Kulesi sarkaç/çark/ibre zinciri, dönen Kıyı Feneri ışığı + altın şafak gökyüzü, CRT osiloskoplar, sallanan saatçi sarkaçları ve 3 numaralı makas kolu çekilişi.
+          - **Ren'Py Benzersiz \`fx_*\` Etiket Mimarisi & Kamera Güvenliği:** Eşzamanlı efektlerin birbirini silmesi kökten giderildi; saat/CRT/fener öğeleri \`ms_bg_world_pos()\` ile arka plana piksel-kilitlendi; her \`scene\` ve \`call screen\` öncesi \`camera at ms_cam3d_reset\` (\`perspective None\`) zorunlu kılındı.
+          - **v1.3.0 Temeli Korundu:** İnceltilmiş diyalog kutusu (\`225px\` PC / \`258px\` Android), %71–75 görünür karakter kadrajı, 18/18 HD WebP arka plan, 15 ifade portresi, 17/17 mastered \`.ogg\` ses paketi ve 5 farklı bulmaca türü (Sezon 1 genelinde 10 bulmaca).
 
           ### İndirilebilir Paketler ve Gerçek SHA-256 Değerleri
           | Platform | Dosya Adı | Boyut | SHA-256 |

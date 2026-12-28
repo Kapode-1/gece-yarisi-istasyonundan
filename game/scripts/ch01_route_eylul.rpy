@@ -10,8 +10,8 @@ label s05a_old_waiting_hall:
     $ ms_play_music("warm_memory")
 
     camera at ms_cam3d_reset
-    scene bg waiting_hall at ms_z_bg(-170, 1.23) with mist_fade
-    show fx midnight_rain
+    scene bg waiting_hall at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_midnight_rain
     show fg waiting_hall
     camera at ms_cam3d_parallax_gentle
     show deniz soft at ms_enter_left("deniz")
@@ -64,6 +64,7 @@ label s05a_old_waiting_hall:
 
     ## YENİ MİNİ BULMACA (ROTA A): Belge & Çelişki Eşleştirme
     $ ms_match_reset()
+    camera at ms_cam3d_reset
     call screen puzzle_contradiction_match(
         "Yedi Yıllık Yanılgıyı Kıran İki İz",
         "Eylül'ün defterinden çıkan kanıtları masaya yaydın. 'Eylül o gece hiç gelmedi' hikâyesini doğrudan çürüten İKİ kartı seç.",
@@ -152,12 +153,12 @@ label s07a_possibility_eylul:
     $ ms_play_music("warm_memory")
 
     camera at ms_cam3d_reset
-    scene bg platform_2 at ms_z_bg(-200, 1.26) with flash_cyan
-    show fx moonlight_beams
-    show fx cyan_mist
-    show fx golden_motes
+    scene bg platform_2 at ms_z_bg(-260, 1.09) with flash_cyan
+    show fx_moonlight_beams
+    show fx_cyan_mist
+    show fx_golden_motes
     show fg platform_2
-    show fx crimson_petals
+    show fx_crimson_petals
     camera at ms_cam3d_platform2_glide
     show deniz soft at ms_left("deniz") with dissolve
     show eylul neutral at ms_right("eylul") with dissolve

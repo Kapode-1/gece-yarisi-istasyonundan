@@ -11,10 +11,10 @@ label c2_s06_second_chime:
     $ ms_play_sfx("brass_chime")
 
     camera at ms_cam3d_reset
-    scene bg waiting_hall at ms_z_bg(-170, 1.23) with mist_fade
+    scene bg waiting_hall at ms_z_bg(-260, 1.09) with mist_fade
     show fg waiting_hall
     camera at ms_cam3d_parallax_gentle
-    show fx moonlight_beams
+    show fx_moonlight_beams
 
     narrator "Gece tam 00:17'yi bulduğunda istasyonun yüksek taş kemerleri boyunca tek, derin bir pirinç çan sesi yankılanıyor."
     narrator "Ardından tavan hoparlörleri yumuşak bir cızırtıyla açılıyor."
@@ -77,11 +77,11 @@ label c2_s08_the_envelope:
     $ ms_play_music("ambient_theme")
 
     camera at ms_cam3d_reset
-    scene bg last_train at ms_z_bg(-170, 1.23) with mist_fade
+    scene bg last_train at ms_z_bg(-260, 1.09) with mist_fade
     show fg last_train
     camera at ms_cam3d_parallax_gentle
-    show fx train_headlights
-    show fx midnight_rain
+    show fx_train_headlights
+    show fx_midnight_rain
 
     narrator "Üç peronun birleştiği ana geçide geri döndüğümüzde yağmur hafif bir çiselemeye dönmüş."
     narrator "Solda gişenin altın ışığı, ortada Peron 3'teki trenin farları, sağda Peron 2'nin gümüş sisi aynı zeminde buluşuyor."
@@ -148,15 +148,15 @@ label c2_s09_ending_letter:
     $ ms_play_music("warm_memory")
 
     camera at ms_cam3d_reset
-    scene bg c2_clockmaker_shop at ms_z_bg(-160, 1.22) with mist_fade
-    show fx shop_pendulum_a
-    show fx shop_pendulum_b
-    show fx shop_lamp
-    show fx midnight_rain
+    scene bg c2_clockmaker_shop at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_shop_pendulum_a
+    show fx_shop_pendulum_b
+    show fx_shop_lamp
+    show fx_midnight_rain
     show fg clockmaker_shop
     camera at ms_cam3d_parallax_gentle
-    show fx amber_aura
-    show fx golden_motes
+    show fx_amber_aura
+    show fx_golden_motes
     show eylul warm at ms_left("eylul") with dissolve
     show nevin neutral at ms_right("nevin") with dissolve
 
@@ -205,13 +205,12 @@ label c2_s09_ending_letter:
     $ ms_play_sfx("footsteps")
     $ ms_play_ambient("morning_harbor")
     camera at ms_cam3d_reset
-    scene bg c2_daylight_gate at ms_z_bg(-180, 1.24) with slow_dissolve
-    show fx daylight_clock_live
-    show fx morning_sunbeams
+    scene bg c2_daylight_gate at ms_z_bg(-260, 1.09) with slow_dissolve
+    show fx_daylight_clock_live
+    show fx_morning_sunbeams
     show fg daylight_gate
     camera at ms_cam3d_parallax_gentle
-    show fx morning_sunbeams
-    show fx golden_motes
+    show fx_golden_motes
     show deniz soft at ms_left("deniz") with dissolve
     show eylul warm at ms_right("eylul") with dissolve
 
@@ -247,13 +246,13 @@ label c2_s09_ending_clock:
     $ ms_play_music("mystery_tension")
 
     camera at ms_cam3d_reset
-    scene bg archive_room at ms_z_bg(-160, 1.22) with mist_fade
-    show fx archive_lamp
-    show fx golden_motes
+    scene bg archive_room at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_archive_lamp
+    show fx_golden_motes
     show fg archive_room
     camera at ms_cam3d_parallax_gentle
-    show fx amber_aura
-    show fx clockwork_gears
+    show fx_amber_aura
+    show fx_clockwork_gears
     show deniz soft at ms_left("deniz") with dissolve
     show kemal neutral at ms_right("kemal") with dissolve
 
@@ -315,16 +314,18 @@ label c2_s09_ending_departure:
     $ ms_play_music("ambient_theme")
 
     camera at ms_cam3d_reset
-    scene bg c2_carriage_interior at ms_z_bg(-160, 1.22) with mist_fade
-    show fx train_headlights
+    scene bg c2_carriage_interior at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_train_headlights
     show fg carriage_mask
-    camera at ms_cam3d_train_sway
-    show fx train_headlights
+    camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_left("deniz") with dissolve
     show arda excited at ms_right("arda") with dissolve
 
     narrator "Peron 3'teki vagonun kapısına döndüğümüzde bu kez yalnızca tek bir masa değil, bütün koridor sıcak kehribar apliklerle ışıl ışıl yanıyor."
 
+    $ ms_play_sfx("clock_tick")
+    show fx_ticket_drop_single
+    show fx_ticket_drop_second
     narrator "Peron girişindeki eski gişe makinesi arka arkaya iki net tıkırtı çıkarıyor."
     narrator "Tepsiye yan yana iki adet karton bilet düşüyor."
 

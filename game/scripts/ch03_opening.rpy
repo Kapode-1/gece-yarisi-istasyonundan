@@ -38,11 +38,11 @@ label c3_s01_half_past_seventeen:
     $ ms_play_music("ambient_theme")
 
     camera at ms_cam3d_reset
-    scene bg station_gate at ms_z_bg(-180, 1.24) with mist_fade
-    show fx gate_clock_live
+    scene bg station_gate at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_gate_clock_live
     show fg station_gate
     camera at ms_cam3d_parallax_gentle
-    show fx moonlight_beams
+    show fx_moonlight_beams
 
     narrator "Ertesi gece yağmur ince bir sise dönmüş. Eski garın yüksek kemerleri gümüş ay ışığıyla sessizce parlıyor."
     narrator "Ama kapının üstündeki büyük pirinç saatte ilk kez gözle görülür bir fark var: yelkovan on yedinci çizginin yarım adım ötesinde duruyor."
@@ -106,11 +106,11 @@ label c3_s02_clock_tower_landing:
     $ ms_play_music("mystery_tension")
 
     camera at ms_cam3d_reset
-    scene bg c3_clock_tower at ms_z_bg(-180, 1.24) with mist_fade
-    show fx tower_pendulum_stuck
+    scene bg c3_clock_tower at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_tower_pendulum_stuck
     show fg clock_tower
     camera at ms_cam3d_parallax_gentle
-    show fx amber_aura
+    show fx_amber_aura
 
     narrator "Taş merdiven bittiğinde kendimizi devasa, yarı saydam bir saat kadranının hemen arkasında buluyoruz."
     narrator "Camın ardında yağmurlu şehrin loş ışıkları ve dolunay seçiliyor; solda iki insan boyu yüksekliğinde pirinç çarklar sessizce bekliyor."
@@ -167,10 +167,10 @@ label c3_s03_the_five_at_midnight:
     $ ms_play_music("warm_memory")
 
     camera at ms_cam3d_reset
-    scene bg waiting_hall at ms_z_bg(-170, 1.23) with slow_dissolve
+    scene bg waiting_hall at ms_z_bg(-260, 1.09) with slow_dissolve
     show fg waiting_hall
     camera at ms_cam3d_parallax_gentle
-    show fx amber_aura
+    show fx_amber_aura
 
     narrator "Ana bekleme salonunun uzun ahşap banklarının yanında ilk kez beş kişi bir aradayız: Eylül, Kemal, Arda, Nevin ve ben."
     narrator "Arda gişenin arkasındaki eski elektrikli demlikten beş karton bardak sıcak çay doldurup herkese uzatıyor."
@@ -273,10 +273,10 @@ label c3_s04_last_departure_choice:
     $ ms_play_music("mystery_tension")
 
     camera at ms_cam3d_reset
-    scene bg last_train at ms_z_bg(-170, 1.23) with slow_dissolve
+    scene bg last_train at ms_z_bg(-260, 1.09) with slow_dissolve
     show fg last_train
     camera at ms_cam3d_parallax_gentle
-    show fx train_headlights
+    show fx_train_headlights
     show deniz neutral at ms_left("deniz") with dissolve
     show nevin neutral at ms_right("nevin") with dissolve
 

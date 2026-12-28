@@ -18,16 +18,15 @@ label c3_s06_zero_eighteen:
 
     if ch03_route == "tower":
         camera at ms_cam3d_reset
-        scene bg c3_clock_tower at ms_z_bg(-180, 1.24) with flash_amber
-        show fx clockwork_freed
-        show fx tower_gear_chain
-        show fx tower_pendulum_free
-        show fx tower_hand_0018
+        scene bg c3_clock_tower at ms_z_bg(-260, 1.09) with flash_amber
+        show fx_clockwork_freed
+        show fx_tower_gear_chain
+        show fx_tower_pendulum_free
+        show fx_tower_hand_0018
         show fg clock_tower
         camera at ms_cam3d_tower_release
-        show fx amber_aura
-        show fx clockwork_freed
-        show fx golden_motes
+        show fx_amber_aura
+        show fx_golden_motes
         show nevin neutral at ms_right("nevin") with dissolve
         show deniz soft at ms_left("deniz") with dissolve
         narrator "Saat kulesinin bütün pirinç dişlileri on yedi yıl sonra ilk kez tek bir akıcı nefesle dönüyor. Dev yelkovan cam kadranın üstünde 00:18 çizgisine temiz, tok bir sesle oturuyor."
@@ -40,13 +39,13 @@ label c3_s06_zero_eighteen:
 
     elif ch03_route == "signal":
         camera at ms_cam3d_reset
-        scene bg c3_signal_box at ms_z_bg(-170, 1.23) with flash_amber
-        show fx midnight_rain
-        show fx signal_lantern
+        scene bg c3_signal_box at ms_z_bg(-260, 1.09) with flash_amber
+        show fx_midnight_rain
+        show fx_signal_lantern
         show fg signal_box
         camera at ms_cam3d_parallax_gentle
-        show fx amber_aura
-        show fx golden_motes
+        show fx_amber_aura
+        show fx_golden_motes
         show rasim warm at ms_right("rasim") with dissolve
         show kemal neutral at ms_left("kemal") with dissolve
         narrator "Eski makas kulübesinin duvarındaki küçük istasyon saati aynı saniyede tık sesiyle 00:18'e atlıyor. Dışarıdaki yağmur tamamen kesiliyor."
@@ -60,12 +59,11 @@ label c3_s06_zero_eighteen:
     else:
         camera at ms_cam3d_reset
         scene black with flash_cyan
-        show fx carriage_window_journey
+        show fx_carriage_window_journey
         show fg carriage_mask
-        show fx train_headlights
+        show fx_train_headlights
         camera at ms_cam3d_train_sway
-        show fx train_headlights
-        show fx golden_motes
+        show fx_golden_motes
         show eylul warm at ms_right("eylul") with dissolve
         show deniz soft at ms_left("deniz") with dissolve
         narrator "Vagonun koridorundaki analog saat 00:17'den kurtulup 00:18'e geçiyor. Camın ötesindeki koyu sis yerini gümüş ay ışığına ve deniz fenerine bırakıyor."
@@ -84,15 +82,14 @@ label c3_s08_beyond_the_rails:
     $ ms_play_music("dawn_piano")
 
     camera at ms_cam3d_reset
-    scene bg c3_coastal_pier at ms_z_bg(-200, 1.26) with slow_dissolve
-    show fx lighthouse_beam
-    show fx cyan_mist
-    show fx dawn_sky_wash
-    show fx dawn_glow
+    scene bg c3_coastal_pier at ms_z_bg(-260, 1.09) with slow_dissolve
+    show fx_lighthouse_beam
+    show fx_cyan_mist
+    show fx_dawn_sky_wash
+    show fx_dawn_glow
     show fg coastal_pier
     camera at ms_cam3d_pier_horizon
-    show fx dawn_glow
-    show fx wind_gusts
+    show fx_wind_gusts
 
     narrator "Doğu ufkunda ince, soluk altın-pembe bir şafak çizgisi beliriyor. Deniz sakin; fenerin sıcak ışığı gün ağarırken yavaşça yumuşuyor."
     narrator "Rayların bittiği taş iskelede altı kişi yan yana duruyor: Eylül, Kemal, Arda, Nevin, Rasim Usta ve ben."
@@ -172,13 +169,12 @@ label c3_s09_ending_morning_train:
     camera at ms_cam3d_pier_horizon
 
     camera at ms_cam3d_reset
-    scene bg c3_dawn_station at ms_z_bg(-180, 1.24) with slow_dissolve
-    show fx dawn_clock_live
-    show fx dawn_glow
+    scene bg c3_dawn_station at ms_z_bg(-260, 1.09) with slow_dissolve
+    show fx_dawn_clock_live
+    show fx_dawn_glow
     show fg dawn_station
     camera at ms_cam3d_dawn_sweep
-    show fx dawn_glow
-    show fx golden_motes
+    show fx_golden_motes
     show deniz soft at ms_left("deniz") with dissolve
     show eylul warm at ms_right("eylul") with dissolve
 
@@ -238,13 +234,12 @@ label c3_s09_ending_clockmaker_legacy:
     $ ms_play_music("dawn_piano")
 
     camera at ms_cam3d_reset
-    scene bg c3_dawn_station at ms_z_bg(-180, 1.24) with slow_dissolve
-    show fx dawn_clock_live
-    show fx dawn_glow
+    scene bg c3_dawn_station at ms_z_bg(-260, 1.09) with slow_dissolve
+    show fx_dawn_clock_live
+    show fx_dawn_glow
     show fg dawn_station
     camera at ms_cam3d_dawn_sweep
-    show fx dawn_glow
-    show fx golden_motes
+    show fx_golden_motes
     show nevin neutral at ms_left("nevin") with dissolve
     show kemal neutral at ms_right("kemal") with dissolve
 
@@ -306,13 +301,12 @@ label c3_s09_ending_open_horizon:
     $ ms_play_music("dawn_piano")
 
     camera at ms_cam3d_reset
-    scene bg c3_coastal_pier at ms_z_bg(-200, 1.26) with slow_dissolve
-    show fx dawn_sky_wash
-    show fx dawn_glow
+    scene bg c3_coastal_pier at ms_z_bg(-260, 1.09) with slow_dissolve
+    show fx_dawn_sky_wash
+    show fx_dawn_glow
     show fg coastal_pier
     camera at ms_cam3d_pier_horizon
-    show fx dawn_glow
-    show fx golden_motes
+    show fx_golden_motes
     show deniz soft at ms_left("deniz") with dissolve
     show rasim warm at ms_right("rasim") with dissolve
 

@@ -11,14 +11,14 @@ label c2_s05a_clockmaker_shop:
     $ ms_play_music("warm_memory")
 
     camera at ms_cam3d_reset
-    scene bg c2_clockmaker_shop at ms_z_bg(-160, 1.22) with mist_fade
-    show fx shop_pendulum_a
-    show fx shop_pendulum_b
-    show fx shop_lamp
-    show fx midnight_rain
+    scene bg c2_clockmaker_shop at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_shop_pendulum_a
+    show fx_shop_pendulum_b
+    show fx_shop_lamp
+    show fx_midnight_rain
     show fg clockmaker_shop
     camera at ms_cam3d_parallax_gentle
-    show fx amber_aura
+    show fx_amber_aura
 
     narrator "Rıhtım Sokak No: 17'nin dar ahşap kapısını ittiğimizde üstteki küçük pirinç çıngırak yumuşak bir ses çıkarıyor."
     narrator "İçerisi eski kâğıt, makine yağı ve sıcak çay kokuyor. Duvar boyunca onlarca küçük saat düzenli, sakin bir ritimle işliyor."
@@ -102,14 +102,22 @@ label c2_s05a_clockmaker_shop:
 
     ## GEÇMİŞ FLASHBACK'İ — ON YEDİ YIL ÖNCE (PERON 03)
     camera at ms_cam3d_reset
-    scene bg platform_3 with flashback_in
-    show fx flashback_frame
-    show fx midnight_rain
+    scene bg platform_3 at ms_z_bg(-260, 1.09) with flashback_in
+    show fx_midnight_rain
+    show fg platform_3
+    show fx_flashback_frame
+    camera at ms_cam3d_parallax_gentle
     narrator "{font=fonts/LabelMono.ttf}{size=20}{color=#F4D08A}ANILAR · ON YEDİ YIL ÖNCE · 00:17{/color}{/size}{/font}\n“O gece babama haber vermeden şehirden ayrılmaya karar verdim. Güney geçidi kilitliydi; yan kapıdan Peron 3'e çıktım. Trene binmedim — bavulumu bırakıp arka servis kapısından yürüdüm.”"
 
     camera at ms_cam3d_reset
-    scene bg c2_clockmaker_shop with flashback_in
-    show fx amber_aura
+    scene bg c2_clockmaker_shop at ms_z_bg(-260, 1.09) with flashback_in
+    show fx_shop_pendulum_a
+    show fx_shop_pendulum_b
+    show fx_shop_lamp
+    show fx_midnight_rain
+    show fx_amber_aura
+    show fg clockmaker_shop
+    camera at ms_cam3d_parallax_gentle
     show deniz soft at ms_left("deniz") with dissolve
     show nevin stern at ms_right("nevin") with dissolve
 
@@ -179,14 +187,13 @@ label c2_s07a_possibility_nevin:
     $ ms_play_music("warm_memory")
 
     camera at ms_cam3d_reset
-    scene bg platform_2 at ms_z_bg(-200, 1.26) with flash_cyan
-    show fx cyan_mist
+    scene bg platform_2 at ms_z_bg(-260, 1.09) with flash_cyan
+    show fx_cyan_mist
     show fg platform_2
     camera at ms_cam3d_platform2_glide
-    show fx moonlight_beams
-    show fx cyan_mist
-    show fx golden_motes
-    show fx crimson_petals
+    show fx_moonlight_beams
+    show fx_golden_motes
+    show fx_crimson_petals
     show eylul warm at ms_left("eylul") with dissolve
     show nevin neutral at ms_right("nevin") with dissolve
 

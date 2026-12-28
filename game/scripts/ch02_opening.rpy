@@ -38,12 +38,11 @@ label c2_s01_morning_after:
     $ ms_play_music("warm_memory")
 
     camera at ms_cam3d_reset
-    scene bg c2_morning_city at ms_z_bg(-180, 1.25) with mist_fade
-    show fx morning_sunbeams
-    show fx bakery_glow
+    scene bg c2_morning_city at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_morning_sunbeams
+    show fx_bakery_glow
     show fg morning_city
     camera at ms_cam3d_parallax_gentle
-    show fx morning_sunbeams
 
     narrator "Sabah yağmur dinmiş. Islak taş kaldırımlardan hafif bir serinlik yükseliyor."
     narrator "Bulutlu göğün altından eski garın yüksek taş kemerleri ilk kez gündüz ışığında seçiliyor."
@@ -157,12 +156,11 @@ label c2_s02_daylight_station:
     $ ms_play_music(None)
 
     camera at ms_cam3d_reset
-    scene bg c2_daylight_gate at ms_z_bg(-180, 1.24) with mist_fade
-    show fx daylight_clock_live
-    show fx morning_sunbeams
+    scene bg c2_daylight_gate at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_daylight_clock_live
+    show fx_morning_sunbeams
     show fg daylight_gate
     camera at ms_cam3d_parallax_gentle
-    show fx morning_sunbeams
 
     narrator "Yüksek gotik pencerelerden soluk sabah ışığı süzülüp taş zemine düşüyor."
     narrator "Gündüz saatinde gar boş ama ürkütücü değil; sadece unutulmuş bir kütüphane gibi sakin."
@@ -251,10 +249,10 @@ label c2_s03_the_torn_edge:
     $ ms_play_music("ambient_theme")
 
     camera at ms_cam3d_reset
-    scene bg waiting_hall at ms_z_bg(-170, 1.23) with slow_dissolve
+    scene bg waiting_hall at ms_z_bg(-260, 1.09) with slow_dissolve
     show fg waiting_hall
     camera at ms_cam3d_parallax_gentle
-    show fx dusk_amber
+    show fx_dusk_amber
 
     narrator "Öğleden sonrayı üç ayrı koldan geçiriyoruz: Arda kontrol odasında eski manyetik yedekleri söküyor, Eylül rıhtım esnafına Rıfat Usta'nın atölyesini soruyor, ben de gişedeki ciltleri tarıyorum."
     narrator "Güneş rıhtımın ardında alçalıp hava alacakaranlığa döndüğünde saat 18:10'u gösteriyor; dört kişi ilk kez ana bekleme salonunun uzun ahşap banklarının yanında yan yana duruyor."
@@ -335,10 +333,10 @@ label c2_s04_three_leads:
     $ ms_play_music("mystery_tension")
 
     camera at ms_cam3d_reset
-    scene bg waiting_hall at ms_z_bg(-170, 1.23) with slow_dissolve
+    scene bg waiting_hall at ms_z_bg(-260, 1.09) with slow_dissolve
     show fg waiting_hall
     camera at ms_cam3d_parallax_gentle
-    show fx dusk_amber
+    show fx_dusk_amber
     show deniz neutral at ms_left("deniz") with dissolve
     show arda excited at ms_right("arda") with dissolve
 

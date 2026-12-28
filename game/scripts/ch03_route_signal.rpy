@@ -11,12 +11,12 @@ label c3_s05b_signal_box:
     $ ms_play_music("mystery_tension")
 
     camera at ms_cam3d_reset
-    scene bg c3_signal_box at ms_z_bg(-170, 1.23) with mist_fade
-    show fx midnight_rain
-    show fx signal_lantern
+    scene bg c3_signal_box at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_midnight_rain
+    show fx_signal_lantern
     show fg signal_box
     camera at ms_cam3d_parallax_gentle
-    show fx amber_aura
+    show fx_amber_aura
 
     narrator "Peron 3'ün ot bürümüş taş kenarından birkaç yüz metre yürüdüğümüzde sarmaşıklarla kaplı eski taş makas kulübesi beliriyor."
     narrator "İçeride uzun sıra hâlinde antik demir makas kolları dizili; yüksek kemerli pencerelerden yağmur ve sis süzülüyor. Tavandan asılı gaz lambasının sıcak ışığı odayı dolduruyor."
@@ -129,7 +129,8 @@ label c3_s05b_signal_box:
     camera at ms_cam3d_parallax_gentle
 
     $ ms_play_sfx("brass_chime")
-    show bg c3_signal_box at ms_cam_tremor
+    show fx_lever_3_pull
+    camera at ms_cam3d_tremor
     narrator "3 numaralı demir makas kolu ağır, tok bir madeni sesle yerine oturuyor. Aynı saniyede uzaktaki saat kulesinden 00:18'in ilk berrak çanı yankılanıyor."
 
     jump c3_s06_zero_eighteen
@@ -144,13 +145,13 @@ label c3_s07b_founding_echo:
     $ ms_play_music("warm_memory")
 
     camera at ms_cam3d_reset
-    scene bg c3_coastal_pier at ms_z_bg(-200, 1.26) with flash_amber
-    show fx lighthouse_beam
-    show fx cyan_mist
+    scene bg c3_coastal_pier at ms_z_bg(-260, 1.09) with flash_amber
+    show fx_lighthouse_beam
+    show fx_cyan_mist
     show fg coastal_pier
     camera at ms_cam3d_pier_horizon
-    show fx amber_aura
-    show fx golden_motes
+    show fx_amber_aura
+    show fx_golden_motes
     show kemal neutral at ms_left("kemal") with dissolve
     show rasim warm at ms_right("rasim") with dissolve
 

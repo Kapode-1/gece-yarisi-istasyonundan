@@ -11,12 +11,12 @@ label c3_s05a_clock_tower:
     $ ms_play_music("mystery_tension")
 
     camera at ms_cam3d_reset
-    scene bg c3_clock_tower at ms_z_bg(-180, 1.24) with mist_fade
-    show fx tower_pendulum_stuck
+    scene bg c3_clock_tower at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_tower_pendulum_stuck
     show fg clock_tower
     camera at ms_cam3d_parallax_gentle
-    show fx amber_aura
-    show fx clockwork_gears
+    show fx_amber_aura
+    show fx_clockwork_gears
     show deniz neutral at ms_enter_left("deniz")
     show nevin neutral at ms_enter_right("nevin")
 
@@ -63,10 +63,13 @@ label c3_s05a_clock_tower:
         "Çarkı takılı olan on yedinci dişe getir; ardından mekanizmayı 00:18'e serbest bırakacak eşapman konumunu seç.",
         "Aktif dişi #17 / 60 yap ve 'Eşapman Pimi — 00:18 Serbest' seçeneğini işaretleyip Mekanizmayı Hizala'ya bas."
     )
-    camera at ms_cam3d_parallax_gentle
-
-    hide fx clockwork_gears
-    show fx clockwork_freed
+    hide fx_clockwork_gears
+    hide fx_tower_pendulum_stuck
+    show fx_clockwork_freed
+    show fx_tower_gear_chain
+    show fx_tower_pendulum_free
+    show fx_tower_hand_0018
+    camera at ms_cam3d_tower_release
     narrator "Nevin eğilmiş 17. pirinç dişi milim milim hizaya getiriyor. Metalden ince, temiz bir gıcırtı geliyor — ardından bütün kulede hafif bir rahatlama hissi."
 
     ## ETKİLEŞİMLİ İNCELEME: Onarılan 17. Diş & Serbest Dönen Pirinç Çark
@@ -75,7 +78,7 @@ label c3_s05a_clock_tower:
         "c3_s05a_clock_tower",
         "Nevin'in onardığı 17. dişi ve kasanın içindeki 1966 kazımasını yakından inceleyebilirsin."
     )
-    camera at ms_cam3d_parallax_gentle
+    camera at ms_cam3d_tower_release
 
     show deniz soft at ms_left("deniz") with dissolve
     show nevin neutral at ms_right("nevin") with dissolve
@@ -123,12 +126,11 @@ label c3_s07a_future_pier:
     $ ms_play_music("warm_memory")
 
     camera at ms_cam3d_reset
-    scene bg c3_coastal_pier at ms_z_bg(-200, 1.26) with flash_cyan
-    show fx lighthouse_beam
-    show fx cyan_mist
+    scene bg c3_coastal_pier at ms_z_bg(-260, 1.09) with flash_cyan
+    show fx_lighthouse_beam
+    show fx_cyan_mist
     show fg coastal_pier
     camera at ms_cam3d_pier_horizon
-    show fx cyan_mist
 
     narrator "00:18'in çanı göğü doldurduktan sonra üçüncü hattın ıslak taş yürüyüş yolundan şehrin ucuna kadar yürüyoruz."
     narrator "Sis yavaşça aralandığında önümüzde unutulmaz bir manzara açılıyor: iki paralel demir ray, eski taş iskelenin tam ucunda, sakin karanlık denizin kenarında son buluyor."

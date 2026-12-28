@@ -11,10 +11,10 @@ label s01_rainy_city:
     $ ms_play_music(None)
 
     camera at ms_cam3d_reset
-    scene bg rainy_city at ms_z_bg(-180, 1.26) with mist_fade
+    scene bg rainy_city at ms_z_bg(-260, 1.09) with mist_fade
     show fg rainy_city
-    show fx midnight_rain
-    show fx wind_gusts
+    show fx_midnight_rain
+    show fx_wind_gusts
     camera at ms_cam3d_rainy_walk
 
     narrator "Yağmur, istasyona inen taş kaldırımda ince bir çizgi gibi akıyor. Sokak fenerleri yarı kapalı dükkân kepenklerinde sıcak, altın lekeler bırakıyor."
@@ -30,7 +30,7 @@ label s01_rainy_city:
     narrator "Telefonun ekranı bileğimdeki saati doğruluyor: 00:14. Kaldırımın kenarında duruyorum. Yağmur yakamdan içeri sızmaya başlıyor."
 
     $ ms_play_sfx("distant_train")
-    show fx distant_train_light
+    show fx_distant_train_light
     camera at ms_cam3d_tremor
     narrator "Tam geri dönecekken, şehrin alt tarafından, ıslak rayların üstünden boğuk ve uzun bir tren düdüğü yükseliyor."
     camera at ms_cam3d_parallax_gentle
@@ -91,9 +91,9 @@ label s02_station_gate:
     )
 
     camera at ms_cam3d_reset
-    scene bg station_gate at ms_z_bg(-180, 1.24) with mist_fade
-    show fx gate_clock_live
-    show fx moonlight_beams
+    scene bg station_gate at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_gate_clock_live
+    show fx_moonlight_beams
     show fg station_gate
     camera at ms_cam3d_parallax_gentle
 
@@ -186,9 +186,9 @@ label s03_eylul_reunion:
     $ ms_play_music("ambient_theme")
 
     camera at ms_cam3d_reset
-    scene bg waiting_hall at ms_z_bg(-170, 1.23) with mist_fade
-    show fx midnight_rain
-    show fx moonlight_beams
+    scene bg waiting_hall at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_midnight_rain
+    show fx_moonlight_beams
     show fg waiting_hall
     camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_enter_left("deniz")
@@ -208,16 +208,16 @@ label s03_eylul_reunion:
     ## KISA GEÇMİŞ FLASHBACK'İ — HAREKETLİ TREN PENCERESİNDEN GERİDE KALAN PERON 1
     camera at ms_cam3d_reset
     scene bg platform_1 at ms_flashback_depart_bg with flashback_in
-    show fx midnight_rain
-    show fx flashback_window
-    show fx flashback_frame
+    show fx_midnight_rain
+    show fx_flashback_window
+    show fx_flashback_frame
     camera at ms_cam3d_train_sway
     narrator "{font=fonts/LabelMono.ttf}{size=20}{color=#F4D08A}ANILAR · YEDİ YIL ÖNCE · 00:16{/color}{/size}{/font}\nIslak peron pencerenin dışından geriye doğru kayıp uzaklaşıyordu. Elimde iki yerine tek bir bilet, gözüm güney geçidinin karanlık kemerinde. Tren düdüğü çaldığında kimse gelmemişti — ya da ben öyle sanmıştım."
 
     camera at ms_cam3d_reset
-    scene bg waiting_hall at ms_z_bg(-170, 1.23) with flashback_in
-    show fx midnight_rain
-    show fx moonlight_beams
+    scene bg waiting_hall at ms_z_bg(-260, 1.09) with flashback_in
+    show fx_midnight_rain
+    show fx_moonlight_beams
     show fg waiting_hall
     camera at ms_cam3d_parallax_gentle
     show deniz soft at ms_left("deniz") with dissolve
@@ -311,8 +311,8 @@ label s04_missing_record:
     $ ms_play_music("mystery_tension")
 
     camera at ms_cam3d_reset
-    scene bg waiting_hall at ms_z_bg(-170, 1.23) with slow_dissolve
-    show fx midnight_rain
+    scene bg waiting_hall at ms_z_bg(-260, 1.09) with slow_dissolve
+    show fx_midnight_rain
     show fg waiting_hall
     camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_left("deniz") with dissolve

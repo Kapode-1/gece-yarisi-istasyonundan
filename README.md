@@ -3,7 +3,7 @@
 > *“Zaman bazen raylarda değil, söylenmeyen bir cümlede durur.”*  
 > *“Bir sayfa defterden yırtılınca yaşanmamış olmaz; sadece okunacağı geceyi bekler.”*  
 > *“Raylar bir yerde biter; sonrası trenin değil, yürümeye cesaret edenin yoludur.”*  
-> **YAMORA Original Games** · Bağımsız PC & Mobil Sinematik Görsel Roman (**Ren'Py 8.3+ · `v1.3.0-season1`**)
+> **YAMORA Original Games** · Bağımsız PC & Mobil Sinematik Görsel Roman (**Ren'Py 8.3+ · `v1.4.0-season1`**)
 
 ## Proje Özeti
 

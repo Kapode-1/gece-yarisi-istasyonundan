@@ -11,10 +11,10 @@ label s05b_archive_room:
     $ ms_play_music("mystery_tension")
 
     camera at ms_cam3d_reset
-    scene bg archive_room at ms_z_bg(-160, 1.22) with mist_fade
-    show fx amber_aura
-    show fx archive_lamp
-    show fx golden_motes
+    scene bg archive_room at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_amber_aura
+    show fx_archive_lamp
+    show fx_golden_motes
     show fg archive_room
     camera at ms_cam3d_parallax_gentle
     show deniz tense at ms_enter_left("deniz")
@@ -60,6 +60,7 @@ label s05b_archive_room:
     )
 
     ## ETKİLEŞİMLİ İNCELEME: Sefer Defteri vs Resmî Bakım Raporu
+    camera at ms_cam3d_reset
     call screen inspect_scene_screen(
         "s05b_archive_room",
         "Kilit açıldı! Masadaki belgeleri dikkatlice inceleyip iki zaman damgası arasındaki çelişkiyi bul."
@@ -135,9 +136,9 @@ label s07b_possibility_kemal:
     $ ms_play_sfx("clock_tick")
 
     camera at ms_cam3d_reset
-    scene bg platform_1 at ms_z_bg(-190, 1.25) with flash_amber
-    show fx amber_aura
-    show fx golden_motes
+    scene bg platform_1 at ms_z_bg(-260, 1.09) with flash_amber
+    show fx_amber_aura
+    show fx_golden_motes
     show fg platform_1
     camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_left("deniz") with dissolve

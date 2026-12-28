@@ -11,7 +11,7 @@ label s06_announcement:
     $ ms_play_sfx("station_announcement")
 
     camera at ms_cam3d_reset
-    scene bg waiting_hall at ms_z_bg(-170, 1.23) with mist_fade
+    scene bg waiting_hall at ms_z_bg(-260, 1.09) with mist_fade
     show fg waiting_hall
     camera at ms_cam3d_parallax_gentle
 
@@ -71,16 +71,16 @@ label s08_last_ticket:
     $ ms_play_music("ambient_theme")
 
     camera at ms_cam3d_reset
-    scene bg last_train at ms_z_bg(-190, 1.25) with mist_fade
-    show fx train_headlights
-    show fx midnight_rain
-    show fx golden_motes
+    scene bg last_train at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_train_headlights
+    show fx_midnight_rain
+    show fx_golden_motes
     show fg last_train
     camera at ms_cam3d_parallax_gentle
 
     narrator "Üç peronun birleştiği ana geçide geri döndüğümde yağmur cam tavanın üstünde hafiflemiş. Kapı üstündeki saat hâlâ 00:17."
 
-    show fx ticket_drop_single
+    show fx_ticket_drop_single
     narrator "Gişe tezgâhının üstünde eski bilet makinesi sessizce bekliyor. Şeridin ucunda henüz kesilmemiş, boş bir karton bilet duruyor."
 
     if ms_knows("fact_eylul_came"):
@@ -149,10 +149,10 @@ label s09_ending_eylul:
     $ ms_play_music("warm_memory")
 
     camera at ms_cam3d_reset
-    scene bg platform_2 at ms_z_bg(-200, 1.26) with mist_fade
-    show fx cyan_mist
+    scene bg platform_2 at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_cyan_mist
     show fg platform_2
-    show fx crimson_petals
+    show fx_crimson_petals
     camera at ms_cam3d_parallax_gentle
     show deniz soft at ms_left("deniz") with dissolve
     show eylul warm at ms_right("eylul") with dissolve
@@ -189,8 +189,8 @@ label s09_ending_eylul:
 
     $ ms_play_sfx("door_open")
     camera at ms_cam3d_reset
-    scene bg rainy_city at ms_z_bg(-180, 1.26) with slow_dissolve
-    show fx moonlight_beams
+    scene bg rainy_city at ms_z_bg(-260, 1.09) with slow_dissolve
+    show fx_moonlight_beams
     show fg rainy_city
     camera at ms_cam3d_parallax_gentle
 
@@ -225,9 +225,9 @@ label s09_ending_record:
     $ ms_play_music("mystery_tension")
 
     camera at ms_cam3d_reset
-    scene bg archive_room at ms_z_bg(-160, 1.22) with mist_fade
-    show fx amber_aura
-    show fx archive_lamp
+    scene bg archive_room at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_amber_aura
+    show fx_archive_lamp
     show fg archive_room
     camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_left("deniz") with dissolve
@@ -298,8 +298,8 @@ label s09_ending_untraveled:
     $ ms_play_music("ambient_theme")
 
     camera at ms_cam3d_reset
-    scene bg platform_3 at ms_z_bg(-200, 1.26) with mist_fade
-    show fx train_headlights
+    scene bg platform_3 at ms_z_bg(-260, 1.09) with mist_fade
+    show fx_train_headlights
     show fg platform_3
     camera at ms_cam3d_parallax_gentle
     show deniz neutral at ms_left("deniz") with dissolve
@@ -307,7 +307,7 @@ label s09_ending_untraveled:
 
     narrator "Ana geçitten ayrılıp gece karanlığındaki Peron 3'e doğru iniyorum. Uzakta, duran trenin iki farı ıslak rayların üstünde altın ve camgöbeği iki uzun çizgi çekiyor."
 
-    show fx ticket_drop_single
+    show fx_ticket_drop_single
     narrator "Tam peronun girişindeki eski gişe makinesinin yanından geçerken dişliler kısa bir tıkırtıyla dönüyor ve tek bir karton bilet tepsiye düşüyor."
 
     narrator "Bileti elime alıyorum. Mürekkebi hâlâ nemli: Kalkış saati 00:17. Peron 03. Varış yeri ise tamamen boş."
@@ -324,7 +324,7 @@ label s09_ending_untraveled:
     deniz "Varış yeri boş. Çünkü bu tren geçmişe gitmiyor."
 
     $ ms_play_sfx("door_open")
-    show fx p3_door_slide
+    show fx_p3_door_slide
     narrator "Önümüzdeki vagonun tek bir kapısı yumuşak bir hava sesiyle yana kayıp açılıyor. İçeride ürkütücü bir karanlık yok — yalnızca sıcak altın fenerlerle aydınlatılmış boş ahşap koltuklar ve camlarda süzülen yağmur izleri."
     narrator "Açık kapıdan içeriye doğru hafif bir rüzgâr esiyor. Bu şehrin yağmur kokusu değil; henüz yürümediğim bir caddenin serin gece havası."
     narrator "Vagonun en ucundaki pencerenin önünde tek bir küçük valiz ya da çanta yok — ama masanın üstünde henüz açılmamış beyaz bir zarf duruyor."
